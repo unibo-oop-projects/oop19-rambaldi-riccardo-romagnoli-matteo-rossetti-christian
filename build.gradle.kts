@@ -25,13 +25,14 @@ val supportedPlatforms = listOf("linux", "mac", "win")
 
 dependencies {
     // Example library: Guava. Add what you need (and remove Guava if you don't use it)
-    implementation("com.google.guava:guava:28.1-jre")
+    implementation("org.apache.commons:commons-lang3:3.10")
+    implementation("org.dyn4j:dyn4j:3.4.0")
     // JavaFX: comment out if you do not need them
     for (platform in supportedPlatforms) {
         for (module in javaFXModules) {
             implementation("org.openjfx:javafx-$module:13:$platform")
         }
-    }
+    }    
     // JUnit API and testing engine
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.5.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.5.2")
