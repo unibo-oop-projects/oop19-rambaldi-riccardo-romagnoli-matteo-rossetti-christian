@@ -10,7 +10,7 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        //TODO
+        new MainMenuViewImpl(stage);
     }
 
     /**
