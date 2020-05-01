@@ -14,6 +14,8 @@ public class BallImpl implements Ball {
     private static final double BALL_RADIUS = 10;
     private static final double BALL_RESTITUTION = 0.8;
 
+    private static final double MIN_MOVMENT = 1;
+
     private Body physicalBody;
     private boolean out;
     private boolean ready;
@@ -28,9 +30,8 @@ public class BallImpl implements Ball {
 
     @Override
     public void update() {
-        // TODO check if is out
-        // TODO check if is stuck
-
+        this.out = this.checkIfOut();
+        this.stuck = this.checkIfStuck();
     }
 
     @Override
@@ -80,6 +81,15 @@ public class BallImpl implements Ball {
         this.physicalBody.setMass(MassType.NORMAL);
         this.physicalBody.setBullet(true);
         this.physicalBody.setGravityScale(2);
+    }
+
+    private boolean checkIfOut() {
+        return !this.physicalBody.isActive();
+    }
+
+    private boolean checkIfStuck() {
+        return this.physicalBody.getChangeInPosition().getMagnitude() < MIN_MOVMENT;
+
     }
 
 }
