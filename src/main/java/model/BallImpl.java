@@ -61,6 +61,16 @@ public class BallImpl implements Ball {
 
     protected final void setReadyToLaunch(final boolean r) {
         this.ready = r;
+        this.physicalBody.setActive(!r);
+    }
+
+    protected final void move(final Pair<Double, Double> position) {
+        Pair<Double, Double> currentPosition = this.getPosition();
+        this.physicalBody.translate(new Vector2(
+                                                    position.getLeft()  - currentPosition.getLeft(),
+                                                    position.getRight() - currentPosition.getRight()
+                                                )
+                                    );
     }
 
     @Override
@@ -84,7 +94,7 @@ public class BallImpl implements Ball {
     }
 
     private boolean checkIfOut() {
-        return !this.physicalBody.isActive();
+        return !this.physicalBody.isActive() && this.getPosition().getRight() < 0;
     }
 
     private boolean checkIfStuck() {
