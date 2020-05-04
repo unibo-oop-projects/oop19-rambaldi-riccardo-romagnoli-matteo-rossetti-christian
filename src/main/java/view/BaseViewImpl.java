@@ -45,8 +45,8 @@ public class BaseViewImpl implements BaseView {
 
     @Override
     public void showChoiceMenu() {
-        // TODO Auto-generated method stub
-        System.out.println("Play works");
+        ChoiceMenuView choiceMenu = new ChoiceMenuViewImpl(this.controller, this.stage);
+        choiceMenu.show();
     }
 
     @Override
