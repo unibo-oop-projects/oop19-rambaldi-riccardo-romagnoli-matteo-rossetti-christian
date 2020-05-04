@@ -10,7 +10,17 @@ public interface BaseController {
      * Starts the program.
      */
     void startProgram();
-    
+
+    /**
+     * Starts the choice menu.
+     */
+    void startChoiceMenu();
+
+    /**
+     * Starts the leaderboard.
+     */
+    void startLeaderboard();
+
     /**
      * Closes the program.
      */
