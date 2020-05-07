@@ -29,49 +29,51 @@ public class CircularObstacle extends AbstractObstacle {
         this.physicalBody.addFixture(fix);
         this.physicalBody.setMass(MassType.INFINITE);
         this.physicalBody.translate(new Vector2(this.position.getLeft(), this.position.getRight()));
-        this.physicalBody.setGravityScale(GRAVITY );
+        this.physicalBody.setGravityScale(GRAVITY);
     }
 
     @Override
-    public ObstacleBehaviour getBehaviour() {
+    public final ObstacleBehaviour getBehaviour() {
         // TODO Auto-generated method stub
         return this.color;
     }
 
     @Override
-    public Pair<Double, Double> getPosition() {
+    public final Pair<Double, Double> getPosition() {
         // TODO Auto-generated method stub
         return this.position;
     }
 
     @Override
-    public void update(final Body ball) {
-        // TODO Auto-generated method stub
-        this.hit = this.physicalBody.isInContact(ball);
-    }
-
-    @Override
-    protected Body getPhysicalBody() {
+    protected final Body getPhysicalBody() {
         // TODO Auto-generated method stub
         return this.physicalBody;
     }
 
     @Override
-    public boolean hit() {
-        // TODO Auto-generated method stub
+    public final boolean hit() {
+        this.hit = !this.physicalBody.getContacts(false).isEmpty();
         return this.hit;
     }
 
     @Override
-    public List<Double> getMeasure() {
+    public final List<Double> getMeasure() {
         // TODO Auto-generated method stub
         return this.radius;
     }
 
     @Override
-    public ObstacleType getType() {
+    public final ObstacleType getType() {
         // TODO Auto-generated method stub
         return ObstacleType.CIRCLE;
+    }
+
+    @Override
+    public void update() {
+        // TODO Auto-generated method stub
+        if (this.hit()) {
+            this.physicalBody.setActive(false);
+        }
     }
 
 }

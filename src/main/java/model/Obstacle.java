@@ -9,7 +9,7 @@ public interface Obstacle {
 
     Pair<Double, Double> getPosition();
 
-    void update(Body ball);
+    void update();
 
     boolean hit();
 
