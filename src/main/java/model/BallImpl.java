@@ -73,8 +73,8 @@ public class BallImpl implements Ball {
                                     );
     }
 
-    protected final void launch(final Pair<Double, Double> impulse) {
-        this.physicalBody.applyImpulse(new Vector2(impulse.getLeft(), impulse.getRight()));
+    protected final void launch(final Vector2 impulse) {
+        this.physicalBody.applyImpulse(impulse);
     }
 
     @Override

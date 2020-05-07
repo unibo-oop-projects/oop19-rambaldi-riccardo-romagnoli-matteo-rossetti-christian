@@ -10,6 +10,8 @@ public class BallLauncherImpl implements BallLauncher {
     private static final double LAUNCHER_WIDTH  = 10;
     private static final double LAUNCHER_HEIGTH = 15;
 
+    private static final double LAUNCH_IMPULSE = 20;
+
     private BallImpl ball;
     private Pair<Double, Double> position;
 
@@ -33,7 +35,10 @@ public class BallLauncherImpl implements BallLauncher {
 
     @Override
     public void launch() {
-        //TODO
+        this.ball.setReadyToLaunch(false);
+        Vector2 impulse = new Vector2(this.getPosition().getLeft(), this.getPosition().getRight());
+        impulse.multiply(LAUNCH_IMPULSE / impulse.getMagnitude());
+        this.ball.launch(impulse);
     }
 
     @Override
