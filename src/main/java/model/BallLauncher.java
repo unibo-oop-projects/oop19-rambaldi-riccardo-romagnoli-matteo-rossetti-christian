@@ -9,7 +9,7 @@ public interface BallLauncher {
     /**
      * Method to update the status of the BallLauncher.
      */
-    void update();
+    void update(Pair<Double, Double> mousePosition);
 
     /**
      * @param b the ball that has to be launched

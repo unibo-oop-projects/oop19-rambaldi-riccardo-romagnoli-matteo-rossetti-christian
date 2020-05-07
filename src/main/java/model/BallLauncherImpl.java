@@ -3,6 +3,7 @@ package model;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.dyn4j.geometry.Vector2;
 
 public class BallLauncherImpl implements BallLauncher {
 
@@ -13,13 +14,14 @@ public class BallLauncherImpl implements BallLauncher {
     private Pair<Double, Double> position;
 
     public BallLauncherImpl() {
-        this.position = Pair.of(0., 0.);
+        this.position = Pair.of(0., WorldSettings.WORLD_HEIGTH - LAUNCHER_HEIGTH);
     }
 
     @Override
-    public void update() {
-        // TODO Auto-generated method stub
-
+    public void update(final Pair<Double, Double> mousePosition) {
+        Vector2 newPosition = new Vector2(mousePosition.getLeft(), mousePosition.getRight());
+        newPosition.multiply(LAUNCHER_HEIGTH / newPosition.getMagnitude());
+        this.position = Pair.of(newPosition.x, newPosition.y + WorldSettings.WORLD_HEIGTH);
     }
 
     @Override
@@ -31,14 +33,12 @@ public class BallLauncherImpl implements BallLauncher {
 
     @Override
     public void launch() {
-        this.ball.setReadyToLaunch(false);
-//        this.ball.launch(); TODO
+        //TODO
     }
 
     @Override
     public Pair<Double, Double> getPosition() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.position;
     }
 
     @Override
