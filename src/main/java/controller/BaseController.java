@@ -17,6 +17,15 @@ public interface BaseController {
     void startChoiceMenu();
 
     /**
+     * Starts the game.
+     * @param mapChosen
+     *      The map chosen by the player.
+     * @param name
+     *      The name of the player.
+     */
+    void startGame(String mapChosen, String name);
+
+    /**
      * Starts the leaderboard.
      */
     void startLeaderboard();

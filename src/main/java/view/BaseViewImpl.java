@@ -50,6 +50,13 @@ public class BaseViewImpl implements BaseView {
     }
 
     @Override
+    public void displayGame(final String mapChosen, final String name) {
+        // TODO Auto-generated method stub
+        System.out.println("Start works");
+        System.out.println("Map chosen: " + mapChosen + ", name of the player: " + name);
+    }
+
+    @Override
     public void showLeaderboard() {
         // TODO Auto-generated method stub
         System.out.println("Leaderboard works");

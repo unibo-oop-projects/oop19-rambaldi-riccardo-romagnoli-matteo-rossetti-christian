@@ -17,6 +17,15 @@ public interface BaseView {
     void showChoiceMenu();
 
     /**
+     * Starts the game.
+     * @param mapChosen
+     *      The map chosen by the player.
+     * @param name
+     *      The name of the player.
+     */
+    void displayGame(String mapChosen, String name);
+
+    /**
      * Shows the leaderboard of the game.
      */
     void showLeaderboard();
