@@ -45,8 +45,15 @@ public class BaseViewImpl implements BaseView {
 
     @Override
     public void showChoiceMenu() {
+        ChoiceMenuView choiceMenu = new ChoiceMenuViewImpl(this.controller, this.stage);
+        choiceMenu.show();
+    }
+
+    @Override
+    public void displayGame(final String mapChosen, final String name) {
         // TODO Auto-generated method stub
-        System.out.println("Play works");
+        System.out.println("Start works");
+        System.out.println("Map chosen: " + mapChosen + ", name of the player: " + name);
     }
 
     @Override
