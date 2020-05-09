@@ -3,6 +3,8 @@ package view;
 // import java.io.File;
 
 import controller.BaseController;
+import controller.ChoiceMenuController;
+import controller.ChoiceMenuControllerImpl;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -14,7 +16,7 @@ import javafx.stage.Stage;
  */
 public class ChoiceMenuViewImpl implements ChoiceMenuView {
 
-    private final BaseController baseController;
+    private final ChoiceMenuController menuController;
     private final Stage stage;
     private final Pane pane;
     private final TextField nameField;
@@ -31,7 +33,7 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
      *      The main stage.
      */
     public ChoiceMenuViewImpl(final BaseController baseController, final Stage stage) {
-        this.baseController = baseController;
+        this.menuController = new ChoiceMenuControllerImpl(baseController);
         this.stage = stage;
         this.pane = new Pane();
         this.stage.getScene().setRoot(this.pane);
@@ -45,7 +47,11 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
     @Override
     public void show() {
         this.setupElementsPosition();
-        // toController -> this.goBackButton.setOnMouseClicked(e -> this.goBack());
+        this.menuController.setMapBox(this.mapBox);
+        this.menuController.setCharacterBox(this.characterBox);
+        this.startButton.setOnMouseClicked(e -> this.menuController.startHit(this.mapBox.getValue(),
+                                                                             this.nameField.getText()));
+        this.goBackButton.setOnMouseClicked(e -> this.menuController.goBackHit());
         this.pane.getChildren().addAll(this.nameField,
                                        this.mapBox,
                                        this.characterBox,
@@ -53,11 +59,9 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
                                        this.goBackButton);
     }
 
-    /* toController -> @Override
-    public void goBack() {
-        this.baseController.startProgram();
-    } */
-
+    /**
+     * Puts the elements in a fixed position.
+     */
     private void setupElementsPosition() {
         this.nameField.setTranslateX(this.stage.getWidth() / 2);
         this.nameField.setTranslateY(this.stage.getHeight() / 4);
