@@ -73,6 +73,10 @@ public class BallImpl implements Ball {
                                     );
     }
 
+    protected final void launch(final Vector2 impulse) {
+        this.physicalBody.applyImpulse(impulse);
+    }
+
     @Override
     public boolean isStuck() {
         return this.stuck;
