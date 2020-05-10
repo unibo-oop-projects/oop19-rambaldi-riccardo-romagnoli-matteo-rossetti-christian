@@ -20,7 +20,7 @@ public interface GameWorld {
     void addBall(Ball ball);
 
     /**
-     * Method to add many {@link Obstacles} to the {@link GameWorld}
+     * Method to add many {@link Obstacles} to the {@link GameWorld}.
      * @param obstacles
      */
     void addObstacles(List<Obstacle> obstacles);
