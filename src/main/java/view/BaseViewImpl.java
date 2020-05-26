@@ -21,8 +21,9 @@ public class BaseViewImpl implements BaseView {
 
     /**
      * BaseView's constructor.
+     * 
      * @param stage
-     *          The main stage.
+     *                  The main stage.
      */
     public BaseViewImpl(final Stage stage) {
         this.stage = stage;
@@ -58,8 +59,8 @@ public class BaseViewImpl implements BaseView {
 
     @Override
     public void showLeaderboard() {
-        // TODO Auto-generated method stub
-        System.out.println("Leaderboard works");
+        LeaderboardView leaderboard = new LeaderboardViewImpl(this.controller, this.stage);
+        leaderboard.show();
     }
 
     private void setMenuDimension() {
