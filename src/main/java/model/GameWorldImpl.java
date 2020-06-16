@@ -1,0 +1,117 @@
+package model;
+
+import java.util.LinkedList;
+import java.util.List;
+
+import org.apache.commons.lang3.tuple.Pair;
+import org.dyn4j.collision.AxisAlignedBounds;
+import org.dyn4j.collision.Bounds;
+import org.dyn4j.dynamics.Body;
+import org.dyn4j.dynamics.BodyFixture;
+import org.dyn4j.dynamics.ContinuousDetectionMode;
+import org.dyn4j.dynamics.Settings;
+import org.dyn4j.dynamics.World;
+import org.dyn4j.geometry.Rectangle;
+
+public class GameWorldImpl implements GameWorld {
+
+    private static final double BORDER_WIDTH = 5; 
+
+    private World physicalWorld;
+    private Ball ball;
+    private BallLauncher ballLauncher;    
+    private List<Obstacle> obstacles;
+    private List<Obstacle> hitObstacles;
+
+    public GameWorldImpl() {
+        this.setPhysicalWorld();
+        this.obstacles = new LinkedList<Obstacle>();
+        this.hitObstacles = new LinkedList<Obstacle>();
+        this.ballLauncher = new BallLauncherImpl();
+    }    
+    
+    private void setPhysicalWorld() {
+        // create world bounds
+        Bounds worldBounds = new AxisAlignedBounds( WorldSettings.WORLD_WIDTH + 2 * BORDER_WIDTH, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH);
+        worldBounds.translate(- (WorldSettings.WORLD_WIDTH/2 + BORDER_WIDTH), - BORDER_WIDTH);
+        this.physicalWorld = new World(worldBounds);
+        // create world setting
+        Settings settings = new Settings();
+        settings.setContinuousDetectionMode(ContinuousDetectionMode.BULLETS_ONLY);
+        this.physicalWorld.setSettings(settings);
+        // create world borders
+        BodyFixture borderFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_HEIGHT));
+        Body leftBorder = new Body();
+        leftBorder.addFixture(borderFixture);
+        leftBorder.translate(- (WorldSettings.WORLD_WIDTH/2 + BORDER_WIDTH/2), WorldSettings.WORLD_HEIGHT/2);
+        this.physicalWorld.addBody(leftBorder);
+        Body rightBorder = new Body();
+        rightBorder.addFixture(borderFixture);
+        rightBorder.translate(WorldSettings.WORLD_WIDTH/2 + BORDER_WIDTH/2, WorldSettings.WORLD_HEIGHT/2);
+        this.physicalWorld.addBody(rightBorder);
+    }
+    
+    @Override
+    public void update(double elapsedTime, Pair<Double, Double> mousePosition) {
+        this.physicalWorld.update(elapsedTime);
+        this.obstacles.forEach(o -> {
+            o.update();
+            if(o.hit()) {
+                this.hitObstacles.add(o);
+                this.obstacles.remove(o);
+            }
+        });
+        this.ball.update();
+        if (this.ball.isStuck()) {
+            this.removeHitObstacles();
+        }
+        this.ballLauncher.update(mousePosition);
+
+    }
+
+    @Override
+    public void addBall(Ball ball) {
+        this.ball = ball;
+    }
+
+    @Override
+    public void addObstacles(List<Obstacle> obstacles) {
+        obstacles.forEach(o -> this.physicalWorld.addBody(o.getPhysicalBody()));
+        this.obstacles.addAll(obstacles);
+    }
+
+    @Override
+    public Ball getBall() {
+        return this.ball;
+    }
+
+    @Override
+    public List<Obstacle> getHitObstacles() {
+        return this.hitObstacles;
+    }
+
+    @Override
+    public List<Obstacle> getNotHitObstacles() {
+        return this.obstacles;
+    }
+
+    @Override
+    public void setNewTurn() {
+        this.physicalWorld.removeBody(this.ball.getPhysicalBody());
+        this.ballLauncher.load(this.ball);
+        this.physicalWorld.addBody(this.ball.getPhysicalBody());
+        this.removeHitObstacles();
+    }
+
+    @Override
+    public void resetWorldPhysics() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void removeHitObstacles() {
+        this.getNotHitObstacles().forEach(o -> this.physicalWorld.removeBody(o.getPhysicalBody());
+    }
+
+}
