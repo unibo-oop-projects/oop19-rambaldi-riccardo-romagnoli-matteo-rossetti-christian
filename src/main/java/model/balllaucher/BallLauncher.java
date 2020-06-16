@@ -1,4 +1,4 @@
-package model;
+package model.balllaucher;
 
 import java.util.List;
 
