@@ -1,4 +1,4 @@
-package model;
+package model.ball;
 
 import java.util.List;
 
@@ -21,65 +21,11 @@ public class BallImpl implements Ball {
     private boolean ready;
     private boolean stuck;
 
-    public BallImpl(final Pair<Double, Double> position) {
-        this.setPhysicalBody(position);
+    public BallImpl() {
+        this.setPhysicalBody(Pair.of(0., 0.));
         this.out = false;
         this.ready = false;
         this.stuck = false;
-    }
-
-    @Override
-    public void update() {
-        this.out = this.checkIfOut();
-        this.stuck = this.checkIfStuck();
-    }
-
-    @Override
-    public Pair<Double, Double> getPosition() {
-        Vector2 ballCentre = this.physicalBody.getWorldCenter();
-        return Pair.of(ballCentre.x, ballCentre.y);
-    }
-
-    @Override
-    public List<Double> getMeasure() {
-        return List.of(BALL_RADIUS);
-    }
-
-    protected final Body getPhysicalBody() {
-        return this.physicalBody;
-    }
-
-    @Override
-    public boolean isOut() {
-        return this.out;
-    }
-
-    @Override
-    public boolean isReadyToLaunch() {
-        return this.ready;
-    }
-
-    protected final void setReadyToLaunch(final boolean r) {
-        this.ready = r;
-        this.physicalBody.setActive(!r);
-    }
-
-    protected final void move(final Pair<Double, Double> position) {
-        Pair<Double, Double> currentPosition = this.getPosition();
-        this.physicalBody.translate(new Vector2(
-                                                    position.getLeft()  - currentPosition.getLeft(),
-                                                    position.getRight() - currentPosition.getRight()
-                                                )
-                                    );
-    }
-
-    protected final void launch(final Vector2 impulse) {
-        this.physicalBody.applyImpulse(impulse);
-    }
-
-    @Override
-    public boolean isStuck() {
-        return this.stuck;
     }
 
     private void setPhysicalBody(final Pair<Double, Double> position) {
@@ -97,8 +43,58 @@ public class BallImpl implements Ball {
         this.physicalBody.setGravityScale(2);
     }
 
+    @Override
+    public void update() {
+        this.out = this.checkIfOut();
+        this.stuck = this.checkIfStuck();
+    }
+
+    public final void move(final Pair<Double, Double> position) {
+        Pair<Double, Double> currentPosition = this.getPosition();
+        this.physicalBody.translate(new Vector2(
+                                                    position.getLeft()  - currentPosition.getLeft(),
+                                                    position.getRight() - currentPosition.getRight()
+                                                )
+                                    );
+    }
+
+    @Override
+    public Pair<Double, Double> getPosition() {
+        Vector2 ballCentre = this.physicalBody.getWorldCenter();
+        return Pair.of(ballCentre.x, ballCentre.y);
+    }
+
+    @Override
+    public List<Double> getMeasure() {
+        return List.of(BALL_RADIUS);
+    }
+
+    public final Body getPhysicalBody() {
+        return this.physicalBody;
+    }
+
+    @Override
+    public boolean isOut() {
+        return this.out;
+    }
+
     private boolean checkIfOut() {
         return !this.physicalBody.isActive() && this.getPosition().getRight() < 0;
+    }
+
+    @Override
+    public boolean isReadyToLaunch() {
+        return this.ready;
+    }
+
+    public final void setReadyToLaunch(final boolean r) {
+        this.ready = r;
+        this.physicalBody.setActive(!r);
+    }
+
+    @Override
+    public boolean isStuck() {
+        return this.stuck;
     }
 
     private boolean checkIfStuck() {
