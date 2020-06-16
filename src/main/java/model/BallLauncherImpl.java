@@ -5,6 +5,8 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.geometry.Vector2;
 
+import model.ball.Ball;
+
 public class BallLauncherImpl implements BallLauncher {
 
     private static final double LAUNCHER_WIDTH  = 10;
@@ -12,7 +14,7 @@ public class BallLauncherImpl implements BallLauncher {
 
     private static final double LAUNCH_IMPULSE = 20;
 
-    private BallImpl ball;
+    private Ball ball;
     private Pair<Double, Double> position;
 
     public BallLauncherImpl() {
@@ -27,7 +29,7 @@ public class BallLauncherImpl implements BallLauncher {
     }
 
     @Override
-    public void load(final BallImpl b) {
+    public void load(final Ball b) {
         this.ball = b;
         this.ball.move(this.getPosition());
         this.ball.setReadyToLaunch(true);
