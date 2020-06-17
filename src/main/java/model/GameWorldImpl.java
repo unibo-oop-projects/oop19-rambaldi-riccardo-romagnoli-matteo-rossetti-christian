@@ -13,6 +13,9 @@ import org.dyn4j.dynamics.Settings;
 import org.dyn4j.dynamics.World;
 import org.dyn4j.geometry.Rectangle;
 
+import model.ball.Ball;
+import model.balllaucher.BallLauncher;
+
 public class GameWorldImpl implements GameWorld {
 
     private static final double BORDER_WIDTH = 5; 

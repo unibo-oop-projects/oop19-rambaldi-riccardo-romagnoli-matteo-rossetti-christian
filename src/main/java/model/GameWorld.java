@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import model.ball.Ball;
+
 public interface GameWorld {
 
     /**

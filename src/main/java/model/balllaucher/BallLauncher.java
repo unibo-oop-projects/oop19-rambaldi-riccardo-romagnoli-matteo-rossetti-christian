@@ -1,8 +1,10 @@
-package model;
+package model.balllaucher;
 
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
+
+import model.ball.Ball;
 
 public interface BallLauncher {
 
@@ -14,7 +16,7 @@ public interface BallLauncher {
     /**
      * @param b the ball that has to be launched
      */
-    void load(BallImpl b);
+    void load(Ball b);
 
     /**
      * Method to launch the ball.

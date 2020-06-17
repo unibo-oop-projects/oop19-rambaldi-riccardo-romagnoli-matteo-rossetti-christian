@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
+import org.dyn4j.geometry.Vector2;
 
 /**
  * Interface to model the ball
@@ -44,6 +45,8 @@ public interface Ball {
      * @param r
      */
     void setReadyToLaunch(final boolean r);
+    
+    void launch(final Vector2 impulse);
 
     /**
      * 
