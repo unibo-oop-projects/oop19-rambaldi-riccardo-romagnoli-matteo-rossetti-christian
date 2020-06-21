@@ -49,6 +49,31 @@ public class BucketImpl extends Shape {
         this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight()), new Vector2(0, this.position.get(1).getRight()));
     }
 
+    public BucketImpl() {
+        this.position = new ArrayList<>();
+        this.triangle = new Body();
+        this.rectangle = new Body();
+        this.position.addAll(List.of(Pair.of(1., 3.5), Pair.of(1., 2.5), Pair.of(4., 2.5), Pair.of(-4., 2.5), Pair.of(-1., 2.5), Pair.of(-1., 3.5)));
+        double rectWidth = Math.sqrt(Math.pow(this.position.get(1).getRight() - this.position.get(4).getRight(), 2) 
+                + Math.pow(this.position.get(1).getLeft() - this.position.get(4).getLeft(), 2));
+        BodyFixture fix = new BodyFixture(new Triangle(new Vector2(this.position.get(0).getLeft(), this.position.get(0).getRight()),
+                new Vector2(this.position.get(1).getLeft(), this.position.get(1).getRight()), 
+                new Vector2(this.position.get(2).getLeft(), this.position.get(2).getRight())));
+        BodyFixture fix1 = new BodyFixture(new Triangle(new Vector2(this.position.get(3).getLeft(), this.position.get(3).getRight()),
+                new Vector2(this.position.get(4).getLeft(), this.position.get(4).getRight()),
+                new Vector2(this.position.get(5).getLeft(), this.position.get(5).getRight())));
+        BodyFixture fix2 = new BodyFixture(new Rectangle(rectWidth, rectHeight));
+        this.triangle.addFixture(fix);
+        this.triangle.addFixture(fix1);
+        this.rectangle.addFixture(fix2);
+        this.triangle.getFixture(0).setRestitution(0.5);
+        this.triangle.getFixture(1).setRestitution(0.5);
+        this.rectangle.translate(0, this.position.get(1).getRight());
+        this.triangle.setMass(MassType.INFINITE);
+        this.rectangle.setMass(MassType.INFINITE);
+        this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight()), new Vector2(0, this.position.get(1).getRight()));
+    }
+
     public final List<Pair<Double, Double>> getPositions() {
         return this.position;
     }
