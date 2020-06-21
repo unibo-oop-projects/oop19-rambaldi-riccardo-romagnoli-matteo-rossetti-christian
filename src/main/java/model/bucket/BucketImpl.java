@@ -1,4 +1,4 @@
-package model;
+package model.bucket;
 
 import java.awt.Toolkit;
 import java.util.ArrayList;
@@ -15,10 +15,8 @@ import org.dyn4j.geometry.Vector2;
 
 import javafx.scene.shape.Shape;
 
-public class Bucket extends Shape {
+public class BucketImpl extends Shape {
 
-    private static final double SCALE = 32;
-    private static final double WIDTH = (Toolkit.getDefaultToolkit().getScreenSize().width) / (2 * SCALE);
     private double linearVelocity = 0.1;
     private static final double rectHeight = 0.1;
 
@@ -27,7 +25,7 @@ public class Bucket extends Shape {
     private PrismaticJoint joint;
     private List<Pair<Double, Double>> position;
 
-    public Bucket(final List<Vector2> position) {
+    public BucketImpl(final List<Vector2> position) {
         this.position = new ArrayList<>();
         this.triangle = new Body();
         this.rectangle = new Body();
@@ -66,7 +64,7 @@ public class Bucket extends Shape {
         return isHit;
     }
 
-    protected final void update() {
+    public final void update() {
         List<Pair<Double, Double>> position = List.copyOf(this.position);
         this.invertX(this.position);
         this.triangle.translate(new Vector2(linearVelocity, 0.));
@@ -77,7 +75,7 @@ public class Bucket extends Shape {
     }
 
     private void invertX(final List<Pair<Double, Double>> positions) {
-        if (positions.get(0).getLeft() >= WIDTH || positions.get(4).getLeft() <= -WIDTH) {
+        if (positions.get(0).getLeft() >= WorldSettings.WORLD_WIDTH  || positions.get(4).getLeft() <= -WorldSettings.WORLD_WIDTH) {
             this.linearVelocity = -this.linearVelocity;
             this.joint.setMotorSpeed(linearVelocity);
         }
