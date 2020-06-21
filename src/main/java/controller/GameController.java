@@ -20,6 +20,20 @@ public interface GameController {
 
     /**
      * Returns to the main menu after the player wins or loses the game.
+     * @param playerName 
+     *      The name of the player.
      */
-    void endGame();
+    void endGame(String playerName);
+
+    /**
+     * Renders all the objects in the game world.
+     */
+    void render();
+
+    /**
+     * Checks if the game is over or not.
+     * @return
+     *      True if the game is over, False otherwise.
+     */
+    boolean isGameOver();
 }
