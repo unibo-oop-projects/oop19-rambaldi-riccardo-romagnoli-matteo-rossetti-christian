@@ -1,6 +1,4 @@
- package model;
-
-import java.util.List;
+ package model.obstacle;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
@@ -17,20 +15,18 @@ public class RectangularObstacle extends AbstractObstacle {
 
     private static final double GRAVITY = 50;
 
-    private double height;
-    private double width;
+    private double height = 1;
+    private double width = 2;
     private Pair<Double, Double> position;
     private Body physicalBody;
     private double angle;
     private ObstacleBehaviour color;
     private boolean hit;
 
-    public RectangularObstacle(final List<Double> measure, final Pair<Double, Double> position, final double angle, final ObstacleBehaviour color) {
+    public RectangularObstacle(final Pair<Double, Double> position, final double angle) {
         this.position = Pair.of(position.getLeft(), position.getRight());
         this.angle = angle;
-        this.color = color;
-        this.height = measure.get(0);
-        this.width = measure.get(1);
+        this.color = ObstacleBehaviour.BLU;
         this.physicalBody = new Body();
 
         BodyFixture fix = new BodyFixture(new Rectangle(width, height));
@@ -73,12 +69,19 @@ public class RectangularObstacle extends AbstractObstacle {
     }
 
     /**
-     * @return a list of 2 double: height and width of this obstacle.
+     * @return the width of this obstacle.
      */
-    @Override
-    public List<Double> getMeasure() {
+    public Double getWidth() {
         // TODO Auto-generated method stub
-        return List.of(width, height);
+        return this.width;
+    }
+
+    /**
+     * @return the height if this obstacle.
+     */
+    public Double getHeight() {
+        // TODO Auto-generated method stub
+        return this.height;
     }
 
     /**
@@ -94,7 +97,7 @@ public class RectangularObstacle extends AbstractObstacle {
      * @return this obstacle's body.
      */
     @Override
-    protected Body getPhysicalBody() {
+    public Body getPhysicalBody() {
         // TODO Auto-generated method stub
         return this.physicalBody;
     }
@@ -112,6 +115,12 @@ public class RectangularObstacle extends AbstractObstacle {
         if (this.hit()) {
             this.physicalBody.setActive(false);
         }
+    }
+
+    @Override
+    public void setObstacleBehaviour() {
+        // TODO Auto-generated method stub
+        this.color = ObstacleBehaviour.BLU;
     }
 
 }

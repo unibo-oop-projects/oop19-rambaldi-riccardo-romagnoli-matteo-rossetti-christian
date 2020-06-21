@@ -1,4 +1,4 @@
-package model;
+package model.obstacle;
 
 /**
  * Behaviour based on Obstacles's color. Each color has a different score. Only the GREEN

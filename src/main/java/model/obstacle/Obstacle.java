@@ -1,4 +1,4 @@
-package model;
+package model.obstacle;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
@@ -12,5 +12,7 @@ public interface Obstacle {
     void update();
 
     boolean hit();
+    
+    void setObstacleBehaviour();
 
 }
