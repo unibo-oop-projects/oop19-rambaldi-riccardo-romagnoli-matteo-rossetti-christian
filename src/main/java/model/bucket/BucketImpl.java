@@ -1,6 +1,5 @@
 package model.bucket;
 
-import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +46,7 @@ public class BucketImpl extends Shape {
         this.rectangle.translate(0, this.position.get(1).getRight());
         this.triangle.setMass(MassType.INFINITE);
         this.rectangle.setMass(MassType.INFINITE);
-        this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, (this.position.get(1).getRight()) * SCALE), new Vector2(0, this.position.get(1).getRight() * SCALE));
+        this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight()), new Vector2(0, this.position.get(1).getRight()));
     }
 
     public final List<Pair<Double, Double>> getPositions() {
