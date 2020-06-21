@@ -1,6 +1,5 @@
-package model;
+package model.obstacle;
 
-import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
@@ -15,17 +14,16 @@ public class CircularObstacle extends AbstractObstacle {
 
     private Body physicalBody;
     private boolean hit;
-    private List<Double> radius;
+    private Double radius = 2.;
     private Pair<Double, Double> position;
     private ObstacleBehaviour color;
 
-    public CircularObstacle(final double radius, final Pair<Double, Double> position, final ObstacleBehaviour color) {
+    public CircularObstacle(final Pair<Double, Double> position) {
         this.position = Pair.of(position.getLeft(), position.getRight());
-        this.radius.add(radius);
         this.physicalBody = new Body();
-        this.color = color;
+        this.color = ObstacleBehaviour.BLU;
 
-        BodyFixture fix = new BodyFixture(new Circle(this.radius.get(0)));
+        BodyFixture fix = new BodyFixture(new Circle(this.radius));
         this.physicalBody.addFixture(fix);
         this.physicalBody.setMass(MassType.INFINITE);
         this.physicalBody.translate(new Vector2(this.position.getLeft(), this.position.getRight()));
@@ -45,7 +43,7 @@ public class CircularObstacle extends AbstractObstacle {
     }
 
     @Override
-    protected final Body getPhysicalBody() {
+    public final Body getPhysicalBody() {
         // TODO Auto-generated method stub
         return this.physicalBody;
     }
@@ -56,8 +54,7 @@ public class CircularObstacle extends AbstractObstacle {
         return this.hit;
     }
 
-    @Override
-    public final List<Double> getMeasure() {
+    public final Double getRadius() {
         // TODO Auto-generated method stub
         return this.radius;
     }
@@ -74,6 +71,12 @@ public class CircularObstacle extends AbstractObstacle {
         if (this.hit()) {
             this.physicalBody.setActive(false);
         }
+    }
+
+    @Override
+    public void setObstacleBehaviour() {
+        // TODO Auto-generated method stub
+        this.color = ObstacleBehaviour.BLU;
     }
 
 }
