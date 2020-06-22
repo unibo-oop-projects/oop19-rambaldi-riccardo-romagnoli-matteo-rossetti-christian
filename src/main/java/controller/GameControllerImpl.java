@@ -1,0 +1,215 @@
+package controller;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
+
+import org.apache.commons.lang3.tuple.Pair;
+
+import javafx.scene.Group;
+import model.Ball;
+import model.BallImpl;
+import model.Character
+import model.CircularObstacle;
+import model.GameWorld
+import model.GameWorldImpl
+import model.Obstacle;
+import model.ObstacleBehaviour;
+import model.RectangularObstacle;
+import model.Score;
+import model.ScoreImpl;
+import view.ObstacleRenderer;
+/**
+ * The implementation of {@link GameController} interface.
+ */
+public class GameControllerImpl implements GameController {
+
+    private static final int NUMBER_OF_BALLS = 9;
+
+    private final BaseController baseController;
+    private String mapChosen;
+    private Character characterChosen;
+    private GameWorld gameWorld;
+    private Score score;
+    private ObstacleRenderer obstacleRenderer;
+    private BallLauncherRenderer ballLauncherRenderer;
+    private BucketRenderer bucketRenderer;
+    private BallRenderer ballRenderer;
+    private boolean gameOver;
+    private Pair<Double, Double> mousePosition;
+    private int ballsRemaining;
+    private boolean powerActive;
+
+    /**
+     * GameController's constructor.
+     * @param baseController
+     *      The instance of BaseController.
+     * @param mapChosen
+     *      The map chosen by the player.
+     * @param characterChosen
+     *      The character chosen by the player.
+     */
+    public GameControllerImpl(final BaseController baseController, final String mapChosen, final Character characterChosen) {
+        this.baseController = baseController;
+        this.characterChosen = characterChosen;
+        this.mapChosen = mapChosen;
+        this.score = new ScoreImpl();
+        this.obstacleRenderer = new ObstacleRenderer();
+        this.ballLauncherRenderer = new BallLauncherRenderer();
+        this.bucketRenderer = new BucketRenderer();
+        this.ballRenderer = new BallRenderer();
+        this.gameOver = false;
+        this.ballsRemaining = NUMBER_OF_BALLS;
+        this.mousePosition = Pair.of(0.0, 0.0);
+        this.powerActive = false;
+    }
+
+    private List<Obstacle> loadMap(final String mapChosen) {
+        List<Obstacle> obstaclesList = new LinkedList<>();
+        List<Obstacle> readyObstaclesList = new LinkedList<>();
+        File map = new File(ClassLoader.getSystemResource(mapChosen).toURI());
+        try (final BufferedReader r = new BufferedReader(new FileReader(map))) {
+            String line = null;
+            while ((line = r.readLine()) != null) {
+                String[] obstacleParameters = line.split(",");
+                Double posX = Double.parseDouble(obstacleParameters[1]);
+                Double posY = Double.parseDouble(obstacleParameters[2]);
+
+                if (obstacleParameters[0].equals("C")) {
+                    obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
+                } else {
+                    List<Double> measures = new LinkedList<>();
+                    Double angle = Double.parseDouble(obstacleParameters[3]);
+                    obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
+                }
+            }
+
+            this.setObstaclesBehaviour(obstaclesList, readyObstaclesList);
+        } catch (IOException exc) {
+            exc.printStackTrace();
+        }
+
+        return readyObstaclesList;
+    }
+
+    private void setObstaclesBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList) {
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, 25);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, 1);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, 1);
+        readyObstaclesList.addAll(obstaclesList);
+    }
+
+    private void assignBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList,
+                                 final ObstacleBehaviour behaviour, final int numObstacles) {
+        for (int i = numObstacles; i > 0; i--) {
+            int n = new Random().nextInt(obstaclesList.size());
+            Obstacle o = obstaclesList.get(n);
+            o.setObstacleBehaviour(behaviour);
+            readyObstaclesList.add(o);
+            obstaclesList.remove(o);
+        }
+    }
+
+    @Override
+    public void initialize() {
+        List<Obstacle> obstacleList = this.loadMap(this.mapChosen);
+        this.gameWorld = new GameWorldImpl();
+        Ball ball = new BallImpl();
+        this.gameWorld.addBall(ball);
+        this.gameWorld.addObstacles(obstacleList);
+    }
+
+    @Override
+    public void update(final double delta) {
+        this.gameWorld.update(delta, this.mousePosition);
+        if (!this.powerActive) {
+            this.gameWorld.getHitObstacles().forEach(o -> {
+                if (o.getBehaviour() == ObstacleBehaviour.GREEN) {
+                    this.powerActive = true;
+                    this.characterChosen.usePower(this.gameWorld);
+                    break;
+                }
+            });
+        }
+        if (this.gameWorld.getBall().isStuck()) {
+            this.cleanObstacles();
+        }
+        if (this.isTurnOver()) {
+            if (!this.gameWorld.getHitObstacles().isEmpty()) {
+                this.cleanObstacles();
+            }
+            if (this.powerActive) {
+                this.powerActive = false;
+            }
+            if (!this.gameWorld.getBucket().slamDunk()) {
+                this.ballsRemaining -= 1;
+            }
+            if (this.ballsRemaining == 0 || this.allRedsAreGone()) {
+                this.gameOver = true;
+            } else {
+                this.gameWorld.setNewTurn();
+            }
+        }
+    }
+
+    private void cleanObstacles() {
+        this.score.updateScore(this.gameWorld.getHitObstacles());
+        this.gameWorld.removeHitObstacles();
+    }
+
+    private boolean isTurnOver() {
+        return this.gameWorld.getBall().checkIfOut() || this.gameWorld.getBucket().slamDunk();
+    }
+
+    private boolean allRedsAreGone() {
+        int redsRemaining = 0;
+        this.gameWorld.getNoHitObstacles().forEach(o -> {
+            if (o.getBehaviour() == ObstacleBehaviour.RED) {
+                redsRemaining += 1;
+            }
+        });
+        if (redsRemaining == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void endGame(final String playerName) {
+        this.score.saveScore(playerName);
+        this.baseController.startProgram();
+    }
+
+    @Override
+    public void render(final Group gameContainer) {
+        gameContainer.getChildren().addAll(this.ballLauncherRenderer.render(this.gameWorld.getBallLauncher()));
+        gameContainer.getChildren().addAll(this.ballRenderer.render(this.gameWorld.getBall()));
+        gameContainer.getChildren().addAll(this.bucketRenderer.render(this.gameWorld.getBucket()));
+        gameContainer.getChildren().addAll(this.gameWorld.getNotHitObstacles().forEach(o -> this.obstacleRenderer.render(o)));
+    }
+
+    @Override
+    public boolean isGameOver() {
+        return this.gameOver;
+    }
+
+    @Override
+    public int getScore() {
+        return this.score.getCurrentScore();
+    }
+
+    @Override
+    public int getMultiplier() {
+        return this.score.getMultiplier();
+    }
+
+    @Override
+    public void setMousePosition(final Double posX, final Double posY) {
+        this.mousePosition = Pair.of(posX, posY);
+    }
+
+}
