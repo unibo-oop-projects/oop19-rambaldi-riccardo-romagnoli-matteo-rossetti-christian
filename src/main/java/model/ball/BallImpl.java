@@ -1,7 +1,5 @@
 package model.ball;
 
-import java.util.List;
-
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.dynamics.BodyFixture;
@@ -49,8 +47,9 @@ public class BallImpl implements Ball {
         this.stuck = this.checkIfStuck();
     }
 
-    public final void move(final Pair<Double, Double> position) {
-        Pair<Double, Double> currentPosition = this.getPosition();
+    @Override
+    public void move(final Pair<Double, Double> position) {
+        final Pair<Double, Double> currentPosition = this.getPosition();
         this.physicalBody.translate(new Vector2(
                                                     position.getLeft()  - currentPosition.getLeft(),
                                                     position.getRight() - currentPosition.getRight()
@@ -60,17 +59,34 @@ public class BallImpl implements Ball {
 
     @Override
     public Pair<Double, Double> getPosition() {
-        Vector2 ballCentre = this.physicalBody.getWorldCenter();
+        final Vector2 ballCentre = this.physicalBody.getWorldCenter();
         return Pair.of(ballCentre.x, ballCentre.y);
     }
 
     @Override
-    public List<Double> getMeasure() {
-        return List.of(BALL_RADIUS);
+    public Double getRadius() {
+        return this.physicalBody.getFixture(0).getShape().getRadius();
     }
 
-    public final Body getPhysicalBody() {
+    @Override
+    public Body getPhysicalBody() {
         return this.physicalBody;
+    }
+
+    @Override
+    public void setReadyToLaunch(final boolean r) {
+        this.ready = r;
+        this.physicalBody.setActive(!r);
+    }
+
+    @Override
+    public boolean isReadyToLaunch() {
+        return this.ready;
+    }
+
+    @Override
+    public void lauch(final Vector2 impulse) {
+        this.physicalBody.applyImpulse(impulse);
     }
 
     @Override
@@ -80,16 +96,6 @@ public class BallImpl implements Ball {
 
     private boolean checkIfOut() {
         return !this.physicalBody.isActive() && this.getPosition().getRight() < 0;
-    }
-
-    @Override
-    public boolean isReadyToLaunch() {
-        return this.ready;
-    }
-
-    public final void setReadyToLaunch(final boolean r) {
-        this.ready = r;
-        this.physicalBody.setActive(!r);
     }
 
     @Override
