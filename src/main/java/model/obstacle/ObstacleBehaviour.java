@@ -1,7 +1,7 @@
 package model.obstacle;
 
 /**
- * Behaviour based on Obstacles's color. Each color has a score except the GREEN which only activate
+ * The enumeration ObstacleBehaviour defines the behaviour based on the {@link Obstacle}'s color. Each color has a score except the GREEN which only activate
  * the superpower. 
  */
 
