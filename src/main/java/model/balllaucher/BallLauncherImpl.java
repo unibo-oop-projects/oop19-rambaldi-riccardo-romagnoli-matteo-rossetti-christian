@@ -16,14 +16,14 @@ public class BallLauncherImpl implements BallLauncher {
     private Pair<Double, Double> position;
 
     public BallLauncherImpl() {
-        this.position = Pair.of(0., WorldSettings.WORLD_HEIGTH - LAUNCHER_HEIGHT);
+        this.position = Pair.of(0., WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT);
     }
 
     @Override
     public void update(final Pair<Double, Double> mousePosition) {
         Vector2 newPosition = new Vector2(mousePosition.getLeft(), mousePosition.getRight());
         newPosition.multiply(LAUNCHER_HEIGHT / newPosition.getMagnitude());
-        this.position = Pair.of(newPosition.x, newPosition.y + WorldSettings.WORLD_HEIGTH);
+        this.position = Pair.of(newPosition.x, newPosition.y + WorldSettings.WORLD_HEIGHT);
     }
 
     @Override
