@@ -39,12 +39,12 @@ public class GameWorldImpl implements GameWorld {
         this.bucket = new BucketImpl();
         this.obstacles = new LinkedList<Obstacle>();
         this.hitObstacles = new LinkedList<Obstacle>();
-    }    
-    
+    }
+
     private void setPhysicalWorld() {
         // create world bounds
-        Bounds worldBounds = new AxisAlignedBounds( WorldSettings.WORLD_WIDTH + 2 * BORDER_WIDTH, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH);
-        worldBounds.translate(- (WorldSettings.WORLD_WIDTH/2 + BORDER_WIDTH), - BORDER_WIDTH);
+        Bounds worldBounds = new AxisAlignedBounds(WorldSettings.WORLD_WIDTH + 2 * BORDER_WIDTH, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH);
+        worldBounds.translate(-(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH), -BORDER_WIDTH);
         this.physicalWorld = new World(worldBounds);
         // create world setting
         Settings settings = new Settings();
@@ -54,20 +54,20 @@ public class GameWorldImpl implements GameWorld {
         BodyFixture borderFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_HEIGHT));
         Body leftBorder = new Body();
         leftBorder.addFixture(borderFixture);
-        leftBorder.translate(- (WorldSettings.WORLD_WIDTH/2 + BORDER_WIDTH/2), WorldSettings.WORLD_HEIGHT/2);
+        leftBorder.translate(-(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2), WorldSettings.WORLD_HEIGHT / 2);
         this.physicalWorld.addBody(leftBorder);
         Body rightBorder = new Body();
         rightBorder.addFixture(borderFixture);
-        rightBorder.translate(WorldSettings.WORLD_WIDTH/2 + BORDER_WIDTH/2, WorldSettings.WORLD_HEIGHT/2);
+        rightBorder.translate(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2, WorldSettings.WORLD_HEIGHT / 2);
         this.physicalWorld.addBody(rightBorder);
     }
-    
+
     @Override
-    public void update(double elapsedTime, Pair<Double, Double> mousePosition) {
+    public void update(final double elapsedTime, final Pair<Double, Double> mousePosition) {
         this.physicalWorld.update(elapsedTime);
         this.obstacles.forEach(o -> {
             o.update();
-            if(o.hit()) {
+            if (this.obstacles.contains(o) && o.hit()) {
                 this.hitObstacles.add(o);
                 this.obstacles.remove(o);
             }
@@ -82,17 +82,17 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
-    public void setBall(Ball ball) {
+    public void setBall(final Ball ball) {
         this.ball = ball;
     }
 
     @Override
-    public void setBucket(Bucket bucket) {
+    public void setBucket(final Bucket bucket) {
         this.bucket = bucket;
     }
 
     @Override
-    public void addObstacles(List<Obstacle> obstacles) {
+    public void addObstacles(final List<Obstacle> obstacles) {
         obstacles.forEach(o -> this.physicalWorld.addBody(o.getPhysicalBody()));
         this.obstacles.addAll(obstacles);
     }

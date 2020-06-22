@@ -57,9 +57,9 @@ public interface GameWorld {
     void setNewTurn();
 
     /**
-     * Reset the physical properties of the {@link GameWorld} to default.
+     * Reset the {@link GameWorld} to his initial state.
      */
-    void resetWorldPhysics();
+    void resetWorld();
 
     /**
      * Method to remove from the {@link GameWolrd} all the {@link Obstacle} that have been hit.
