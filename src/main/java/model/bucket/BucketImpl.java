@@ -14,7 +14,12 @@ import org.dyn4j.geometry.Vector2;
 
 import javafx.scene.shape.Shape;
 
-public class BucketImpl extends Shape {
+/**
+ * The BucketImpl class implements the Bucket interface to create a bucket moving one side to the other of the stage. This class has two constructor: one which
+ * creates a bucket with the given posisions of the vertices, while the other create a bucket with default vertices.
+ */
+
+public class BucketImpl implements Bucket {
 
     private double linearVelocity = 0.1;
     private static final double rectHeight = 0.1;
@@ -74,20 +79,24 @@ public class BucketImpl extends Shape {
         this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight()), new Vector2(0, this.position.get(1).getRight()));
     }
 
+    @Override
     public final List<Pair<Double, Double>> getPositions() {
         return this.position;
     }
 
+    @Override
     public final PrismaticJoint getPhysicalBody() {
         return this.joint;
     }
 
+    @Override
     public final boolean slamDunk() {
         boolean isHit = !this.joint.getBody1().getContacts(false).isEmpty();
         this.joint.getBody1().getContacts(false).clear();
         return isHit;
     }
 
+    @Override
     public final void update() {
         List<Pair<Double, Double>> position = List.copyOf(this.position);
         this.invertX(this.position);
@@ -101,7 +110,6 @@ public class BucketImpl extends Shape {
     private void invertX(final List<Pair<Double, Double>> positions) {
         if (positions.get(0).getLeft() >= WorldSettings.WORLD_WIDTH  || positions.get(4).getLeft() <= -WorldSettings.WORLD_WIDTH) {
             this.linearVelocity = -this.linearVelocity;
-            this.joint.setMotorSpeed(linearVelocity);
         }
     }
 
