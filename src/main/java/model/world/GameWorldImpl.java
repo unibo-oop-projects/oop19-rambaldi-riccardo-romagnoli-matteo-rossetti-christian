@@ -121,14 +121,15 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
-    public void resetWorldPhysics() {
-        // TODO Auto-generated method stub
-
+    public void resetWorld() {
+        this.ball = new BallImpl();
+        this.bucket = new BucketImpl();
+        this.physicalWorld.setGravity(World.EARTH_GRAVITY);
     }
 
     @Override
     public void removeHitObstacles() {
-        this.getNotHitObstacles().forEach(o -> this.physicalWorld.setBall(o.getPhysicalBody());
+        this.getNotHitObstacles().forEach(o -> this.physicalWorld.setBall(o.getPhysicalBody()));
     }
 
     @Override
