@@ -14,8 +14,11 @@ import org.dyn4j.dynamics.World;
 import org.dyn4j.geometry.Rectangle;
 
 import model.ball.Ball;
+import model.ball.BallImpl;
 import model.balllaucher.BallLauncher;
 import model.balllaucher.BallLauncherImpl;
+import model.bucket.Bucket;
+import model.bucket.BucketImpl;
 import model.obstacle.Obstacle;
 
 public class GameWorldImpl implements GameWorld {
@@ -24,15 +27,18 @@ public class GameWorldImpl implements GameWorld {
 
     private World physicalWorld;
     private Ball ball;
-    private BallLauncher ballLauncher;    
+    private BallLauncher ballLauncher;
+    private Bucket bucket;
     private List<Obstacle> obstacles;
     private List<Obstacle> hitObstacles;
 
     public GameWorldImpl() {
         this.setPhysicalWorld();
+        this.ball = new BallImpl();
+        this.ballLauncher = new BallLauncherImpl();
+        this.bucket = new BucketImpl();
         this.obstacles = new LinkedList<Obstacle>();
         this.hitObstacles = new LinkedList<Obstacle>();
-        this.ballLauncher = new BallLauncherImpl();
     }    
     
     private void setPhysicalWorld() {
@@ -71,12 +77,18 @@ public class GameWorldImpl implements GameWorld {
             this.removeHitObstacles();
         }
         this.ballLauncher.update(mousePosition);
+        this.bucket.update();
 
     }
 
     @Override
     public void setBall(Ball ball) {
         this.ball = ball;
+    }
+
+    @Override
+    public void setBucket(Bucket bucket) {
+        this.bucket = bucket;
     }
 
     @Override

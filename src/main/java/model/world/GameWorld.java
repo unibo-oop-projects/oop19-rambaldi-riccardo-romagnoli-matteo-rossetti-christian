@@ -5,6 +5,7 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 
 import model.ball.Ball;
+import model.bucket.Bucket;
 import model.obstacle.Obstacle;
 
 public interface GameWorld {
@@ -21,6 +22,12 @@ public interface GameWorld {
      * @param ball
      */
     void setBall(Ball ball);
+
+    /**
+     * Method to set the {@link Bucket} of the {@link GameWorld}.
+     * @param bucket
+     */
+    void setBucket(Bucket bucket);
 
     /**
      * Method to add many {@link Obstacles} to the {@link GameWorld}.
