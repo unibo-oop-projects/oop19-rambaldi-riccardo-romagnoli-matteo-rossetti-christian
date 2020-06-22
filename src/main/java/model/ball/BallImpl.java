@@ -39,9 +39,9 @@ public class BallImpl implements Ball {
 
     private void setPhysicalBody(final double radius) {
         //set the shape
-        Circle shape = new Circle(radius);
+        final Circle shape = new Circle(radius);
         //set the fixture
-        BodyFixture fixture = new BodyFixture(shape);
+        final BodyFixture fixture = new BodyFixture(shape);
         fixture.setRestitution(BALL_RESTITUTION);
         //set the body
         this.physicalBody = new Body();
