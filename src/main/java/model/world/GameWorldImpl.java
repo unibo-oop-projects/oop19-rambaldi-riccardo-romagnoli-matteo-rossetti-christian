@@ -1,4 +1,4 @@
-package model;
+package model.world;
 
 import java.util.LinkedList;
 import java.util.List;

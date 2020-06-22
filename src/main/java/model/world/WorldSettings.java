@@ -1,4 +1,4 @@
-package model;
+package model.world;
 
 public final class WorldSettings {
 
