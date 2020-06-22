@@ -95,7 +95,7 @@ public class BallImpl implements Ball {
     }
 
     @Override
-    public void lauch(final Vector2 impulse) {
+    public void launch(final Vector2 impulse) {
         this.physicalBody.applyImpulse(impulse);
     }
 

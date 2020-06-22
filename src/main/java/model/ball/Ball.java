@@ -54,7 +54,7 @@ public interface Ball {
      * Method to launch the {@link Ball}.
      * @param impulse the force to apply to the Ball 
      */
-    void lauch(Vector2 impulse);
+    void launch(Vector2 impulse);
 
     /**
      * 
