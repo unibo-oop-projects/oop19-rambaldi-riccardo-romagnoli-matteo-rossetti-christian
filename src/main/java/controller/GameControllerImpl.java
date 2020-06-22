@@ -11,17 +11,20 @@ import java.util.Random;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javafx.scene.Group;
-import model.Ball;
-import model.BallImpl;
-import model.Character
-import model.CircularObstacle;
-import model.GameWorld
-import model.GameWorldImpl
-import model.Obstacle;
-import model.ObstacleBehaviour;
-import model.RectangularObstacle;
+import model.Character;
 import model.Score;
 import model.ScoreImpl;
+import model.ball.Ball;
+import model.ball.BallImpl;
+import model.obstacle.CircularObstacle;
+import model.obstacle.Obstacle;
+import model.obstacle.ObstacleBehaviour;
+import model.obstacle.RectangularObstacle;
+import model.world.GameWorld;
+import model.world.GameWorldImpl;
+import view.BallLauncherRenderer;
+import view.BallRenderer;
+import view.BucketRenderer;
 import view.ObstacleRenderer;
 /**
  * The implementation of {@link GameController} interface.
@@ -72,7 +75,7 @@ public class GameControllerImpl implements GameController {
         List<Obstacle> obstaclesList = new LinkedList<>();
         List<Obstacle> readyObstaclesList = new LinkedList<>();
         File map = new File(ClassLoader.getSystemResource(mapChosen).toURI());
-        try (final BufferedReader r = new BufferedReader(new FileReader(map))) {
+        try (BufferedReader r = new BufferedReader(new FileReader(map))) {
             String line = null;
             while ((line = r.readLine()) != null) {
                 String[] obstacleParameters = line.split(",");
@@ -119,7 +122,7 @@ public class GameControllerImpl implements GameController {
         List<Obstacle> obstacleList = this.loadMap(this.mapChosen);
         this.gameWorld = new GameWorldImpl();
         Ball ball = new BallImpl();
-        this.gameWorld.addBall(ball);
+        this.gameWorld.setBall(ball);
         this.gameWorld.addObstacles(obstacleList);
     }
 
@@ -162,12 +165,12 @@ public class GameControllerImpl implements GameController {
     }
 
     private boolean isTurnOver() {
-        return this.gameWorld.getBall().checkIfOut() || this.gameWorld.getBucket().slamDunk();
+        return this.gameWorld.getBall().isOut() || this.gameWorld.getBucket().slamDunk();
     }
 
     private boolean allRedsAreGone() {
         int redsRemaining = 0;
-        this.gameWorld.getNoHitObstacles().forEach(o -> {
+        this.gameWorld.getNotHitObstacles().forEach(o -> {
             if (o.getBehaviour() == ObstacleBehaviour.RED) {
                 redsRemaining += 1;
             }
@@ -189,7 +192,7 @@ public class GameControllerImpl implements GameController {
         gameContainer.getChildren().addAll(this.ballLauncherRenderer.render(this.gameWorld.getBallLauncher()));
         gameContainer.getChildren().addAll(this.ballRenderer.render(this.gameWorld.getBall()));
         gameContainer.getChildren().addAll(this.bucketRenderer.render(this.gameWorld.getBucket()));
-        gameContainer.getChildren().addAll(this.gameWorld.getNotHitObstacles().forEach(o -> this.obstacleRenderer.render(o)));
+        this.gameWorld.getNotHitObstacles().forEach(o -> gameContainer.getChildren().addAll(this.obstacleRenderer.render(o)));
     }
 
     @Override

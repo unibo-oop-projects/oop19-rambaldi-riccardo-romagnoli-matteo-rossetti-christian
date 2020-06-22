@@ -4,6 +4,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.geometry.Vector2;
 
 import model.ball.Ball;
+import model.world.WorldSettings;
 
 public class BallLauncherImpl implements BallLauncher {
 

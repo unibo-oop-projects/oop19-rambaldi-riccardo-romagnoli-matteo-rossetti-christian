@@ -9,6 +9,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.balllaucher.BallLauncher;
+import model.world.WorldSettings;
 
 public class BallLauncherRenderer {
 

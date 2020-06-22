@@ -10,6 +10,9 @@ import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import model.obstacle.Obstacle;
+import model.obstacle.ObstacleBehaviour;
+
 /**
  * This is the implementation of {@link Score} interface.
  *

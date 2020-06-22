@@ -2,6 +2,8 @@ package model;
 
 import java.util.List;
 
+import model.obstacle.Obstacle;
+
 /**
  * This interface manages the in game score system.
  *

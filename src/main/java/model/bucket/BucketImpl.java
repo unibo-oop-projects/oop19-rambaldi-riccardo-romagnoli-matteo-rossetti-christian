@@ -12,7 +12,7 @@ import org.dyn4j.geometry.Rectangle;
 import org.dyn4j.geometry.Triangle;
 import org.dyn4j.geometry.Vector2;
 
-import javafx.scene.shape.Shape;
+import model.world.WorldSettings;
 
 /**
  * The BucketImpl class implements the Bucket interface to create a bucket moving one side to the other of the stage. This class has two constructor: one which

@@ -7,12 +7,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import model.ball.Ball;
 
-public class BallRender {
+public class BallRenderer {
 
     private static final double SCALE = 32; //TODO move scale in a view settings file
     private static final Color BALL_COLOUR = Color.BLACK;
 
-    public BallRender() {
+    public BallRenderer() {
     }
 
     public final List<Node> render(final Ball b) {
