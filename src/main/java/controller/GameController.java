@@ -1,5 +1,7 @@
 package controller;
 
+import javafx.scene.Group;
+
 /**
  * This is the controller associated with GameView. It allows to create and update the world with its
  * components, it also manages the initialization and the end of the game.
@@ -27,8 +29,10 @@ public interface GameController {
 
     /**
      * Renders all the objects in the game world.
+     * @param gameContainer
+     *      The group where all the objects are rendered.
      */
-    void render();
+    void render(Group gameContainer);
 
     /**
      * Checks if the game is over or not.
@@ -36,4 +40,27 @@ public interface GameController {
      *      True if the game is over, False otherwise.
      */
     boolean isGameOver();
+
+    /**
+     * Gets the player's actual score.
+     * @return
+     *      The player' score.
+     */
+    int getScore();
+
+    /**
+     * Gets the player's current multiplier.
+     * @return
+     *      The player's multiplier
+     */
+    int getMultiplier();
+
+    /**
+     * Sets the current mouse position.
+     * @param posX
+     *      The X coordinate of the mouse current position.
+     * @param posY
+     *      The Y coordinate of the mouse current position.
+     */
+    void setMousePosition(Double posX, Double posY);
 }
