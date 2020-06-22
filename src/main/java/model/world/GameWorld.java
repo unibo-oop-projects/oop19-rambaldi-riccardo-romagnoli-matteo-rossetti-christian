@@ -5,6 +5,7 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 
 import model.ball.Ball;
+import model.obstacle.Obstacle;
 
 public interface GameWorld {
 
@@ -16,10 +17,10 @@ public interface GameWorld {
     void update(double elapsedTime, Pair<Double, Double> mousePosition);
 
     /**
-     * Method to add a {@link Ball} to the {@link GameWorld}.
+     * Method to set the {@link Ball} of the {@link GameWorld}.
      * @param ball
      */
-    void addBall(Ball ball);
+    void setBall(Ball ball);
 
     /**
      * Method to add many {@link Obstacles} to the {@link GameWorld}.

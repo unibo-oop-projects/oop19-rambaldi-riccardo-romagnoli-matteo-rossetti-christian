@@ -15,6 +15,8 @@ import org.dyn4j.geometry.Rectangle;
 
 import model.ball.Ball;
 import model.balllaucher.BallLauncher;
+import model.balllaucher.BallLauncherImpl;
+import model.obstacle.Obstacle;
 
 public class GameWorldImpl implements GameWorld {
 
@@ -73,7 +75,7 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
-    public void addBall(Ball ball) {
+    public void setBall(Ball ball) {
         this.ball = ball;
     }
 
@@ -114,7 +116,7 @@ public class GameWorldImpl implements GameWorld {
 
     @Override
     public void removeHitObstacles() {
-        this.getNotHitObstacles().forEach(o -> this.physicalWorld.removeBody(o.getPhysicalBody());
+        this.getNotHitObstacles().forEach(o -> this.physicalWorld.setBall(o.getPhysicalBody());
     }
 
 }
