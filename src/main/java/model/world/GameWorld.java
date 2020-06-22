@@ -6,6 +6,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.World;
 
 import model.ball.Ball;
+import model.balllaucher.BallLauncher;
 import model.bucket.Bucket;
 import model.obstacle.Obstacle;
 
@@ -31,6 +32,12 @@ public interface GameWorld {
     void setBucket(Bucket bucket);
 
     /**
+     * Method to set the gravity of the {@link GameWorld}'s physicalWorld.
+     * @param gravity
+     */
+    void setGravity(double gravity);
+
+    /**
      * Method to add many {@link Obstacles} to the {@link GameWorld}.
      * @param obstacles
      */
@@ -40,6 +47,16 @@ public interface GameWorld {
      * @return the {@link Ball} of the {@link GameWorld}
      */
     Ball getBall();
+
+    /**
+     * @return the {@link BallLauncher} of the {@link GameWorld}
+     */
+    BallLauncher getBallLauncher();
+
+    /**
+     * @return the {@link Bucket} of the {@link GameWorld}
+     */
+    Bucket getBucket();
 
     /**
      * @return a list of {@link Obstacle} that have been hit in the current turn 
@@ -65,10 +82,5 @@ public interface GameWorld {
      * Method to remove from the {@link GameWolrd} all the {@link Obstacle} that have been hit.
      */
     void removeHitObstacles();
-
-    /**
-     * @return the {@link World} of the {@link GameWorld}
-     */
-    World getPhysicalWorld();
 
 }

@@ -12,6 +12,7 @@ import org.dyn4j.dynamics.ContinuousDetectionMode;
 import org.dyn4j.dynamics.Settings;
 import org.dyn4j.dynamics.World;
 import org.dyn4j.geometry.Rectangle;
+import org.dyn4j.geometry.Vector2;
 
 import model.ball.Ball;
 import model.ball.BallImpl;
@@ -103,6 +104,16 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
+    public BallLauncher getBallLauncher() {
+        return this.ballLauncher;
+    }
+
+    @Override
+    public Bucket getBucket() {
+        return this.bucket;
+    }
+
+    @Override
     public List<Obstacle> getHitObstacles() {
         return this.hitObstacles;
     }
@@ -133,8 +144,8 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
-    public World getPhysicalWorld() {
-        return this.physicalWorld;
+    public void setGravity(final double gravity) {
+        this.physicalWorld.setGravity(new Vector2(0., -gravity));
     }
 
 }
