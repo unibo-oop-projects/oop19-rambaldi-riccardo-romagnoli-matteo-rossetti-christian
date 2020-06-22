@@ -16,8 +16,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
-import model.Character;
 import javafx.stage.Stage;
+import model.character.Character;
 /**
  * This is the implementation of {@link GameView} interface.
  */

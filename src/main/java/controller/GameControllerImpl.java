@@ -11,11 +11,11 @@ import java.util.Random;
 import org.apache.commons.lang3.tuple.Pair;
 
 import javafx.scene.Group;
-import model.Character;
 import model.Score;
 import model.ScoreImpl;
 import model.ball.Ball;
 import model.ball.BallImpl;
+import model.character.Character;
 import model.obstacle.CircularObstacle;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
