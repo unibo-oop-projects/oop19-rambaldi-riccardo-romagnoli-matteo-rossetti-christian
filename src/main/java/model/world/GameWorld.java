@@ -3,6 +3,7 @@ package model.world;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.dyn4j.dynamics.World;
 
 import model.ball.Ball;
 import model.bucket.Bucket;
@@ -64,5 +65,10 @@ public interface GameWorld {
      * Method to remove from the {@link GameWolrd} all the {@link Obstacle} that have been hit.
      */
     void removeHitObstacles();
+
+    /**
+     * @return the {@link World} of the {@link GameWorld}
+     */
+    World getPhysicalWorld();
 
 }

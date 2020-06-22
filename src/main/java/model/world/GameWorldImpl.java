@@ -131,4 +131,9 @@ public class GameWorldImpl implements GameWorld {
         this.getNotHitObstacles().forEach(o -> this.physicalWorld.setBall(o.getPhysicalBody());
     }
 
+    @Override
+    public World getPhysicalWorld() {
+        return this.physicalWorld;
+    }
+
 }
