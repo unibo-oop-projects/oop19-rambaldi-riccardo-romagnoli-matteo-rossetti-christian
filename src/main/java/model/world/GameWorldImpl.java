@@ -140,7 +140,8 @@ public class GameWorldImpl implements GameWorld {
 
     @Override
     public void removeHitObstacles() {
-        this.getNotHitObstacles().forEach(o -> this.physicalWorld.setBall(o.getPhysicalBody()));
+        this.getNotHitObstacles().forEach(o -> this.physicalWorld.removeBody(o.getPhysicalBody()));
+        this.hitObstacles.clear();
     }
 
     @Override
