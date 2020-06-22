@@ -1,29 +1,59 @@
 package view;
 
-import org.apache.commons.lang3.tuple.Pair;
-
+import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import model.obstacle.Obstacle;
+import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleType;
+
+/**
+ * The Obstacle Renderer class renders the obstacles.
+ */
 
 public class ObstacleRenderer {
 
-    public static final double SCALE = 32;
-
     public ObstacleRenderer() {
-
     }
 
-    public final Rectangle RectangleRenderer(final double height, final double width, final Pair<Double, Double> position, final double angle, final Color color) {
-        Rectangle rectangle = new Rectangle(width * SCALE, height * SCALE, color);
-        rectangle.setX(((position.getLeft() - width) / 2) * SCALE);
-        rectangle.setY(((position.getRight() - height) / 2) * SCALE);
+    /**
+     * Renders the given obstacle, based on its shape.
+     * @param obstacle to render.
+     * @return the rendered obstacle ({@link Circle} or {@link Rectangle).
+     */
+    public final Node render(final Obstacle obstacle) {
+        if (obstacle.getType().equals(ObstacleType.CIRCLE)) {
+            return this.RectangleRenderer(obstacle);
+        } else {
+            return this.CircleRenderer(obstacle);
+        }
+    }
+ 
+    private Rectangle RectangleRenderer(final Obstacle obstacle) {
+        Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0), obstacle.getMeasures().get(1), this.getColor(obstacle.getBehaviour()));
+        rectangle.setX(obstacle.getPosition().getLeft());
+        rectangle.setY(obstacle.getPosition().getRight());
         return rectangle;
     }
 
-    public final Circle CircleRenderer(final double radius, final Pair<Double, Double> position, final Color color) {
-        Circle circle = new Circle(((position.getLeft() - radius) / 2) * SCALE, ((position.getRight() - radius) / 2) * SCALE, radius * SCALE, color);
+    private Circle CircleRenderer(final Obstacle obstacle) {
+        Circle circle = new Circle(obstacle.getPosition().getLeft(), obstacle.getPosition().getRight(), obstacle.getMeasures().get(0), this.getColor(obstacle.getBehaviour()));
         return circle;
     }
 
+ 
+
+    private Color getColor(final ObstacleBehaviour behaviour) {
+        Color color = null;
+        switch (behaviour) {
+            case BLU: color = Color.BLUE;
+            case GREEN: color = Color.GREEN;
+            case PURPLE: color = Color.PURPLE;
+            case RED: color = Color.RED;
+            default:
+                break;
+        }
+        return color;
+    }
 }
