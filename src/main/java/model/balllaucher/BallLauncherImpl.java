@@ -1,33 +1,33 @@
-package model;
-
-import java.util.List;
+package model.balllaucher;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.geometry.Vector2;
 
+import model.ball.Ball;
+
 public class BallLauncherImpl implements BallLauncher {
 
     private static final double LAUNCHER_WIDTH  = 10;
-    private static final double LAUNCHER_HEIGTH = 15;
+    private static final double LAUNCHER_HEIGHT = 15;
 
     private static final double LAUNCH_IMPULSE = 20;
 
-    private BallImpl ball;
+    private Ball ball;
     private Pair<Double, Double> position;
 
     public BallLauncherImpl() {
-        this.position = Pair.of(0., WorldSettings.WORLD_HEIGTH - LAUNCHER_HEIGTH);
+        this.position = Pair.of(0., WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT);
     }
 
     @Override
     public void update(final Pair<Double, Double> mousePosition) {
         Vector2 newPosition = new Vector2(mousePosition.getLeft(), mousePosition.getRight());
-        newPosition.multiply(LAUNCHER_HEIGTH / newPosition.getMagnitude());
-        this.position = Pair.of(newPosition.x, newPosition.y + WorldSettings.WORLD_HEIGTH);
+        newPosition.multiply(LAUNCHER_HEIGHT / newPosition.getMagnitude());
+        this.position = Pair.of(newPosition.x, newPosition.y + WorldSettings.WORLD_HEIGHT);
     }
 
     @Override
-    public void load(final BallImpl b) {
+    public void load(final Ball b) {
         this.ball = b;
         this.ball.move(this.getPosition());
         this.ball.setReadyToLaunch(true);
@@ -47,8 +47,13 @@ public class BallLauncherImpl implements BallLauncher {
     }
 
     @Override
-    public List<Double> getMeasure() {
-        return List.of(LAUNCHER_WIDTH, LAUNCHER_HEIGTH);
+    public double getWidth() {
+        return LAUNCHER_WIDTH;
+    }
+
+    @Override
+    public double getHeight() {
+        return LAUNCHER_HEIGHT;
     }
 
 }

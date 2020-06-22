@@ -1,20 +1,21 @@
-package model;
-
-import java.util.List;
+package model.balllaucher;
 
 import org.apache.commons.lang3.tuple.Pair;
+
+import model.ball.Ball;
 
 public interface BallLauncher {
 
     /**
      * Method to update the status of the BallLauncher.
+     * @param mousePosition
      */
     void update(Pair<Double, Double> mousePosition);
 
     /**
      * @param b the ball that has to be launched
      */
-    void load(BallImpl b);
+    void load(Ball b);
 
     /**
      * Method to launch the ball.
@@ -27,7 +28,12 @@ public interface BallLauncher {
     Pair<Double, Double> getPosition();
 
     /**
-     * @return the width and height of the launcher
+     * @return the width of the launcher
      */
-    List<Double> getMeasure();
+    double getWidth();
+
+    /**
+     * @return the height of the launcher
+     */
+    double getHeight();
 }
