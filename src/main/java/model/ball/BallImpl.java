@@ -19,17 +19,27 @@ public class BallImpl implements Ball {
     private boolean ready;
     private boolean stuck;
 
-    public BallImpl() {
-        this.setPhysicalBody(Pair.of(0., 0.));
+    /**
+     * Constructor with custom dimension.
+     * @param radius of the Ball
+     */
+    public BallImpl(final double radius) {
+        this.setPhysicalBody(radius);
         this.out = false;
         this.ready = false;
         this.stuck = false;
     }
 
-    private void setPhysicalBody(final Pair<Double, Double> position) {
+    /**
+     * Constructor with default dimension.
+     */
+    public BallImpl() {
+        this(BALL_RADIUS);
+    }
+
+    private void setPhysicalBody(final double radius) {
         //set the shape
-        Circle shape = new Circle(BALL_RADIUS);
-        shape.translate(position.getLeft(), position.getRight());
+        Circle shape = new Circle(radius);
         //set the fixture
         BodyFixture fixture = new BodyFixture(shape);
         fixture.setRestitution(BALL_RESTITUTION);
