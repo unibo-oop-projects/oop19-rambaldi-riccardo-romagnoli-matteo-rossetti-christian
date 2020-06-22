@@ -2,11 +2,10 @@ package view;
 
 import java.util.List;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import model.ball.Ball;
 
 public class BallRender {
 
@@ -16,9 +15,9 @@ public class BallRender {
     public BallRender() {
     }
 
-    public final List<Node> render(final Pair<Double, Double> position, final List<Double> measure) {
-        double radius = measure.get(0);
-        Circle ball = new Circle(position.getLeft() * SCALE, position.getRight() * SCALE, radius * SCALE, BALL_COLOUR);
+    public final List<Node> render(final Ball b) {
+        double radius = b.getRadius();
+        Circle ball = new Circle(b.getPosition().getLeft() * SCALE, b.getPosition().getRight() * SCALE, radius * SCALE, BALL_COLOUR);
         return List.of(ball);
     }
 
