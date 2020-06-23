@@ -35,6 +35,7 @@ public class GameViewImpl implements GameView {
     private Label playerLabel;
     private Label scoreLabel;
     private Label multiplierLabel;
+    private Label ballsRemainingLabel;
 
     /**
      * The constructor of GameViewImpl.
@@ -78,7 +79,8 @@ public class GameViewImpl implements GameView {
         this.playerLabel = new Label("Name: " + this.playerName);
         this.scoreLabel = new Label();
         this.multiplierLabel = new Label();
-        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel);
+        this.ballsRemainingLabel = new Label();
+        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel, this.ballsRemainingLabel);
     }
 
     @Override
@@ -93,9 +95,11 @@ public class GameViewImpl implements GameView {
         this.multiplierLabel.setText("Multiplier: " + this.gameController.getMultiplier());
         this.playerLabel.setTranslateX(INFOCONTAINER_WIDTH / 2); 
         this.scoreLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
-        this.scoreLabel.setTranslateY(GAMECONTAINER_SIZE / 3);
+        this.scoreLabel.setTranslateY(GAMECONTAINER_SIZE / 4);
         this.multiplierLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
-        this.multiplierLabel.setTranslateY(GAMECONTAINER_SIZE * 2 / 3);
+        this.multiplierLabel.setTranslateY(GAMECONTAINER_SIZE * 2 / 4);
+        this.ballsRemainingLabel.setTranslateX(INFOCONTAINER_WIDTH / 2); 
+        this.ballsRemainingLabel.setTranslateY(GAMECONTAINER_SIZE * 3 / 4); 
     }
 
     @Override
@@ -118,6 +122,7 @@ public class GameViewImpl implements GameView {
                 gameController.render(gameContainer);
                 scoreLabel.setText("Score: " + gameController.getScore());
                 multiplierLabel.setText("Multiplier: " + gameController.getMultiplier());
+                ballsRemainingLabel.setText("Balls remaining: " + gameController.getBallsRemaining());
                 if (gameController.isGameOver()) {
                     terminateGame();
                 }

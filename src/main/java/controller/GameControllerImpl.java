@@ -160,6 +160,11 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
+    public final int getBallsRemaining() {
+        return this.ballsRemaining;
+    }
+
+    @Override
     public final int getScore() {
         return this.score.getCurrentScore();
     }

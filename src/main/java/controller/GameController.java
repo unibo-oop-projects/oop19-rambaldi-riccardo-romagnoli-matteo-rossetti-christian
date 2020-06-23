@@ -42,6 +42,13 @@ public interface GameController {
     boolean isGameOver();
 
     /**
+     * Gets the player's remaining balls.
+     * @return
+     *      The player's remaining balls.
+     */
+    int getBallsRemaining();
+
+    /**
      * Gets the player's actual score.
      * @return
      *      The player' score.
