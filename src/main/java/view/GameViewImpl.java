@@ -11,6 +11,7 @@ import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Line;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
 import javafx.stage.Stage;
@@ -80,7 +81,10 @@ public class GameViewImpl implements GameView {
         this.scoreLabel = new Label();
         this.multiplierLabel = new Label();
         this.ballsRemainingLabel = new Label();
-        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel, this.ballsRemainingLabel);
+        Line separator = new Line(0, 0, 0, GAMECONTAINER_SIZE);
+        separator.setStrokeWidth(GAMECONTAINER_SIZE * 0.01);
+        separator.setTranslateX(separator.getStrokeWidth());
+        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel, this.ballsRemainingLabel, separator);
     }
 
     @Override
