@@ -13,6 +13,7 @@ import org.dyn4j.geometry.Triangle;
 import org.dyn4j.geometry.Vector2;
 
 import model.world.WorldSettings;
+import view.ScaleSettings;
 
 /**
  * The BucketImpl class implements the Bucket interface to create a bucket moving one side to the other of the stage. This class has two constructor: one which
@@ -76,7 +77,7 @@ public class BucketImpl implements Bucket {
         this.rectangle.translate(0, this.position.get(1).getRight());
         this.triangle.setMass(MassType.INFINITE);
         this.rectangle.setMass(MassType.INFINITE);
-        this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight()), new Vector2(0, this.position.get(1).getRight()));
+        this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight() * ScaleSettings.SCALE), new Vector2(0, this.position.get(1).getRight() * ScaleSettings.SCALE));
     }
 
     @Override

@@ -74,9 +74,6 @@ public class GameWorldImpl implements GameWorld {
             }
         });
         this.ball.update();
-        if (this.ball.isStuck()) {
-            this.removeHitObstacles();
-        }
         this.ballLauncher.update(mousePosition);
         this.bucket.update();
 
