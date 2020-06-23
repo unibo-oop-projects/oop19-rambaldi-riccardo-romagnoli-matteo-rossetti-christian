@@ -22,7 +22,7 @@ import view.ScaleSettings;
 
 public class BucketImpl implements Bucket {
 
-    private double linearVelocity = 0.1;
+    private double linearVelocity = 0.001;
     private static final double rectHeight = 0.1;
 
     private Body triangle;
@@ -105,11 +105,11 @@ public class BucketImpl implements Bucket {
         this.rectangle.translate(new Vector2(linearVelocity, 0.));
         Vector2 newPosition = this.rectangle.getChangeInPosition();
         this.position.clear();
-        position.forEach(o -> this.position.add(Pair.of(newPosition.x + o.getLeft(), o.getRight() + newPosition.y)));
+        position.forEach(o -> this.position.add(Pair.of(newPosition.x + o.getLeft(), o.getRight()/* + newPosition.y*/)));
     }
 
     private void invertX(final List<Pair<Double, Double>> positions) {
-        if (positions.get(0).getLeft() >= WorldSettings.WORLD_WIDTH  || positions.get(4).getLeft() <= -WorldSettings.WORLD_WIDTH) {
+        if (positions.get(0).getLeft() >= WorldSettings.WORLD_WIDTH / 2 || positions.get(4).getLeft() <= -WorldSettings.WORLD_WIDTH / 2) {
             this.linearVelocity = -this.linearVelocity;
         }
     }

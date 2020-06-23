@@ -8,12 +8,12 @@ public final class WorldSettings {
     /**
      * Height of the {@link GameWorld}.
      */
-    public static final double WORLD_HEIGHT = 20;
+    public static final double WORLD_HEIGHT = 60;
 
     /**
      * Width of the {@link GameWorld}.
      */
-    public static final double WORLD_WIDTH = 20;
+    public static final double WORLD_WIDTH = 60;
 
 
 
