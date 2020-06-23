@@ -11,7 +11,7 @@ import org.dyn4j.geometry.Circle;
 
 public class CircularObstacle extends AbstractObstacle {
 
-    private Double radius = 2.;
+    private Double radius = 0.5;
 
     /**
      * @param position of the {@link Obstacle}'s center. 

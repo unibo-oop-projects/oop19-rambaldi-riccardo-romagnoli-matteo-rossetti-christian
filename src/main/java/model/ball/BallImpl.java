@@ -9,7 +9,7 @@ import org.dyn4j.geometry.Vector2;
 
 public class BallImpl implements Ball {
 
-    private static final double BALL_RADIUS = 10;
+    private static final double BALL_RADIUS = 0.5;
     private static final double BALL_RESTITUTION = 0.8;
 
     private static final double MIN_MOVMENT = 1;

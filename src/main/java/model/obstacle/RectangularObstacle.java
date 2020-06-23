@@ -12,8 +12,8 @@ import org.dyn4j.geometry.Rectangle;
 
 public class RectangularObstacle extends AbstractObstacle {
 
-    private double height = 1;
-    private double width = 2;
+    private double height = 0.5;
+    private double width = 1.0;
     private Double angle;
 
     /**
