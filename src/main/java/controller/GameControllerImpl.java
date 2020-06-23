@@ -1,13 +1,6 @@
 package controller;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Random;
 
 import javafx.scene.Group;
 
@@ -16,12 +9,12 @@ import model.ScoreImpl;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
-import model.obstacle.CircularObstacle;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
-import model.obstacle.RectangularObstacle;
 import model.world.GameWorld;
 import model.world.GameWorldImpl;
+import model.world.MapLoader;
+import model.world.MapLoaderImpl;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -35,10 +28,6 @@ import view.ObstacleRenderer;
 public class GameControllerImpl implements GameController {
 
     private static final int NUMBER_OF_BALLS = 9;
-    private static final int NUM_RED_OBSTACLES = 25;
-    private static final int NUM_GREEN_OBSTACLES = 1;
-    private static final int NUM_PURPLE_OBSTACLES = 1;
-    private static final String SEP = File.separator;
 
     private final BaseController baseController;
     private final String mapChosen;
@@ -54,6 +43,7 @@ public class GameControllerImpl implements GameController {
     private int ballsRemaining;
     private boolean powerActive;
     private int redsRemaining;
+    private final MapLoader mapLoader;
 
     /**
      * GameController's constructor.
@@ -78,6 +68,7 @@ public class GameControllerImpl implements GameController {
         this.mousePosition = Pair.of(0.0, 0.0);
         this.powerActive = false;
         this.redsRemaining = 0;
+        this.mapLoader = new MapLoaderImpl();
     }
 
     private Character initializeCharacter(final String characterChosen) {
@@ -91,59 +82,10 @@ public class GameControllerImpl implements GameController {
 
     @Override
     public final void initialize() {
-        final List<Obstacle> obstacleList = this.loadMap(this.mapChosen);
+        final List<Obstacle> obstacleList = this.mapLoader.loadMap(this.mapChosen);
         this.gameWorld = new GameWorldImpl();
         this.gameWorld.addObstacles(obstacleList);
         this.gameWorld.setNewTurn();
-    }
-
-    private List<Obstacle> loadMap(final String mapChosen) {
-        final List<Obstacle> obstaclesList = new LinkedList<>();
-        final List<Obstacle> readyObstaclesList = new LinkedList<>();
-        final InputStream in = ClassLoader.getSystemResourceAsStream("maps" + SEP + mapChosen);
-
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(in))) {
-            String line = null;
-            while ((line = r.readLine()) != null) {
-                final String[] obstacleParameters = line.split(",");
-                final Double posX = Double.parseDouble(obstacleParameters[1]);
-                final Double posY = Double.parseDouble(obstacleParameters[2]);
-
-                if (obstacleParameters[0].equals("C")) {
-                    obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
-                } else {
-                    final Double angle = Double.parseDouble(obstacleParameters[3]);
-                    obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
-                }
-            }
-
-            in.close();
-            this.setObstaclesBehaviour(obstaclesList, readyObstaclesList);
-        } catch (IOException exc) {
-            exc.printStackTrace();
-        }
-        return readyObstaclesList;
-    }
-
-    private void setObstaclesBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList) {
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, NUM_RED_OBSTACLES);
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, NUM_GREEN_OBSTACLES);
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, NUM_PURPLE_OBSTACLES);
-        readyObstaclesList.addAll(obstaclesList);
-    }
-    /*
-     * Assigns the behaviour to a specified obstacle selected randomly from the original list
-     * and moves it to a list which contains all obstacles with the correct behaviour.
-     */
-    private void assignBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList,
-                                 final ObstacleBehaviour behaviour, final int numObstacles) {
-        for (int i = numObstacles; i > 0; i--) {
-            final int n = new Random().nextInt(obstaclesList.size());
-            final Obstacle o = obstaclesList.get(n);
-            o.setObstacleBehaviour(behaviour);
-            readyObstaclesList.add(o);
-            obstaclesList.remove(o);
-        }
     }
 
     @Override
