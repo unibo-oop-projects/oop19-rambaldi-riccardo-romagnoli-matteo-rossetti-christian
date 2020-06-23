@@ -9,7 +9,7 @@ import model.world.WorldSettings;
 public class BallLauncherImpl implements BallLauncher {
 
     private static final double LAUNCHER_WIDTH  = 1;
-    private static final double LAUNCHER_HEIGHT = 5;
+    private static final double LAUNCHER_HEIGHT = 4;
 
     private static final double LAUNCH_IMPULSE = 20;
 
@@ -48,10 +48,12 @@ public class BallLauncherImpl implements BallLauncher {
 
     @Override
     public void launch() {
-        this.ball.setReadyToLaunch(false);
-        Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight());
-        impulse.multiply(LAUNCH_IMPULSE / impulse.getMagnitude());
-        this.ball.launch(impulse);
+        if (this.ball != null && this.ball.isReadyToLaunch()) {
+            this.ball.setReadyToLaunch(false);
+            Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight());
+            impulse.setMagnitude(LAUNCH_IMPULSE);
+            this.ball.launch(impulse);
+        }
     }
 
     @Override
