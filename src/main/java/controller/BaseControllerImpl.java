@@ -30,7 +30,7 @@ public class BaseControllerImpl implements BaseController {
     }
 
     @Override
-    public void startGame(final String mapChosen, final String name, final Character characterChosen) {
+    public void startGame(final String mapChosen, final String name, final String characterChosen) {
         this.baseView.displayGame(mapChosen, name, characterChosen);
     }
 

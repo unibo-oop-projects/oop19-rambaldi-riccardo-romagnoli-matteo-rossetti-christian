@@ -23,8 +23,10 @@ public interface BaseController {
      *      The map chosen by the player.
      * @param name
      *      The name of the player.
+     * @param characterChosen
+     *      The character chosen by the player.
      */
-    void startGame(String mapChosen, String name, Character characterChosen);
+    void startGame(String mapChosen, String name, String characterChosen);
 
     /**
      * Starts the leaderboard.
