@@ -9,7 +9,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 /**
- * This is the implementation of {@link LeaderboardView} interface
+ * This is the implementation of {@link LeaderboardView} interface.
  */
 public class LeaderboardViewImpl implements LeaderboardView {
     private final LeaderboardController leaderboardController;
@@ -19,7 +19,7 @@ public class LeaderboardViewImpl implements LeaderboardView {
     private final TextArea textarea;
 
     /**
-     * LeaderboardView's constructor
+     * LeaderboardView's constructor.
      * 
      * @param baseController
      *                           The instance of BaseController.
@@ -50,7 +50,7 @@ public class LeaderboardViewImpl implements LeaderboardView {
      */
     private void setupElementsPosition() {
         this.textarea.setTranslateX((this.stage.getWidth()) / 4);
-        this.textarea.setPrefHeight(this.stage.getHeight() - 40);
+        this.textarea.setPrefHeight(this.stage.getHeight() - this.stage.getHeight() * 10 / 100);
         this.textarea.setPrefWidth(this.stage.getWidth() / 2);
         this.textarea.positionCaret(0);
         this.textarea.setEditable(false);

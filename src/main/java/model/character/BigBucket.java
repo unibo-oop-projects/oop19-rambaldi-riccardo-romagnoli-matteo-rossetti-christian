@@ -9,6 +9,10 @@ import model.bucket.Bucket;
 import model.bucket.BucketImpl;
 import model.world.GameWorld;
 
+/**
+ * This is the implementation of {@link Character} interface.
+ *
+ */
 public class BigBucket implements Character {
 
     private final String name;

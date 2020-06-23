@@ -6,6 +6,10 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This is the implementation of {@link LeaderboardController} interface.
+ *
+ */
 public class LeaderboardControllerImpl implements LeaderboardController {
     private final BaseController baseController;
     private static final String SEP = File.separator;
@@ -22,7 +26,6 @@ public class LeaderboardControllerImpl implements LeaderboardController {
         try {
             Files.lines(file.toPath()).forEach(l -> stringlist.add(l));
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         return stringlist;
