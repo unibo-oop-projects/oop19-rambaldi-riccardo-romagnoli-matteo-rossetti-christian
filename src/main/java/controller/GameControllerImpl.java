@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.URISyntaxException;
 import java.util.LinkedList;
 import java.util.List;
@@ -37,6 +39,7 @@ public class GameControllerImpl implements GameController {
     private static final int NUM_RED_OBSTACLES = 25;
     private static final int NUM_GREEN_OBSTACLES = 1;
     private static final int NUM_PURPLE_OBSTACLES = 1;
+    private static final String SEP = File.separator;
 
     private final BaseController baseController;
     private String mapChosen;
@@ -88,33 +91,28 @@ public class GameControllerImpl implements GameController {
     private List<Obstacle> loadMap(final String mapChosen) {
         List<Obstacle> obstaclesList = new LinkedList<>();
         List<Obstacle> readyObstaclesList = new LinkedList<>();
-        File map;
-        try {
-            map = new File(ClassLoader.getSystemResource(mapChosen).toURI());
+        InputStream in = ClassLoader.getSystemResourceAsStream("maps" + SEP + mapChosen);
 
-            try (BufferedReader r = new BufferedReader(new FileReader(map))) {
-                String line = null;
-                while ((line = r.readLine()) != null) {
-                    String[] obstacleParameters = line.split(",");
-                    Double posX = Double.parseDouble(obstacleParameters[1]);
-                    Double posY = Double.parseDouble(obstacleParameters[2]);
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in))) {
+            String line = null;
+            while ((line = r.readLine()) != null) {
+                String[] obstacleParameters = line.split(",");
+                Double posX = Double.parseDouble(obstacleParameters[1]);
+                Double posY = Double.parseDouble(obstacleParameters[2]);
 
-                    if (obstacleParameters[0].equals("C")) {
-                        obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
-                    } else {
-                        Double angle = Double.parseDouble(obstacleParameters[3]);
-                        obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
-                    }
+                if (obstacleParameters[0].equals("C")) {
+                    obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
+                } else {
+                    Double angle = Double.parseDouble(obstacleParameters[3]);
+                    obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
                 }
-
-                this.setObstaclesBehaviour(obstaclesList, readyObstaclesList);
-            } catch (IOException exc) {
-                exc.printStackTrace();
             }
-        } catch (URISyntaxException e) {
-            e.printStackTrace();
-        }
 
+            in.close();
+            this.setObstaclesBehaviour(obstaclesList, readyObstaclesList);
+        } catch (IOException exc) {
+            exc.printStackTrace();
+        }
         return readyObstaclesList;
     }
 
@@ -228,6 +226,11 @@ public class GameControllerImpl implements GameController {
     @Override
     public void setMousePosition(final Double posX, final Double posY) {
         this.mousePosition = Pair.of(posX, posY);
+    }
+
+    @Override
+    public void launchBall() {
+        this.gameWorld.getBallLauncher().launch();
     }
 
 }
