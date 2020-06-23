@@ -16,6 +16,7 @@ import model.Score;
 import model.ScoreImpl;
 import model.ball.Ball;
 import model.ball.BallImpl;
+import model.character.BigBucket;
 import model.character.Character;
 import model.obstacle.CircularObstacle;
 import model.obstacle.Obstacle;
@@ -61,9 +62,9 @@ public class GameControllerImpl implements GameController {
      * @param characterChosen
      *      The character chosen by the player.
      */
-    public GameControllerImpl(final BaseController baseController, final String mapChosen, final Character characterChosen) {
+    public GameControllerImpl(final BaseController baseController, final String mapChosen, final String characterChosen) {
         this.baseController = baseController;
-        this.characterChosen = characterChosen;
+        this.characterChosen = this.setCharacter(characterChosen);
         this.mapChosen = mapChosen;
         this.score = new ScoreImpl();
         this.obstacleRenderer = new ObstacleRenderer();
@@ -75,6 +76,13 @@ public class GameControllerImpl implements GameController {
         this.mousePosition = Pair.of(0.0, 0.0);
         this.powerActive = false;
         this.redsRemaining = 0;
+    }
+
+    private Character setCharacter(final String characterChosen) {
+        if (characterChosen.equals("Big Bucket")) {
+            return new BigBucket();
+        }
+        return null;
     }
 
     private List<Obstacle> loadMap(final String mapChosen) {
