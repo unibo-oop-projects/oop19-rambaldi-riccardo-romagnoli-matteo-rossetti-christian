@@ -2,11 +2,9 @@ package controller;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.net.URISyntaxException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -16,8 +14,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import javafx.scene.Group;
 import model.Score;
 import model.ScoreImpl;
-import model.ball.Ball;
-import model.ball.BallImpl;
+import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
 import model.obstacle.CircularObstacle;
@@ -42,14 +39,14 @@ public class GameControllerImpl implements GameController {
     private static final String SEP = File.separator;
 
     private final BaseController baseController;
-    private String mapChosen;
-    private Character characterChosen;
+    private final String mapChosen;
+    private final Character characterChosen;
     private GameWorld gameWorld;
-    private Score score;
-    private ObstacleRenderer obstacleRenderer;
-    private BallLauncherRenderer ballLauncherRenderer;
-    private BucketRenderer bucketRenderer;
-    private BallRenderer ballRenderer;
+    private final Score score;
+    private final ObstacleRenderer obstacleRenderer;
+    private final BallLauncherRenderer ballLauncherRenderer;
+    private final BucketRenderer bucketRenderer;
+    private final BallRenderer ballRenderer;
     private boolean gameOver;
     private Pair<Double, Double> mousePosition;
     private int ballsRemaining;
@@ -67,7 +64,7 @@ public class GameControllerImpl implements GameController {
      */
     public GameControllerImpl(final BaseController baseController, final String mapChosen, final String characterChosen) {
         this.baseController = baseController;
-        this.characterChosen = this.setCharacter(characterChosen);
+        this.characterChosen = this.initializeCharacter(characterChosen);
         this.mapChosen = mapChosen;
         this.score = new ScoreImpl();
         this.obstacleRenderer = new ObstacleRenderer();
@@ -81,29 +78,39 @@ public class GameControllerImpl implements GameController {
         this.redsRemaining = 0;
     }
 
-    private Character setCharacter(final String characterChosen) {
+    private Character initializeCharacter(final String characterChosen) {
         if (characterChosen.equals("Big Bucket")) {
             return new BigBucket();
+        } else if (characterChosen.equals("Big Ball")) {
+            return new BigBall();
         }
         return null;
     }
 
+    @Override
+    public final void initialize() {
+        final List<Obstacle> obstacleList = this.loadMap(this.mapChosen);
+        this.gameWorld = new GameWorldImpl();
+        this.gameWorld.addObstacles(obstacleList);
+        this.gameWorld.setNewTurn();
+    }
+
     private List<Obstacle> loadMap(final String mapChosen) {
-        List<Obstacle> obstaclesList = new LinkedList<>();
-        List<Obstacle> readyObstaclesList = new LinkedList<>();
-        InputStream in = ClassLoader.getSystemResourceAsStream("maps" + SEP + mapChosen);
+        final List<Obstacle> obstaclesList = new LinkedList<>();
+        final List<Obstacle> readyObstaclesList = new LinkedList<>();
+        final InputStream in = ClassLoader.getSystemResourceAsStream("maps" + SEP + mapChosen);
 
         try (BufferedReader r = new BufferedReader(new InputStreamReader(in))) {
             String line = null;
             while ((line = r.readLine()) != null) {
-                String[] obstacleParameters = line.split(",");
-                Double posX = Double.parseDouble(obstacleParameters[1]);
-                Double posY = Double.parseDouble(obstacleParameters[2]);
+                final String[] obstacleParameters = line.split(",");
+                final Double posX = Double.parseDouble(obstacleParameters[1]);
+                final Double posY = Double.parseDouble(obstacleParameters[2]);
 
                 if (obstacleParameters[0].equals("C")) {
                     obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
                 } else {
-                    Double angle = Double.parseDouble(obstacleParameters[3]);
+                    final Double angle = Double.parseDouble(obstacleParameters[3]);
                     obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
                 }
             }
@@ -126,8 +133,8 @@ public class GameControllerImpl implements GameController {
     private void assignBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList,
                                  final ObstacleBehaviour behaviour, final int numObstacles) {
         for (int i = numObstacles; i > 0; i--) {
-            int n = new Random().nextInt(obstaclesList.size());
-            Obstacle o = obstaclesList.get(n);
+            final int n = new Random().nextInt(obstaclesList.size());
+            final Obstacle o = obstaclesList.get(n);
             o.setObstacleBehaviour(behaviour);
             readyObstaclesList.add(o);
             obstaclesList.remove(o);
@@ -135,15 +142,7 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void initialize() {
-        List<Obstacle> obstacleList = this.loadMap(this.mapChosen);
-        this.gameWorld = new GameWorldImpl();
-        this.gameWorld.addObstacles(obstacleList);
-        this.gameWorld.setNewTurn();
-    }
-
-    @Override
-    public void update(final double delta) {
+    public final void update(final double delta) {
         this.gameWorld.update(delta, this.mousePosition);
         if (!this.powerActive) {
             this.gameWorld.getHitObstacles().forEach(o -> {
@@ -194,13 +193,13 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void endGame(final String playerName) {
+    public final void endGame(final String playerName) {
         this.score.saveScore(playerName);
         this.baseController.startProgram();
     }
 
     @Override
-    public void render(final Group gameContainer) {
+    public final void render(final Group gameContainer) {
         gameContainer.getChildren().clear();
         gameContainer.getChildren().addAll(this.ballLauncherRenderer.render(this.gameWorld.getBallLauncher()));
         gameContainer.getChildren().addAll(this.ballRenderer.render(this.gameWorld.getBall()));
@@ -209,28 +208,27 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public boolean isGameOver() {
+    public final boolean isGameOver() {
         return this.gameOver;
     }
 
     @Override
-    public int getScore() {
+    public final int getScore() {
         return this.score.getCurrentScore();
     }
 
     @Override
-    public int getMultiplier() {
+    public final int getMultiplier() {
         return this.score.getMultiplier();
     }
 
     @Override
-    public void setMousePosition(final Double posX, final Double posY) {
+    public final void setMousePosition(final Double posX, final Double posY) {
         this.mousePosition = Pair.of(posX, posY);
     }
 
     @Override
-    public void launchBall() {
+    public final void launchBall() {
         this.gameWorld.getBallLauncher().launch();
     }
-
 }
