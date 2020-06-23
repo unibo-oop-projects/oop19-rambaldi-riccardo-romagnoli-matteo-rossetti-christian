@@ -10,9 +10,6 @@ import java.util.List;
 import java.util.Random;
 
 import javafx.scene.Group;
-
-import model.Score;
-import model.ScoreImpl;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
@@ -20,6 +17,8 @@ import model.obstacle.CircularObstacle;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
 import model.obstacle.RectangularObstacle;
+import model.score.Score;
+import model.score.ScoreImpl;
 import model.world.GameWorld;
 import model.world.GameWorldImpl;
 

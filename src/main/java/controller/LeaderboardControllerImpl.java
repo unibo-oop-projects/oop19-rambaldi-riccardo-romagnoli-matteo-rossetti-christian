@@ -21,7 +21,7 @@ public class LeaderboardControllerImpl implements LeaderboardController {
     }
 
     @Override
-    public List<String> loadScore() {
+    public final List<String> loadScore() {
         final List<String> stringlist = new ArrayList<>();
         try {
             Files.lines(file.toPath()).forEach(l -> stringlist.add(l));
@@ -33,12 +33,12 @@ public class LeaderboardControllerImpl implements LeaderboardController {
     }
 
     @Override
-    public boolean isFileThere() {
+    public final boolean isFileThere() {
         return file.exists();
     }
 
     @Override
-    public void goBackHit() {
+    public final void goBackHit() {
         this.baseController.startProgram();
     }
 

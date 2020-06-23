@@ -37,7 +37,7 @@ public class LeaderboardViewImpl implements LeaderboardView {
     }
 
     @Override
-    public void show() {
+    public final void show() {
         this.pane.getChildren().addAll(this.textarea, this.goBackButton);
         this.goBackButton.setOnMouseClicked(e -> this.leaderboardController.goBackHit());
         this.showLeaderboard();

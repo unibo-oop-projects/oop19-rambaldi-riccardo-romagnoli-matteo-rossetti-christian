@@ -17,17 +17,17 @@ public class BigBall implements Character {
     }
 
     @Override
-    public void usePower(final GameWorld world) {
+    public final void usePower(final GameWorld world) {
 
-        Ball oldball = world.getBall();
-        Ball newball = new BallImpl(oldball.getRadius() * 2);
+        final Ball oldball = world.getBall();
+        final Ball newball = new BallImpl(oldball.getRadius() * 2);
         newball.getPhysicalBody().setLinearVelocity(oldball.getPhysicalBody().getLinearVelocity());
         newball.move(oldball.getPosition());
 
     }
 
     @Override
-    public String getName() {
+    public final String getName() {
         return this.name;
     }
 
