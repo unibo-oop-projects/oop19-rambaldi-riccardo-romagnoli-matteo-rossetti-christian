@@ -95,7 +95,9 @@ public class ScoreImpl implements Score {
         this.scorelist.add(Pair.of(playerName, this.score));
 
         if (!file.exists()) {
-            file.getParentFile().mkdirs();
+            if (file.getParentFile().mkdirs()) {
+                System.out.println("directories created");
+            }
         } else {
             this.sortLeaderboard();
         }
