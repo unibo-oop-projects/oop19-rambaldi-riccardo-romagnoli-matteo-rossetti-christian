@@ -1,11 +1,11 @@
 package view;
 
+import controller.BaseController;
+import controller.BaseControllerImpl;
+
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
-import controller.BaseController;
-import controller.BaseControllerImpl;
-import model.character.Character;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -16,22 +16,19 @@ import javafx.stage.Stage;
 public class BaseViewImpl implements BaseView {
 
     private final Stage stage;
-    private final Group root;
-    private final Scene scene;
     private final BaseController controller;
 
     /**
      * BaseView's constructor.
-     * 
      * @param stage
-     *                  The main stage.
+     *      The main stage.
      */
     public BaseViewImpl(final Stage stage) {
         this.stage = stage;
         this.stage.setTitle("Peggle");
         this.stage.setResizable(false);
-        this.root = new Group();
-        this.scene = new Scene(this.root);
+        Group root = new Group();
+        Scene scene = new Scene(root);
         this.stage.setScene(scene);
         this.controller = new BaseControllerImpl(this);
         this.controller.startProgram();
@@ -39,32 +36,32 @@ public class BaseViewImpl implements BaseView {
     }
 
     @Override
-    public void startMainMenu() {
-        MainMenuView mainMenu = new MainMenuViewImpl(this.controller, this.stage);
+    public final void startMainMenu() {
+        final MainMenuView mainMenu = new MainMenuViewImpl(this.controller, this.stage);
         this.setMenuDimension();
         mainMenu.showMenu();
     }
 
     @Override
-    public void showChoiceMenu() {
-        ChoiceMenuView choiceMenu = new ChoiceMenuViewImpl(this.controller, this.stage);
+    public final void showChoiceMenu() {
+        final ChoiceMenuView choiceMenu = new ChoiceMenuViewImpl(this.controller, this.stage);
         choiceMenu.show();
     }
 
     @Override
-    public void displayGame(final String mapChosen, final String name, final String characterChosen) {
-        GameView gameView = new GameViewImpl(this.controller, this.stage, name, mapChosen, characterChosen);
+    public final void displayGame(final String mapChosen, final String name, final String characterChosen) {
+        final GameView gameView = new GameViewImpl(this.controller, this.stage, name, mapChosen, characterChosen);
         gameView.initiateGame();
     }
 
     @Override
-    public void showLeaderboard() {
-        LeaderboardView leaderboard = new LeaderboardViewImpl(this.controller, this.stage);
+    public final void showLeaderboard() {
+        final LeaderboardView leaderboard = new LeaderboardViewImpl(this.controller, this.stage);
         leaderboard.show();
     }
 
     private void setMenuDimension() {
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
+        final Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
         this.stage.setHeight(size.getHeight() / 2);
         this.stage.setWidth(size.getWidth() / 2);
     }

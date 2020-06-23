@@ -9,19 +9,20 @@ public class MainMenuControllerImpl implements MainMenuController {
 
     /**
      * MainMenuController's constructor.
-     * @param controller
+     * @param baseController
      *      The instance of BaseController.
      */
-    public MainMenuControllerImpl(BaseController baseController) {
+    public MainMenuControllerImpl(final BaseController baseController) {
         this.baseController = baseController;
     }
+
     @Override
-    public void playHit() {
+    public final void playHit() {
         this.baseController.startChoiceMenu();
     }
 
     @Override
-    public void leaderboardHit() {
+    public final void leaderboardHit() {
         this.baseController.startLeaderboard();
     }
 

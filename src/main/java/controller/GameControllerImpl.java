@@ -9,9 +9,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 
-import org.apache.commons.lang3.tuple.Pair;
-
 import javafx.scene.Group;
+
 import model.Score;
 import model.ScoreImpl;
 import model.character.BigBall;
@@ -23,6 +22,9 @@ import model.obstacle.ObstacleBehaviour;
 import model.obstacle.RectangularObstacle;
 import model.world.GameWorld;
 import model.world.GameWorldImpl;
+
+import org.apache.commons.lang3.tuple.Pair;
+
 import view.BallLauncherRenderer;
 import view.BallRenderer;
 import view.BucketRenderer;
@@ -129,7 +131,10 @@ public class GameControllerImpl implements GameController {
         assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, NUM_PURPLE_OBSTACLES);
         readyObstaclesList.addAll(obstaclesList);
     }
-
+    /*
+     * Assigns the behaviour to a specified obstacle selected randomly from the original list
+     * and moves it to a list which contains all obstacles with the correct behaviour.
+     */
     private void assignBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList,
                                  final ObstacleBehaviour behaviour, final int numObstacles) {
         for (int i = numObstacles; i > 0; i--) {

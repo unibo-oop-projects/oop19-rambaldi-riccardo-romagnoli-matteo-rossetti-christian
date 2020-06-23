@@ -1,11 +1,12 @@
 package view;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-
 import controller.BaseController;
 import controller.GameController;
 import controller.GameControllerImpl;
+
+import java.awt.Dimension;
+import java.awt.Toolkit;
+
 import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
@@ -13,6 +14,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
 import javafx.stage.Stage;
+
 /**
  * This is the implementation of {@link GameView} interface.
  */
@@ -101,7 +103,7 @@ public class GameViewImpl implements GameView {
         this.getGameLoop().stop();
         this.gameController.endGame(this.playerName);
     }
-
+    // This is the game loop of the game: it updates and renders all the objects.
     private AnimationTimer getGameLoop() {
         return new AnimationTimer() {
 

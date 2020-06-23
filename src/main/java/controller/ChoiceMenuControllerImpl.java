@@ -3,9 +3,11 @@ package controller;
 import java.io.File;
 import java.net.URISyntaxException;
 
+import javafx.scene.control.ComboBox;
+
+import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
-import javafx.scene.control.ComboBox;
 
 /**
  * This is the implementation of {@link ChoiceMenuController} interface.
@@ -24,17 +26,17 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
     }
 
     @Override
-    public void startHit(final String mapChosen, final String name, final String characterChosen) {
+    public final void startHit(final String mapChosen, final String name, final String characterChosen) {
         this.baseController.startGame(mapChosen, name, characterChosen);
     }
 
     @Override
-    public void goBackHit() {
+    public final void goBackHit() {
         this.baseController.startProgram();
     }
 
     @Override
-    public void setMapBox(final ComboBox<String> mapBox) {
+    public final void setMapBox(final ComboBox<String> mapBox) {
         try {
             mapBox.getItems().addAll(new File(ClassLoader.getSystemResource("maps").toURI()).list());
         } catch (URISyntaxException syntExcept) {
@@ -43,9 +45,11 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
     }
 
     @Override
-    public void setCharacterBox(final ComboBox<String> characterBox) {
-        Character bigBucket = new BigBucket();
+    public final void setCharacterBox(final ComboBox<String> characterBox) {
+        final Character bigBucket = new BigBucket();
+        final Character bigBall = new BigBall();
         characterBox.getItems().add(bigBucket.getName());
+        characterBox.getItems().add(bigBall.getName());
     }
 
 }
