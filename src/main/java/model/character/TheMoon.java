@@ -2,6 +2,9 @@ package model.character;
 
 import model.world.GameWorld;
 
+/**
+ * This is an implementation of {@link Character} interface.
+ */
 public class TheMoon implements Character {
 
     private static final double MOON_GRAVITY = 1.62;
