@@ -32,14 +32,14 @@ public class ObstacleRenderer {
     }
  
     private Rectangle RectangleRenderer(final Obstacle obstacle) {
-        Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0), obstacle.getMeasures().get(1), this.getColor(obstacle.getBehaviour()));
-        rectangle.setX(obstacle.getPosition().getLeft() + obstacle.getMeasures().get(0) / 2);
-        rectangle.setY(obstacle.getPosition().getRight() + obstacle.getMeasures().get(1) / 2);
+        Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ScaleSettings.SCALE, obstacle.getMeasures().get(1) * ScaleSettings.SCALE, this.getColor(obstacle.getBehaviour()));
+        rectangle.setX((obstacle.getPosition().getLeft() + obstacle.getMeasures().get(0) / 2) * ScaleSettings.SCALE);
+        rectangle.setY((obstacle.getPosition().getRight() + obstacle.getMeasures().get(1) / 2) * ScaleSettings.SCALE);
         return rectangle;
     }
 
     private Circle CircleRenderer(final Obstacle obstacle) {
-        Circle circle = new Circle(obstacle.getPosition().getLeft(), obstacle.getPosition().getRight(), obstacle.getMeasures().get(0), this.getColor(obstacle.getBehaviour()));
+        Circle circle = new Circle(obstacle.getPosition().getLeft() * ScaleSettings.SCALE, obstacle.getPosition().getRight() * ScaleSettings.SCALE, obstacle.getMeasures().get(0) * ScaleSettings.SCALE, this.getColor(obstacle.getBehaviour()));
         return circle;
     }
 
