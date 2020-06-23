@@ -14,7 +14,7 @@ public interface GameWorld {
 
     /**
      * Method to update all the components of the {@link GameWorld}.
-     * @param elapsedTime time passed from the last update
+     * @param elapsedTime time passed from the last update in seconds
      * @param mousePosition current position of the mouse; needed to update the position of the {@link BallLauncher}
      */
     void update(double elapsedTime, Pair<Double, Double> mousePosition);
