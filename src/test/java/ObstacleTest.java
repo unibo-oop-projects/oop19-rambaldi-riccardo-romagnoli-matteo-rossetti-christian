@@ -1,17 +1,18 @@
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
-import org.junit.Before;
 import org.junit.jupiter.api.Test;
 
-import model.ball.Ball;
-import model.ball.BallImpl;
 import model.obstacle.CircularObstacle;
 import model.obstacle.ObstacleBehaviour;
 import model.obstacle.RectangularObstacle;
-import model.world.*;
+import model.world.GameWorld;
+import model.world.GameWorldImpl;
 
 public class ObstacleTest {
 
@@ -21,11 +22,6 @@ public class ObstacleTest {
     private RectangularObstacle rectangle;
     private CircularObstacle circle;
     private GameWorld world;
-    private Ball ball;
-
-    @Before
-    public void init() {
-    }
 
     //Base test of RectangularObstacle
     @Test
@@ -80,15 +76,12 @@ public class ObstacleTest {
         rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
         world.addObstacles(List.of(rectangle));
 
-        //Initialize the world and add the ball
-        ball = new BallImpl();
+        //Initialize the world 
         world.setNewTurn();
-        world.getBallLauncher().load(ball);
         world.getBallLauncher().launch();
-        world.update(5, Pair.of(0.,1.));
+        world.update(10, Pair.of(0.,1.));
 
         //Check if the ball hit the obstacle
-        rectangle.update();
         assertTrue(rectangle.hit());
     }
 
