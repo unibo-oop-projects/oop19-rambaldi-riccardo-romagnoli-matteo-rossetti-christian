@@ -4,13 +4,13 @@ import java.util.List;
 
 import javafx.scene.Group;
 
-import model.Score;
-import model.ScoreImpl;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
+import model.score.Score;
+import model.score.ScoreImpl;
 import model.world.GameWorld;
 import model.world.GameWorldImpl;
 import model.world.MapLoader;

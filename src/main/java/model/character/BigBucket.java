@@ -13,6 +13,7 @@ import model.world.GameWorld;
  * This is the implementation of {@link Character} interface.
  *
  */
+
 public class BigBucket implements Character {
 
     private final String name;
@@ -22,19 +23,19 @@ public class BigBucket implements Character {
     }
 
     @Override
-    public void usePower(final GameWorld world) {
+    public final void usePower(final GameWorld world) {
 
-        List<Vector2> list = world.getBucket().getPositions().stream().map(o -> new Vector2(o.getLeft(), o.getRight()))
+        final List<Vector2> list = world.getBucket().getPositions().stream().map(o -> new Vector2(o.getLeft(), o.getRight()))
                 .collect(Collectors.toList());
         list.set(3, new Vector2(list.get(3).x * 2, list.get(3).y));
         list.set(4, new Vector2(list.get(4).x * 2, list.get(4).y));
-        Bucket bucket = new BucketImpl(list);
+        final Bucket bucket = new BucketImpl(list);
 
         world.setBucket(bucket);
     }
 
     @Override
-    public String getName() {
+    public final String getName() {
         return this.name;
     }
 
