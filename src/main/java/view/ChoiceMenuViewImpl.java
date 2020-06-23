@@ -1,11 +1,18 @@
 package view;
 
+import java.util.Objects;
+import java.util.Optional;
+
 // import java.io.File;
 
 import controller.BaseController;
 import controller.ChoiceMenuController;
 import controller.ChoiceMenuControllerImpl;
+import model.character.Character;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
@@ -27,10 +34,11 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
 
     /**
      * ChoiceMenuView's constructor.
+     * 
      * @param baseController
-     *      The instance of BaseController.
+     *                           The instance of BaseController.
      * @param stage
-     *      The main stage.
+     *                           The main stage.
      */
     public ChoiceMenuViewImpl(final BaseController baseController, final Stage stage) {
         this.menuController = new ChoiceMenuControllerImpl(baseController);
@@ -44,19 +52,42 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
         this.goBackButton = new Button("Back");
     }
 
-    @Override
-    public void show() {
+    public final void show() {
         this.setupElementsPosition();
         this.menuController.setMapBox(this.mapBox);
         this.menuController.setCharacterBox(this.characterBox);
-        this.startButton.setOnMouseClicked(e -> this.menuController.startHit(this.mapBox.getValue(),
-                                                                             this.nameField.getText()));
+        this.startButton.setOnMouseClicked(e -> {
+            if (this.nameField.getText().isBlank() || this.nameField.getText().contains(" ")) {
+                Alert alert = new Alert(AlertType.ERROR, "Warning: your name cannot contain white spaces");
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    alert.close();
+                }
+                throw new IllegalArgumentException();
+            } else if (Objects.isNull(this.mapBox.getValue())) {
+                Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a map");
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    alert.close();
+                }
+                throw new NullPointerException();
+            } else if (Objects.isNull(this.characterBox.getValue())) {
+                Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a character");
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent() && result.get() == ButtonType.OK) {
+                    alert.close();
+                }
+                throw new NullPointerException();
+            } else {
+                try {
+                    this.menuController.startHit(this.mapBox.getValue(), this.nameField.getText(), this.characterBox.getValue());
+                } catch (NullPointerException exc) {
+                    exc.printStackTrace();
+                }
+            }
+        });
         this.goBackButton.setOnMouseClicked(e -> this.menuController.goBackHit());
-        this.pane.getChildren().addAll(this.nameField,
-                                       this.mapBox,
-                                       this.characterBox,
-                                       this.startButton,
-                                       this.goBackButton);
+        this.pane.getChildren().addAll(this.nameField, this.mapBox, this.characterBox, this.startButton, this.goBackButton);
     }
 
     /**

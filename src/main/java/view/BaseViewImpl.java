@@ -5,6 +5,7 @@ import java.awt.Toolkit;
 
 import controller.BaseController;
 import controller.BaseControllerImpl;
+import model.character.Character;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -51,10 +52,9 @@ public class BaseViewImpl implements BaseView {
     }
 
     @Override
-    public void displayGame(final String mapChosen, final String name) {
-        // TODO Auto-generated method stub
-        System.out.println("Start works");
-        System.out.println("Map chosen: " + mapChosen + ", name of the player: " + name);
+    public void displayGame(final String mapChosen, final String name, final String characterChosen) {
+        GameView gameView = new GameViewImpl(this.controller, this.stage, name, mapChosen, characterChosen);
+        gameView.initiateGame();
     }
 
     @Override

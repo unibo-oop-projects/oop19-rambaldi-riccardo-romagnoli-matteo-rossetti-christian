@@ -1,6 +1,7 @@
 package controller;
 
 import javafx.scene.control.ComboBox;
+import model.character.Character;
 
 /**
  * This is the Controller associated to the ChoiceMenu. It sets all the buttons' functions and populates
@@ -14,8 +15,10 @@ public interface ChoiceMenuController {
      *      The map chosen by the player.
      * @param name
      *      The name of the player.
+     * @param characterChosen
+     *      The character chosen by the player
      */
-    void startHit(String mapChosen, String name);
+    void startHit(String mapChosen, String name, String characterChosen);
 
     /**
      * Goes back to the main menu.

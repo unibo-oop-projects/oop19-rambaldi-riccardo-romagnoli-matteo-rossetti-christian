@@ -9,10 +9,8 @@ import controller.BaseController;
 import controller.GameController;
 import controller.GameControllerImpl;
 import javafx.animation.AnimationTimer;
-import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
@@ -32,7 +30,6 @@ public class GameViewImpl implements GameView {
     private final Group gameContainer;
     private final Group infoContainer;
     private Label playerLabel;
-    private Label characterLabel;
     private Label scoreLabel;
     private Label multiplierLabel;
 
@@ -50,9 +47,8 @@ public class GameViewImpl implements GameView {
      *      The character chosen by the player.
      */
     public GameViewImpl(final BaseController baseController, final Stage stage, final String playerName, 
-            final String mapChosen, final Character characterChosen) {
+            final String mapChosen, final String characterChosen) {
         this.playerName = playerName;
-        this.characterChosen = characterChosen;
         this.stage = stage;
         this.setDimension();
         this.root = new StackPane();
@@ -71,7 +67,6 @@ public class GameViewImpl implements GameView {
 
     private void setupInfo() {
         this.playerLabel = new Label("Name: " + this.playerName);
-        this.characterLabel = new Label("Character: " + this.characterChosen.getName());
         this.scoreLabel = new Label();
         this.multiplierLabel = new Label();
     }
@@ -84,10 +79,9 @@ public class GameViewImpl implements GameView {
 
     private void prepareStage() {
         // TODO translate the labels in the correct position;
-        this.root.setOnMouseMoved(e -> this.gameController.setMousePosition(e.getSceneX(), e.getSceneY()));
+        this.root.setOnMouseMoved(e -> this.gameController.setMousePosition(e.getSceneX() / 2, e.getSceneY()));
         this.scoreLabel.setText("Score: " + this.gameController.getScore());
         this.multiplierLabel.setText("Multiplier: " + this.gameController.getMultiplier());
-        this.infoContainer.getChildren().addAll(this.playerLabel, this.characterLabel, this.scoreLabel, this.multiplierLabel);
     }
 
     @Override

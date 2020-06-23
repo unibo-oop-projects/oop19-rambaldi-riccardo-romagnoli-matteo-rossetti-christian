@@ -1,5 +1,6 @@
 package view;
 
+import model.character.Character;
 /**
  * BaseView setup the stage on which everything is drawn. This interface allows to show the main menu,
  * the choice menu, the leaderboard menu and the game screen.
@@ -22,8 +23,10 @@ public interface BaseView {
      *      The map chosen by the player.
      * @param name
      *      The name of the player.
+     * @param characterChosen
+     *      The character chosen by the player.
      */
-    void displayGame(String mapChosen, String name);
+    void displayGame(String mapChosen, String name, String characterChosen);
 
     /**
      * Shows the leaderboard of the game.

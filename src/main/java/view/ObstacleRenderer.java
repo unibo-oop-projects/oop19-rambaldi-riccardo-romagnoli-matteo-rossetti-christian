@@ -22,6 +22,7 @@ public class ObstacleRenderer {
      * @param obstacle to render.
      * @return the rendered obstacle ({@link Circle} or {@link Rectangle).
      */
+
     public final Node render(final Obstacle obstacle) {
         if (obstacle.getType().equals(ObstacleType.CIRCLE)) {
             return this.RectangleRenderer(obstacle);
@@ -32,8 +33,8 @@ public class ObstacleRenderer {
  
     private Rectangle RectangleRenderer(final Obstacle obstacle) {
         Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0), obstacle.getMeasures().get(1), this.getColor(obstacle.getBehaviour()));
-        rectangle.setX(obstacle.getPosition().getLeft());
-        rectangle.setY(obstacle.getPosition().getRight());
+        rectangle.setX(obstacle.getPosition().getLeft() + obstacle.getMeasures().get(0) / 2);
+        rectangle.setY(obstacle.getPosition().getRight() + obstacle.getMeasures().get(1) / 2);
         return rectangle;
     }
 
@@ -41,8 +42,6 @@ public class ObstacleRenderer {
         Circle circle = new Circle(obstacle.getPosition().getLeft(), obstacle.getPosition().getRight(), obstacle.getMeasures().get(0), this.getColor(obstacle.getBehaviour()));
         return circle;
     }
-
- 
 
     private Color getColor(final ObstacleBehaviour behaviour) {
         Color color = null;

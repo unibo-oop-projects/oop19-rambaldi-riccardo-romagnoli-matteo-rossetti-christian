@@ -1,15 +1,13 @@
 package controller;
 
-import java.io.File;
-
 import view.BaseView;
+import model.character.Character;
 
 /**
  * This is the implementation of {@link BaseController} interface.
  */
 public class BaseControllerImpl implements BaseController {
 
-    private static final File homePath = new File(System.getProperty("user.home"));
     private final BaseView baseView;
 
     /**
@@ -20,7 +18,7 @@ public class BaseControllerImpl implements BaseController {
     public BaseControllerImpl(final BaseView baseView) {
         this.baseView = baseView;
     }
-    
+
     @Override
     public void startProgram() {
         this.baseView.startMainMenu();
@@ -32,8 +30,8 @@ public class BaseControllerImpl implements BaseController {
     }
 
     @Override
-    public void startGame(final String mapChosen, final String name) {
-        this.baseView.displayGame(mapChosen, name);
+    public void startGame(final String mapChosen, final String name, final String characterChosen) {
+        this.baseView.displayGame(mapChosen, name, characterChosen);
     }
 
     @Override
