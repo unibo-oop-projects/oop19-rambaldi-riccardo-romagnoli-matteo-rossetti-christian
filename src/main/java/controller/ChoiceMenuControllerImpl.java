@@ -4,10 +4,11 @@ import java.io.File;
 import java.net.URISyntaxException;
 
 import javafx.scene.control.ComboBox;
-
+import model.character.Abra;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
+import model.character.TheMoon;
 
 /**
  * This is the implementation of {@link ChoiceMenuController} interface.
@@ -48,8 +49,12 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
     public final void setCharacterBox(final ComboBox<String> characterBox) {
         final Character bigBucket = new BigBucket();
         final Character bigBall = new BigBall();
+        final Character theMoon = new TheMoon();
+        final Character abra = new Abra();
         characterBox.getItems().add(bigBucket.getName());
         characterBox.getItems().add(bigBall.getName());
+        characterBox.getItems().add(theMoon.getName());
+        characterBox.getItems().add(abra.getName());
     }
 
 }
