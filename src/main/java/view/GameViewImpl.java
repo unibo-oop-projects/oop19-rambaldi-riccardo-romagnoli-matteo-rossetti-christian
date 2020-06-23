@@ -11,6 +11,7 @@ import controller.GameControllerImpl;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
@@ -25,7 +26,7 @@ public class GameViewImpl implements GameView {
     private String playerName;
     private GameController gameController;
     private final Stage stage;
-    private final Group root;
+    private final Pane root;
     private final Group gameContainer;
     private final Group infoContainer;
     private Label playerLabel;
@@ -50,7 +51,7 @@ public class GameViewImpl implements GameView {
         this.playerName = playerName;
         this.stage = stage;
         this.setDimension();
-        this.root = new Group();
+        this.root = new Pane();
         this.gameContainer = new Group();
         Scale s = new Scale(1, -1);
         Translate t = new Translate(this.stage.getHeight() / 2, this.stage.getHeight());
@@ -105,7 +106,7 @@ public class GameViewImpl implements GameView {
             @Override
             public void handle(final long now) {
                 double delta = (now - this.last) / NANO_TO_BASE;
-                root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() / 2, e.getSceneY()));
+                root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() - stage.getHeight() / 2, e.getSceneY()));
                 root.setOnMouseClicked(e -> gameController.launchBall());
                 gameController.update(delta);
                 gameController.render(gameContainer);
