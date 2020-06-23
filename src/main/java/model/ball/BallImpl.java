@@ -105,7 +105,7 @@ public class BallImpl implements Ball {
     }
 
     private boolean checkIfOut() {
-        return !this.physicalBody.isActive() && this.getPosition().getRight() < 0;
+        return this.getPosition().getRight() < 0;
     }
 
     @Override

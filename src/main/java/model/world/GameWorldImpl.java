@@ -45,10 +45,7 @@ public class GameWorldImpl implements GameWorld {
     }
 
     private void setPhysicalWorld() {
-        // create world bounds
-        Bounds worldBounds = new AxisAlignedBounds(WorldSettings.WORLD_WIDTH + 2 * BORDER_WIDTH, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH);
-        worldBounds.translate(-(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH), -BORDER_WIDTH);
-        this.physicalWorld = new World(worldBounds);
+        this.physicalWorld = new World();
         // create world setting
         Settings settings = new Settings();
         settings.setContinuousDetectionMode(ContinuousDetectionMode.BULLETS_ONLY);
@@ -128,9 +125,8 @@ public class GameWorldImpl implements GameWorld {
 
     @Override
     public void setNewTurn() {
-        this.physicalWorld.removeBody(this.ball.getPhysicalBody());
+        this.setBall(new BallImpl());
         this.ballLauncher.load(this.ball);
-        this.physicalWorld.addBody(this.ball.getPhysicalBody());
         this.removeHitObstacles();
     }
 
