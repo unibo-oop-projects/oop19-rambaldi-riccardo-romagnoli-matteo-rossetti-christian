@@ -3,6 +3,7 @@ package view;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.dyn4j.geometry.Vector2;
 
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
@@ -19,12 +20,13 @@ public class BallLauncherRenderer {
     public final List<Node> render(final BallLauncher launcher) {
         double tubeWidth = launcher.getWidth() * ScaleSettings.SCALE;
         double tubeHeigth = launcher.getHeight() * ScaleSettings.SCALE;
-        Pair<Double, Double> launcherPosition = Pair.of(launcher.getPosition().getLeft() * ScaleSettings.SCALE, launcher.getPosition().getRight() * ScaleSettings.SCALE);
         Rectangle tube = new Rectangle(tubeWidth, tubeHeigth);
-        double angle = -Math.atan2(launcherPosition.getRight(), launcherPosition.getLeft());
-        tube.setX(launcherPosition.getLeft()  + tubeHeigth / 2 * Math.cos(Math.PI - angle));
-        tube.setY(launcherPosition.getRight() + tubeHeigth / 2 * Math.sin(Math.PI - angle));
-        tube.setRotate(90 - Math.toDegrees(angle));
+        tube.setX(-tubeWidth / 2);
+        tube.setY(WorldSettings.WORLD_HEIGHT * ScaleSettings.SCALE - tubeHeigth / 2);
+        double angle = Math.atan2((launcher.getPosition().getRight() - WorldSettings.WORLD_HEIGHT), -launcher.getPosition().getLeft());
+        tube.setRotate(Math.toDegrees(Math.PI / 2 - angle));
+        tube.setTranslateX(-Math.cos(-angle) * tubeHeigth / 2);
+        tube.setTranslateY(-Math.sin(-angle) * tubeHeigth / 2);
         return List.of(tube);
     }
 
