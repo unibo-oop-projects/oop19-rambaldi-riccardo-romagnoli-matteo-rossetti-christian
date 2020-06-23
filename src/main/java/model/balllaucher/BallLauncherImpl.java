@@ -22,12 +22,18 @@ public class BallLauncherImpl implements BallLauncher {
 
     @Override
     public void update(final Pair<Double, Double> mousePosition) {
-        double angle = Math.atan(mousePosition.getRight() / (mousePosition.getLeft() - WorldSettings.WORLD_WIDTH / 2));
-        Pair<Double, Double> newPosition = Pair.of(
-                    0 - LAUNCHER_HEIGHT * Math.sin(angle),
-                    WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT * Math.cos(angle)
-        );
-        this.position = newPosition;
+        double angle = Math.abs(Math.atan(mousePosition.getRight() / (mousePosition.getLeft() - WorldSettings.WORLD_WIDTH / 2)));
+        if (!Double.isNaN(angle)) {
+            double newPositionY = WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT * Math.sin(angle);
+            double newPositionX = LAUNCHER_HEIGHT * Math.cos(angle);
+            if (mousePosition.getRight() < 0) {
+                newPositionX = -newPositionX;
+            }
+            Pair<Double, Double> newPosition = Pair.of(newPositionX, newPositionY);
+            this.position = newPosition;
+        } else {
+            this.position = Pair.of(0., WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT);
+        }
         if (this.ball != null && this.ball.isReadyToLaunch()) {
             this.ball.move(this.position);
         }
