@@ -1,7 +1,6 @@
 package controller;
 
 import view.BaseView;
-import model.character.Character;
 
 /**
  * This is the implementation of {@link BaseController} interface.
@@ -20,27 +19,27 @@ public class BaseControllerImpl implements BaseController {
     }
 
     @Override
-    public void startProgram() {
+    public final void startProgram() {
         this.baseView.startMainMenu();
     }
 
     @Override
-    public void startChoiceMenu() {
+    public final void startChoiceMenu() {
         this.baseView.showChoiceMenu();
     }
 
     @Override
-    public void startGame(final String mapChosen, final String name, final String characterChosen) {
+    public final void startGame(final String mapChosen, final String name, final String characterChosen) {
         this.baseView.displayGame(mapChosen, name, characterChosen);
     }
 
     @Override
-    public void startLeaderboard() {
+    public final void startLeaderboard() {
         this.baseView.showLeaderboard();
     }
 
     @Override
-    public void closeProgram() {
+    public final void closeProgram() {
         System.exit(0);
     }
 }

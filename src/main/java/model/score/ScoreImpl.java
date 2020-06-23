@@ -1,4 +1,4 @@
-package model;
+package model.score;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -46,7 +46,7 @@ public class ScoreImpl implements Score {
     }
 
     @Override
-    public void updateScore(final List<Obstacle> obstacles) {
+    public final void updateScore(final List<Obstacle> obstacles) {
 
         obstacles.forEach(o -> {
             this.obstaclesHit++;
@@ -80,22 +80,24 @@ public class ScoreImpl implements Score {
     }
 
     @Override
-    public int getCurrentScore() {
+    public final int getCurrentScore() {
         return this.score;
     }
 
     @Override
-    public int getMultiplier() {
+    public final int getMultiplier() {
         return this.multiplier;
     }
 
     @Override
-    public void saveScore(final String playerName) {
+    public final void saveScore(final String playerName) {
 
         this.scorelist.add(Pair.of(playerName, this.score));
 
         if (!file.exists()) {
-            file.getParentFile().mkdirs();
+            if (file.getParentFile().mkdirs()) {
+                System.out.println("directories created");
+            }
         } else {
             this.sortLeaderboard();
         }

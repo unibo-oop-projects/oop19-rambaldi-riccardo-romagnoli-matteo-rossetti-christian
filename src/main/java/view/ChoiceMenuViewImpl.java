@@ -1,14 +1,12 @@
 package view;
 
-import java.util.Objects;
-import java.util.Optional;
-
-// import java.io.File;
-
 import controller.BaseController;
 import controller.ChoiceMenuController;
 import controller.ChoiceMenuControllerImpl;
-import model.character.Character;
+
+import java.util.Objects;
+import java.util.Optional;
+
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -34,11 +32,10 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
 
     /**
      * ChoiceMenuView's constructor.
-     * 
      * @param baseController
-     *                           The instance of BaseController.
+     *      The instance of BaseController.
      * @param stage
-     *                           The main stage.
+     *      The main stage.
      */
     public ChoiceMenuViewImpl(final BaseController baseController, final Stage stage) {
         this.menuController = new ChoiceMenuControllerImpl(baseController);
@@ -52,32 +49,31 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
         this.goBackButton = new Button("Back");
     }
 
+    @Override
     public final void show() {
         this.setupElementsPosition();
         this.menuController.setMapBox(this.mapBox);
         this.menuController.setCharacterBox(this.characterBox);
         this.startButton.setOnMouseClicked(e -> {
             if (this.nameField.getText().isBlank() || this.nameField.getText().contains(" ")) {
-                Alert alert = new Alert(AlertType.ERROR, "Warning: your name cannot contain white spaces");
-                Optional<ButtonType> result = alert.showAndWait();
+                final Alert alert = new Alert(AlertType.ERROR, "Warning: your name cannot contain white spaces");
+                final Optional<ButtonType> result = alert.showAndWait();
                 if (result.isPresent() && result.get() == ButtonType.OK) {
                     alert.close();
                 }
                 throw new IllegalArgumentException();
             } else if (Objects.isNull(this.mapBox.getValue())) {
-                Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a map");
-                Optional<ButtonType> result = alert.showAndWait();
+                final Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a map");
+                final Optional<ButtonType> result = alert.showAndWait();
                 if (result.isPresent() && result.get() == ButtonType.OK) {
                     alert.close();
                 }
-                throw new NullPointerException();
             } else if (Objects.isNull(this.characterBox.getValue())) {
-                Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a character");
-                Optional<ButtonType> result = alert.showAndWait();
+                final Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a character");
+                final Optional<ButtonType> result = alert.showAndWait();
                 if (result.isPresent() && result.get() == ButtonType.OK) {
                     alert.close();
                 }
-                throw new NullPointerException();
             } else {
                 try {
                     this.menuController.startHit(this.mapBox.getValue(), this.nameField.getText(), this.characterBox.getValue());
@@ -89,10 +85,7 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
         this.goBackButton.setOnMouseClicked(e -> this.menuController.goBackHit());
         this.pane.getChildren().addAll(this.nameField, this.mapBox, this.characterBox, this.startButton, this.goBackButton);
     }
-
-    /**
-     * Puts the elements in a fixed position.
-     */
+    // Puts the elements in a fixed position.
     private void setupElementsPosition() {
         this.nameField.setTranslateX(this.stage.getWidth() / 2);
         this.nameField.setTranslateY(this.stage.getHeight() / 4);
@@ -103,5 +96,4 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
         this.startButton.setTranslateX(this.stage.getWidth() / 2);
         this.startButton.setTranslateY(2 * this.stage.getHeight() / 3);
     }
-
 }

@@ -1,7 +1,6 @@
 package controller;
 
 import javafx.scene.control.ComboBox;
-import model.character.Character;
 
 /**
  * This is the Controller associated to the ChoiceMenu. It sets all the buttons' functions and populates

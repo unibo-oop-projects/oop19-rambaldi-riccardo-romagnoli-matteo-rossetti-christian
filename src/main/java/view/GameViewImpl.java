@@ -1,30 +1,33 @@
-// TODO: finish prepareStage()
-
 package view;
-
-import java.awt.Dimension;
-import java.awt.Toolkit;
 
 import controller.BaseController;
 import controller.GameController;
 import controller.GameControllerImpl;
+
+import java.awt.Dimension;
+import java.awt.Toolkit;
+
 import javafx.animation.AnimationTimer;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
 import javafx.stage.Stage;
-import model.character.Character;
+
 /**
  * This is the implementation of {@link GameView} interface.
  */
 public class GameViewImpl implements GameView {
 
     private static final double NANO_TO_BASE = 1.0e9;
-    private String playerName;
-    private GameController gameController;
+    private static final double RATIO = 0.5;
+    private static final Dimension SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final double GAMECONTAINER_SIZE = SIZE.getHeight();
+    private static final double INFOCONTAINER_WIDTH = SIZE.getHeight() * RATIO;
+
+    private final String playerName;
+    private final GameController gameController;
     private final Stage stage;
     private final Pane root;
     private final Group gameContainer;
@@ -32,6 +35,7 @@ public class GameViewImpl implements GameView {
     private Label playerLabel;
     private Label scoreLabel;
     private Label multiplierLabel;
+    private Label ballsRemainingLabel;
 
     /**
      * The constructor of GameViewImpl.
@@ -53,11 +57,11 @@ public class GameViewImpl implements GameView {
         this.setDimension();
         this.root = new Pane();
         this.gameContainer = new Group();
-        Scale s = new Scale(1, -1);
-        Translate t = new Translate(this.stage.getHeight() / 2, this.stage.getHeight());
+        final Scale s = new Scale(1, -1);
+        final Translate t = new Translate(this.stage.getHeight() / 2, this.stage.getHeight());
         this.gameContainer.getTransforms().addAll(t, s);
         this.infoContainer = new Group();
-        Translate t2 = new Translate(this.stage.getHeight(), 0);
+        final Translate t2 = new Translate(this.stage.getHeight(), 0);
         this.infoContainer.getTransforms().add(t2);
         this.setupInfo();
         this.root.getChildren().addAll(this.gameContainer, this.infoContainer);
@@ -65,39 +69,45 @@ public class GameViewImpl implements GameView {
         this.gameController = new GameControllerImpl(baseController, mapChosen, characterChosen);
     }
 
+    private void setDimension() {
+        this.stage.setHeight(GAMECONTAINER_SIZE);
+        this.stage.setWidth(INFOCONTAINER_WIDTH + GAMECONTAINER_SIZE);
+        this.stage.centerOnScreen();
+    }
+
     private void setupInfo() {
         this.playerLabel = new Label("Name: " + this.playerName);
         this.scoreLabel = new Label();
         this.multiplierLabel = new Label();
-        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel);
-    }
-
-    private void setDimension() {
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        this.stage.setHeight(size.getHeight());
-        this.stage.setWidth(size.getWidth());
-        this.stage.centerOnScreen();
-    }
-
-    private void prepareStage() {
-        // TODO translate the labels in the correct position;
-        this.scoreLabel.setText("Score: " + this.gameController.getScore());
-        this.multiplierLabel.setText("Multiplier: " + this.gameController.getMultiplier());
+        this.ballsRemainingLabel = new Label();
+        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel, this.ballsRemainingLabel);
     }
 
     @Override
-    public void initiateGame() {
+    public final void initiateGame() {
         this.gameController.initialize();
         this.prepareStage();
         this.getGameLoop().start();
     }
 
+    private void prepareStage() {
+        this.scoreLabel.setText("Score: " + this.gameController.getScore());
+        this.multiplierLabel.setText("Multiplier: " + this.gameController.getMultiplier());
+        this.playerLabel.setTranslateX(INFOCONTAINER_WIDTH / 2); 
+        this.scoreLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
+        this.scoreLabel.setTranslateY(GAMECONTAINER_SIZE / 4);
+        this.multiplierLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
+        this.multiplierLabel.setTranslateY(GAMECONTAINER_SIZE * 2 / 4);
+        this.ballsRemainingLabel.setTranslateX(INFOCONTAINER_WIDTH / 2); 
+        this.ballsRemainingLabel.setTranslateY(GAMECONTAINER_SIZE * 3 / 4); 
+    }
+
     @Override
-    public void terminateGame() {
+    public final void terminateGame() {
         this.getGameLoop().stop();
         this.gameController.endGame(this.playerName);
     }
-
+    // This is the game loop of the game: it updates and renders all the objects.
     private AnimationTimer getGameLoop() {
         return new AnimationTimer() {
 
@@ -105,13 +115,14 @@ public class GameViewImpl implements GameView {
 
             @Override
             public void handle(final long now) {
-                double delta = (now - this.last) / NANO_TO_BASE;
+                final double delta = (now - this.last) / NANO_TO_BASE;
                 root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() - stage.getHeight() / 2, e.getSceneY()));
                 root.setOnMouseClicked(e -> gameController.launchBall());
                 gameController.update(delta);
                 gameController.render(gameContainer);
                 scoreLabel.setText("Score: " + gameController.getScore());
                 multiplierLabel.setText("Multiplier: " + gameController.getMultiplier());
+                ballsRemainingLabel.setText("Balls remaining: " + gameController.getBallsRemaining());
                 if (gameController.isGameOver()) {
                     terminateGame();
                 }

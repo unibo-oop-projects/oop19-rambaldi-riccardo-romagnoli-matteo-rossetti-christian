@@ -3,6 +3,7 @@ package view;
 import controller.BaseController;
 import controller.MainMenuController;
 import controller.MainMenuControllerImpl;
+
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -37,16 +38,13 @@ public class MainMenuViewImpl implements MainMenuView {
     }
 
     @Override
-    public void showMenu() {
+    public final void showMenu() {
         this.setButtonsPosition();
         this.play.setOnMouseClicked(e -> this.menuController.playHit());
         this.leaderboard.setOnMouseClicked(e -> this.menuController.leaderboardHit());
         this.pane.getChildren().addAll(this.play, this.leaderboard);
     }
-
-    /**
-     * Sets a fixed position for main menu buttons.
-     */
+    // Sets a fixed position for main menu buttons.
     private void setButtonsPosition() {
         this.play.setTranslateX(this.stage.getWidth() / 4);
         this.play.setTranslateY(this.stage.getHeight() / 2);
