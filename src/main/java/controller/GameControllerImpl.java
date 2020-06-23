@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -32,6 +33,9 @@ import view.ObstacleRenderer;
 public class GameControllerImpl implements GameController {
 
     private static final int NUMBER_OF_BALLS = 9;
+    private static final int NUM_RED_OBSTACLES = 25;
+    private static final int NUM_GREEN_OBSTACLES = 1;
+    private static final int NUM_PURPLE_OBSTACLES = 1;
 
     private final BaseController baseController;
     private String mapChosen;
@@ -46,6 +50,7 @@ public class GameControllerImpl implements GameController {
     private Pair<Double, Double> mousePosition;
     private int ballsRemaining;
     private boolean powerActive;
+    private int redsRemaining;
 
     /**
      * GameController's constructor.
@@ -69,40 +74,46 @@ public class GameControllerImpl implements GameController {
         this.ballsRemaining = NUMBER_OF_BALLS;
         this.mousePosition = Pair.of(0.0, 0.0);
         this.powerActive = false;
+        this.redsRemaining = 0;
     }
 
     private List<Obstacle> loadMap(final String mapChosen) {
         List<Obstacle> obstaclesList = new LinkedList<>();
         List<Obstacle> readyObstaclesList = new LinkedList<>();
-        File map = new File(ClassLoader.getSystemResource(mapChosen).toURI());
-        try (BufferedReader r = new BufferedReader(new FileReader(map))) {
-            String line = null;
-            while ((line = r.readLine()) != null) {
-                String[] obstacleParameters = line.split(",");
-                Double posX = Double.parseDouble(obstacleParameters[1]);
-                Double posY = Double.parseDouble(obstacleParameters[2]);
+        File map;
+        try {
+            map = new File(ClassLoader.getSystemResource(mapChosen).toURI());
 
-                if (obstacleParameters[0].equals("C")) {
-                    obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
-                } else {
-                    List<Double> measures = new LinkedList<>();
-                    Double angle = Double.parseDouble(obstacleParameters[3]);
-                    obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
+            try (BufferedReader r = new BufferedReader(new FileReader(map))) {
+                String line = null;
+                while ((line = r.readLine()) != null) {
+                    String[] obstacleParameters = line.split(",");
+                    Double posX = Double.parseDouble(obstacleParameters[1]);
+                    Double posY = Double.parseDouble(obstacleParameters[2]);
+
+                    if (obstacleParameters[0].equals("C")) {
+                        obstaclesList.add(new CircularObstacle(Pair.of(posX, posY)));
+                    } else {
+                        Double angle = Double.parseDouble(obstacleParameters[3]);
+                        obstaclesList.add(new RectangularObstacle(Pair.of(posX, posY), angle));
+                    }
                 }
-            }
 
-            this.setObstaclesBehaviour(obstaclesList, readyObstaclesList);
-        } catch (IOException exc) {
-            exc.printStackTrace();
+                this.setObstaclesBehaviour(obstaclesList, readyObstaclesList);
+            } catch (IOException exc) {
+                exc.printStackTrace();
+            }
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
         }
 
         return readyObstaclesList;
     }
 
     private void setObstaclesBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList) {
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, 25);
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, 1);
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, 1);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, NUM_RED_OBSTACLES);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, NUM_GREEN_OBSTACLES);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, NUM_PURPLE_OBSTACLES);
         readyObstaclesList.addAll(obstaclesList);
     }
 
@@ -134,7 +145,6 @@ public class GameControllerImpl implements GameController {
                 if (o.getBehaviour() == ObstacleBehaviour.GREEN) {
                     this.powerActive = true;
                     this.characterChosen.usePower(this.gameWorld);
-                    break;
                 }
             });
         }
@@ -169,16 +179,13 @@ public class GameControllerImpl implements GameController {
     }
 
     private boolean allRedsAreGone() {
-        int redsRemaining = 0;
+        this.redsRemaining = 0;
         this.gameWorld.getNotHitObstacles().forEach(o -> {
             if (o.getBehaviour() == ObstacleBehaviour.RED) {
-                redsRemaining += 1;
+                this.redsRemaining += 1;
             }
         });
-        if (redsRemaining == 0) {
-            return true;
-        }
-        return false;
+        return this.redsRemaining == 0;
     }
 
     @Override
