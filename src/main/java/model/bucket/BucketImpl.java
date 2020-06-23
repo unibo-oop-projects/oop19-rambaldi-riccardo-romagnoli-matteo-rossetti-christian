@@ -105,7 +105,7 @@ public class BucketImpl implements Bucket {
         this.rectangle.translate(new Vector2(linearVelocity, 0.));
         Vector2 newPosition = this.rectangle.getChangeInPosition();
         this.position.clear();
-        position.forEach(o -> this.position.add(Pair.of(newPosition.x + o.getLeft(), o.getRight()/* + newPosition.y*/)));
+        position.forEach(o -> this.position.add(Pair.of(newPosition.x + o.getLeft(), o.getRight())));
     }
 
     private void invertX(final List<Pair<Double, Double>> positions) {
