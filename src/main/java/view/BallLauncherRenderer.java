@@ -13,17 +13,15 @@ import model.world.WorldSettings;
 
 public class BallLauncherRenderer {
 
-    private static final double SCALE = 32; //TODO move scale in a view settings file
-
     public BallLauncherRenderer() {
     }
 
     public final List<Node> render(final BallLauncher launcher) {
-        double tubeWidth = launcher.getWidth();
-        double tubeHeigth = launcher.getHeight();
-        Pair<Double, Double> launcherPosition = launcher.getPosition();
-        Rectangle tube = new Rectangle(tubeWidth * SCALE, tubeHeigth * SCALE);
-        double angle = -Math.atan2(launcherPosition.getRight() - WorldSettings.WORLD_HEIGHT, launcherPosition.getLeft());
+        double tubeWidth = launcher.getWidth() * ScaleSettings.SCALE;
+        double tubeHeigth = launcher.getHeight() * ScaleSettings.SCALE;
+        Pair<Double, Double> launcherPosition = Pair.of(launcher.getPosition().getLeft() * ScaleSettings.SCALE, launcher.getPosition().getRight() * ScaleSettings.SCALE);
+        Rectangle tube = new Rectangle(tubeWidth, tubeHeigth);
+        double angle = -Math.atan2(launcherPosition.getRight(), launcherPosition.getLeft());
         tube.setX(launcherPosition.getLeft()  + tubeHeigth / 2 * Math.cos(Math.PI - angle));
         tube.setY(launcherPosition.getRight() + tubeHeigth / 2 * Math.sin(Math.PI - angle));
         tube.setRotate(90 - Math.toDegrees(angle));
