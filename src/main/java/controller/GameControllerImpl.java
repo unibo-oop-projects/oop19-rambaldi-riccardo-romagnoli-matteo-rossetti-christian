@@ -138,9 +138,8 @@ public class GameControllerImpl implements GameController {
     public void initialize() {
         List<Obstacle> obstacleList = this.loadMap(this.mapChosen);
         this.gameWorld = new GameWorldImpl();
-        Ball ball = new BallImpl();
-        this.gameWorld.setBall(ball);
         this.gameWorld.addObstacles(obstacleList);
+        this.gameWorld.setNewTurn();
     }
 
     @Override
@@ -202,6 +201,7 @@ public class GameControllerImpl implements GameController {
 
     @Override
     public void render(final Group gameContainer) {
+        gameContainer.getChildren().clear();
         gameContainer.getChildren().addAll(this.ballLauncherRenderer.render(this.gameWorld.getBallLauncher()));
         gameContainer.getChildren().addAll(this.ballRenderer.render(this.gameWorld.getBall()));
         gameContainer.getChildren().addAll(this.bucketRenderer.render(this.gameWorld.getBucket()));

@@ -25,7 +25,7 @@ public class GameViewImpl implements GameView {
     private String playerName;
     private GameController gameController;
     private final Stage stage;
-    private final StackPane root;
+    private final Group root;
     private final Group gameContainer;
     private final Group infoContainer;
     private Label playerLabel;
@@ -50,11 +50,11 @@ public class GameViewImpl implements GameView {
         this.playerName = playerName;
         this.stage = stage;
         this.setDimension();
-        this.root = new StackPane();
+        this.root = new Group();
         this.gameContainer = new Group();
         Scale s = new Scale(1, -1);
         Translate t = new Translate(this.stage.getHeight() / 2, this.stage.getHeight());
-        this.gameContainer.getTransforms().addAll(s, t);
+        this.gameContainer.getTransforms().addAll(t, s);
         this.infoContainer = new Group();
         Translate t2 = new Translate(this.stage.getHeight(), 0);
         this.infoContainer.getTransforms().add(t2);
@@ -68,12 +68,14 @@ public class GameViewImpl implements GameView {
         this.playerLabel = new Label("Name: " + this.playerName);
         this.scoreLabel = new Label();
         this.multiplierLabel = new Label();
+        this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel);
     }
 
     private void setDimension() {
         Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
         this.stage.setHeight(size.getHeight());
         this.stage.setWidth(size.getWidth());
+        this.stage.centerOnScreen();
     }
 
     private void prepareStage() {
@@ -103,13 +105,12 @@ public class GameViewImpl implements GameView {
             @Override
             public void handle(final long now) {
                 double delta = (now - this.last) / NANO_TO_BASE;
-                gameContainer.getChildren().clear();
                 root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() / 2, e.getSceneY()));
                 root.setOnMouseClicked(e -> gameController.launchBall());
                 gameController.update(delta);
                 gameController.render(gameContainer);
-                scoreLabel.setText("" + gameController.getScore());
-                multiplierLabel.setText("" + gameController.getMultiplier());
+                scoreLabel.setText("Score: " + gameController.getScore());
+                multiplierLabel.setText("Multiplier: " + gameController.getMultiplier());
                 if (gameController.isGameOver()) {
                     terminateGame();
                 }

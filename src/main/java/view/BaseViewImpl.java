@@ -30,7 +30,6 @@ public class BaseViewImpl implements BaseView {
         this.stage = stage;
         this.stage.setTitle("Peggle");
         this.stage.setResizable(false);
-        this.setMenuDimension();
         this.root = new Group();
         this.scene = new Scene(this.root);
         this.stage.setScene(scene);
@@ -42,6 +41,7 @@ public class BaseViewImpl implements BaseView {
     @Override
     public void startMainMenu() {
         MainMenuView mainMenu = new MainMenuViewImpl(this.controller, this.stage);
+        this.setMenuDimension();
         mainMenu.showMenu();
     }
 
