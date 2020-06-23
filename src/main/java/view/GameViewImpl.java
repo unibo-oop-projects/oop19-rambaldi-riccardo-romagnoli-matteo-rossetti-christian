@@ -23,7 +23,6 @@ public class GameViewImpl implements GameView {
 
     private static final double NANO_TO_BASE = 1.0e9;
     private String playerName;
-    private Character characterChosen;
     private GameController gameController;
     private final Stage stage;
     private final StackPane root;
@@ -79,7 +78,6 @@ public class GameViewImpl implements GameView {
 
     private void prepareStage() {
         // TODO translate the labels in the correct position;
-        this.root.setOnMouseMoved(e -> this.gameController.setMousePosition(e.getSceneX() / 2, e.getSceneY()));
         this.scoreLabel.setText("Score: " + this.gameController.getScore());
         this.multiplierLabel.setText("Multiplier: " + this.gameController.getMultiplier());
     }
@@ -106,6 +104,8 @@ public class GameViewImpl implements GameView {
             public void handle(final long now) {
                 double delta = (now - this.last) / NANO_TO_BASE;
                 gameContainer.getChildren().clear();
+                root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() / 2, e.getSceneY()));
+                root.setOnMouseClicked(e -> gameController.launchBall());
                 gameController.update(delta);
                 gameController.render(gameContainer);
                 scoreLabel.setText("" + gameController.getScore());
