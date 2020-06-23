@@ -3,6 +3,8 @@ package controller;
 import java.io.File;
 import java.net.URISyntaxException;
 
+import model.character.BigBucket;
+import model.character.Character;
 import javafx.scene.control.ComboBox;
 
 /**
@@ -22,8 +24,8 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
     }
 
     @Override
-    public void startHit(final String mapChosen, final String name) {
-        this.baseController.startGame(mapChosen, name);
+    public void startHit(final String mapChosen, final String name, final String characterChosen) {
+        this.baseController.startGame(mapChosen, name, characterChosen);
     }
 
     @Override
@@ -42,8 +44,8 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
 
     @Override
     public void setCharacterBox(final ComboBox<String> characterBox) {
-        // TODO Auto-generated method stub
-        System.out.println("Character box set works");
+        Character bigBucket = new BigBucket();
+        characterBox.getItems().add(bigBucket.getName());
     }
 
 }
