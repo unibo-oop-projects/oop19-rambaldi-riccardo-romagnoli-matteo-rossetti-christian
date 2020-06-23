@@ -17,9 +17,9 @@ public class CircularObstacle extends AbstractObstacle {
      * @param position of the {@link Obstacle}'s center. 
      */
     public CircularObstacle(final Pair<Double, Double> position) {
-        super.measures.add(radius);
         BodyFixture fix = new BodyFixture(new Circle(this.radius));
         super.setBody(fix, position);
+        super.measures.add(radius);
     }
 
     @Override
