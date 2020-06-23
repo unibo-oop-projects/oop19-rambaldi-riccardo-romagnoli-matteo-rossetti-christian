@@ -1,12 +1,16 @@
 package model.obstacle;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
+import org.dyn4j.dynamics.BodyFixture;
+import org.dyn4j.geometry.MassType;
+import org.dyn4j.geometry.Vector2;
 
 /**
- * The AbstractObstacle class implements the {@link Obstacle} class. 
+ * The implementation of {@link Obstacle} class. 
  */
 
 public abstract class AbstractObstacle implements Obstacle {
@@ -46,5 +50,20 @@ public abstract class AbstractObstacle implements Obstacle {
 
     public final void setObstacleBehaviour(final ObstacleBehaviour color) {
         this.color = color;
+    }
+
+    /**
+     * Initializes the {@link Body} with default parameter and the given position.
+     * @param fix the {@link BodyFixture} to add to the {@link Body}.
+     * @param position to traslate the {@link Body}.
+     */
+    protected final void setBody(final BodyFixture fix, final Pair<Double, Double> position) {
+        this.measures = new LinkedList<>();
+        this.color = ObstacleBehaviour.BLU;
+        this.physicalBody = new Body();
+        this.physicalBody.addFixture(fix);
+        this.position = Pair.of(position.getLeft(), position.getRight());
+        this.physicalBody.translate(new Vector2(this.position.getLeft(), this.position.getRight()));
+        this.physicalBody.setMass(MassType.INFINITE);
     }
 }
