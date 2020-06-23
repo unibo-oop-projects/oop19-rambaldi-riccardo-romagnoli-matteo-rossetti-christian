@@ -1,0 +1,30 @@
+package model.character;
+
+import model.ball.Ball;
+import model.ball.BallImpl;
+import model.world.GameWorld;
+
+public class BigBall implements Character {
+
+    private final String name;
+
+    public BigBall() {
+        this.name = "Big Ball";
+    }
+
+    @Override
+    public void usePower(final GameWorld world) {
+
+        Ball oldball = world.getBall();
+        Ball newball = new BallImpl(oldball.getRadius() * 2);
+        newball.getPhysicalBody().setLinearVelocity(oldball.getPhysicalBody().getLinearVelocity());
+        newball.move(oldball.getPosition());
+
+    }
+
+    @Override
+    public String getName() {
+        return this.name;
+    }
+
+}
