@@ -26,7 +26,7 @@ public interface BaseView {
      * @param characterChosen
      *      The character chosen by the player.
      */
-    void displayGame(String mapChosen, String name, Character characterChosen);
+    void displayGame(String mapChosen, String name, String characterChosen);
 
     /**
      * Shows the leaderboard of the game.

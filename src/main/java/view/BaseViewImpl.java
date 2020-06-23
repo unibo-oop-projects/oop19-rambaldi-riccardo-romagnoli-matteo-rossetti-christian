@@ -52,7 +52,7 @@ public class BaseViewImpl implements BaseView {
     }
 
     @Override
-    public void displayGame(final String mapChosen, final String name, final Character characterChosen) {
+    public void displayGame(final String mapChosen, final String name, final String characterChosen) {
         GameView gameView = new GameViewImpl(this.controller, this.stage, name, mapChosen, characterChosen);
         gameView.initiateGame();
     }
