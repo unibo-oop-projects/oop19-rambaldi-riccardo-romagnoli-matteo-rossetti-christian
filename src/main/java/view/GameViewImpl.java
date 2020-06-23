@@ -119,13 +119,13 @@ public class GameViewImpl implements GameView {
                 root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() - stage.getHeight() / 2, e.getSceneY()));
                 root.setOnMouseClicked(e -> gameController.launchBall());
                 gameController.update(delta);
+                if (gameController.isGameOver()) {
+                    terminateGame();
+                }
                 gameController.render(gameContainer);
                 scoreLabel.setText("Score: " + gameController.getScore());
                 multiplierLabel.setText("Multiplier: " + gameController.getMultiplier());
                 ballsRemainingLabel.setText("Balls remaining: " + gameController.getBallsRemaining());
-                if (gameController.isGameOver()) {
-                    terminateGame();
-                }
                 this.last = now;
             }
         };

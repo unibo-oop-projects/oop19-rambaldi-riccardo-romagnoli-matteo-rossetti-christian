@@ -3,10 +3,11 @@ package controller;
 import java.util.List;
 
 import javafx.scene.Group;
-
+import model.character.Abra;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
+import model.character.TheMoon;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
 import model.score.Score;
@@ -76,8 +77,11 @@ public class GameControllerImpl implements GameController {
             return new BigBucket();
         } else if (characterChosen.equals("Big Ball")) {
             return new BigBall();
+        } else if (characterChosen.equals("Abra")) {
+            return new Abra();
+        } else {
+            return new TheMoon();
         }
-        return null;
     }
 
     @Override
@@ -108,6 +112,7 @@ public class GameControllerImpl implements GameController {
             }
             if (this.powerActive) {
                 this.powerActive = false;
+                this.gameWorld.resetWorld();
             }
             if (!this.gameWorld.getBucket().slamDunk()) {
                 this.ballsRemaining -= 1;
