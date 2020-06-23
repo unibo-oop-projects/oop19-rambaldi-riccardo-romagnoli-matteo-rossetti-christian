@@ -24,7 +24,7 @@ public class ObstacleRenderer {
      */
 
     public final Node render(final Obstacle obstacle) {
-        if (obstacle.getType().equals(ObstacleType.CIRCLE)) {
+        if (obstacle.getType().equals(ObstacleType.RECTANGLE)) {
             return this.RectangleRenderer(obstacle);
         } else {
             return this.CircleRenderer(obstacle);
