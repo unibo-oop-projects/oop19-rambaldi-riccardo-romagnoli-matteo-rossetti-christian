@@ -4,6 +4,10 @@ import model.ball.Ball;
 import model.ball.BallImpl;
 import model.world.GameWorld;
 
+/**
+ * This is the implementation of {@link Character} interface.
+ *
+ */
 public class BigBall implements Character {
 
     private final String name;

@@ -20,10 +20,14 @@ import model.obstacle.ObstacleBehaviour;
 public class ScoreImpl implements Score {
 
     private static final String SEP = File.separator;
-    private static final int MULTIPLIER_X10 = 10;
-    private static final int MULTIPLIER_X5 = 5;
-    private static final int MULTIPLIER_X3 = 3;
     private static final int MULTIPLIER_X2 = 2;
+    private static final int MULTIPLIER_X3 = 3;
+    private static final int MULTIPLIER_X5 = 5;
+    private static final int MULTIPLIER_X10 = 10;
+    private static final int LV1 = 10;
+    private static final int LV2 = 15;
+    private static final int LV3 = 19;
+    private static final int LV4 = 22;
 
     private final File file = new File(
             System.getProperty("user.home") + SEP + "tegole" + SEP + "leaderboard" + SEP + "leaderboard.txt");
@@ -60,17 +64,17 @@ public class ScoreImpl implements Score {
 
     /**
      * This method calculates the multiplier value based on the number of red
-     * obstacles hit
+     * obstacles hit.
      */
     private void setMuliplier() {
 
-        if (this.redObstaclesHit >= 22) {
+        if (this.redObstaclesHit >= LV4) {
             this.multiplier = MULTIPLIER_X10;
-        } else if (this.redObstaclesHit >= 19) {
+        } else if (this.redObstaclesHit >= LV3) {
             this.multiplier = MULTIPLIER_X5;
-        } else if (this.redObstaclesHit >= 15) {
+        } else if (this.redObstaclesHit >= LV2) {
             this.multiplier = MULTIPLIER_X3;
-        } else if (this.redObstaclesHit >= 10) {
+        } else if (this.redObstaclesHit >= LV1) {
             this.multiplier = MULTIPLIER_X2;
         }
     }
@@ -101,19 +105,17 @@ public class ScoreImpl implements Score {
                 try {
                     writer.write(p.getLeft() + " " + p.getRight() + "\n");
                 } catch (IOException e) {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
             });
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
     }
 
     /**
-     * This method sorts the leaderboard in descending order
+     * This method sorts the leaderboard in descending order.
      */
     private void sortLeaderboard() {
         try {
@@ -121,7 +123,6 @@ public class ScoreImpl implements Score {
                     .forEach(p -> scorelist.add(p));
 
         } catch (IOException e1) {
-            // TODO Auto-generated catch block
             e1.printStackTrace();
         }
 
