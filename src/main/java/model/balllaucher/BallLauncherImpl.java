@@ -11,7 +11,7 @@ public class BallLauncherImpl implements BallLauncher {
     private static final double LAUNCHER_WIDTH  = 1;
     private static final double LAUNCHER_HEIGHT = 4;
 
-    private static final double LAUNCH_IMPULSE = 20;
+    private static final double LAUNCH_IMPULSE = 40;
 
     private Ball ball;
     private Pair<Double, Double> position;
@@ -50,7 +50,7 @@ public class BallLauncherImpl implements BallLauncher {
     public void launch() {
         if (this.ball != null && this.ball.isReadyToLaunch()) {
             this.ball.setReadyToLaunch(false);
-            Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight());
+            Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight() - WorldSettings.WORLD_HEIGHT);
             impulse.setMagnitude(LAUNCH_IMPULSE);
             this.ball.launch(impulse);
         }
