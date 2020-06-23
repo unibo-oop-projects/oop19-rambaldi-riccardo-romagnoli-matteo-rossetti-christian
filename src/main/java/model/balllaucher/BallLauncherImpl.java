@@ -24,19 +24,22 @@ public class BallLauncherImpl implements BallLauncher {
         Vector2 newPosition = new Vector2(mousePosition.getLeft(), mousePosition.getRight());
         newPosition.multiply(LAUNCHER_HEIGHT / newPosition.getMagnitude());
         this.position = Pair.of(newPosition.x, newPosition.y + WorldSettings.WORLD_HEIGHT);
+        if (this.ball != null && this.ball.isReadyToLaunch()) {
+            this.ball.move(this.position);
+        }
     }
 
     @Override
     public void load(final Ball b) {
         this.ball = b;
-        this.ball.move(this.getPosition());
+        this.ball.move(this.position);
         this.ball.setReadyToLaunch(true);
     }
 
     @Override
     public void launch() {
         this.ball.setReadyToLaunch(false);
-        Vector2 impulse = new Vector2(this.getPosition().getLeft(), this.getPosition().getRight());
+        Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight());
         impulse.multiply(LAUNCH_IMPULSE / impulse.getMagnitude());
         this.ball.launch(impulse);
     }
