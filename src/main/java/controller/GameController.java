@@ -63,4 +63,9 @@ public interface GameController {
      *      The Y coordinate of the mouse current position.
      */
     void setMousePosition(Double posX, Double posY);
+
+    /**
+     * Launches the ball.
+     */
+    void launchBall();
 }

@@ -228,4 +228,9 @@ public class GameControllerImpl implements GameController {
         this.mousePosition = Pair.of(posX, posY);
     }
 
+    @Override
+    public void launchBall() {
+        this.gameWorld.getBallLauncher().launch();
+    }
+
 }
