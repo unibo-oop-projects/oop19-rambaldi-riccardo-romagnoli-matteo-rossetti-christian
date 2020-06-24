@@ -8,10 +8,10 @@ import model.world.WorldSettings;
 
 public class BallLauncherImpl implements BallLauncher {
 
-    private static final double LAUNCHER_WIDTH  = 1;
-    private static final double LAUNCHER_HEIGHT = 4;
+    private static final double LAUNCHER_WIDTH  = WorldSettings.WORLD_HEIGHT * 0.03;
+    private static final double LAUNCHER_HEIGHT = WorldSettings.WORLD_HEIGHT * 0.08;
 
-    private static final double LAUNCH_IMPULSE = 40;
+    private static final double LAUNCH_IMPULSE = WorldSettings.WORLD_HEIGHT * 0.3;
 
     private Ball ball;
     private Pair<Double, Double> position;

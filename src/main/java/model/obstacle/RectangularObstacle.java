@@ -6,14 +6,16 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.geometry.Rectangle;
 
+import model.world.WorldSettings;
+
 /**
  * The RectangularObstacle class creates a rectangular obstacle from the physical point of view extending the {@link AbstractObstacle} interface.
  */
 
 public class RectangularObstacle extends AbstractObstacle {
 
-    private double height = 0.5;
-    private double width = 1.0;
+    private double height = WorldSettings.WORLD_HEIGHT * 0.1;
+    private double width = WorldSettings.WORLD_HEIGHT * 0.03;
     private Double angle;
 
     /**
