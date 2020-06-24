@@ -1,4 +1,4 @@
-package view;
+package view.renderer;
 
 import java.util.List;
 
@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import model.ball.Ball;
+import view.ViewSettings;
 
 public class BallRenderer {
 

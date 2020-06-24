@@ -1,4 +1,4 @@
-package view;
+package view.renderer;
 
 import java.util.List;
 
@@ -7,6 +7,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.balllaucher.BallLauncher;
 import model.world.WorldSettings;
+import view.ViewSettings;
 
 public class BallLauncherRenderer {
 
@@ -23,7 +24,7 @@ public class BallLauncherRenderer {
         tube.setTranslateY(-Math.sin(-angle) * tubeHeigth / 2);
         //create base
         final double baseRadius = tubeHeigth / 2;
-        Circle base = new Circle(0, WorldSettings.WORLD_HEIGHT * ViewSettings.SCALE, baseRadius);
+        final Circle base = new Circle(0, WorldSettings.WORLD_HEIGHT * ViewSettings.SCALE, baseRadius);
         return List.of(tube, base);
     }
 
