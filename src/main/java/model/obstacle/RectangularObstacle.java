@@ -26,7 +26,7 @@ public class RectangularObstacle extends AbstractObstacle {
         BodyFixture fix = new BodyFixture(new Rectangle(this.width, this.height));
         this.angle = angle;
         super.setBody(fix, position);
-        super.measures.addAll(List.of(this.width, this.height));
+        super.measures.addAll(List.of(this.width, this.height, this.angle));
         super.physicalBody.rotate(Math.toRadians(this.angle));
     }
 
@@ -36,7 +36,7 @@ public class RectangularObstacle extends AbstractObstacle {
     }
 
     /**
-     * @return the {@link Obstacle}'s angle (in radians).
+     * @return the {@link Obstacle}'s angle (in grades).
      */
     public final Double getAngle() {
         return this.angle;
