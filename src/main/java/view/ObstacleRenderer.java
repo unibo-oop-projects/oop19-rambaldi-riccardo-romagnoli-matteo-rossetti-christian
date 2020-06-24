@@ -24,13 +24,18 @@ public class ObstacleRenderer {
 
     public final Node render(final Obstacle obstacle) {
         if (obstacle.getType().equals(ObstacleType.RECTANGLE)) {
-            return this.RectangleRenderer(obstacle);
+            return this.rectangleRenderer(obstacle);
         } else {
-            return this.CircleRenderer(obstacle);
+            return this.circleRenderer(obstacle);
         }
     }
- 
-    private Rectangle RectangleRenderer(final Obstacle obstacle) {
+
+    /**
+     * Method to render the given rectangle.
+     * @param obstacle the rectangular obstacle to render.
+     * @return the rendered rectangle.
+     */
+    private Rectangle rectangleRenderer(final Obstacle obstacle) {
         double width = obstacle.getMeasures().get(0) * ViewSettings.SCALE;
         double height = obstacle.getMeasures().get(1) * ViewSettings.SCALE;
         double angle = obstacle.getMeasures().get(2);
@@ -42,8 +47,14 @@ public class ObstacleRenderer {
         return rectangle;
     }
 
-    private Circle CircleRenderer(final Obstacle obstacle) {
-        Circle circle = new Circle(obstacle.getPosition().getLeft() * ViewSettings.SCALE, obstacle.getPosition().getRight() * ViewSettings.SCALE, obstacle.getMeasures().get(0) * ViewSettings.SCALE, this.getColor(obstacle));
+    /**
+     * Method to render the given circle.
+     * @param obstacle the circular obstacle to render.
+     * @return the rendered circle.
+     */
+    private Circle circleRenderer(final Obstacle obstacle) {
+        Circle circle = new Circle(obstacle.getPosition().getLeft() * ViewSettings.SCALE, obstacle.getPosition().getRight() * ViewSettings.SCALE,
+                obstacle.getMeasures().get(0) * ViewSettings.SCALE, this.getColor(obstacle));
         circle.setStroke(this.getColor(obstacle).darker());
         return circle;
     }

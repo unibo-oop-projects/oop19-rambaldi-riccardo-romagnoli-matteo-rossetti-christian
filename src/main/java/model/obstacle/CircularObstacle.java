@@ -8,14 +8,16 @@ import org.dyn4j.geometry.Circle;
 import model.world.WorldSettings;
 
 /*
- * The CircularObstacle class creates a circular obstacle from the physical point of view extending the {@link AbstractObstacle} class.
+ * The CircularObstacle class creates a circular obstacle from the physical point of view by extending the {@link AbstractObstacle} class.
  */
 
 public class CircularObstacle extends AbstractObstacle {
 
-    private Double radius = WorldSettings.WORLD_HEIGHT * 0.01;
+    private static final double DEFAULT_RADIUS = 0.01;
+    private Double radius = WorldSettings.WORLD_HEIGHT * DEFAULT_RADIUS;
 
     /**
+     * The constructor of {@link CircularObstacle} class.
      * @param position of the {@link Obstacle}'s center. 
      */
     public CircularObstacle(final Pair<Double, Double> position) {

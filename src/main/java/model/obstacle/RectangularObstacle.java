@@ -14,11 +14,14 @@ import model.world.WorldSettings;
 
 public class RectangularObstacle extends AbstractObstacle {
 
-    private double height = WorldSettings.WORLD_HEIGHT * 0.02;
-    private double width = WorldSettings.WORLD_HEIGHT * 0.06;
+    private static final double HEIGHT = 0.02;
+    private static final double WIDTH = 0.06;
+    private final double height = HEIGHT * WorldSettings.WORLD_WIDTH;
+    private final double width = WIDTH * WorldSettings.WORLD_WIDTH;
     private Double angle;
 
     /**
+     * The constructor of {@link RectangularObstacle} class.
      * @param position of the {@link Obstacle}'s center. 
      * @param angle (in radians).
      */
@@ -36,7 +39,7 @@ public class RectangularObstacle extends AbstractObstacle {
     }
 
     /**
-     * @return the {@link Obstacle}'s angle (in grades).
+     * @return the {@link Obstacle}'s angle (in degrees).
      */
     public final Double getAngle() {
         return this.angle;

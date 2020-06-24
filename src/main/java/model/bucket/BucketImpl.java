@@ -6,7 +6,6 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.joint.PrismaticJoint;
 import org.dyn4j.geometry.MassType;
 import org.dyn4j.geometry.Rectangle;
 import org.dyn4j.geometry.Triangle;
@@ -15,21 +14,32 @@ import org.dyn4j.geometry.Vector2;
 import model.world.WorldSettings;
 
 /**
- * The BucketImpl class implements the Bucket interface to create a bucket moving one side to the other of the stage. This class has two constructor: one which
+ * The BucketImpl class implements the {@link Bucket} interface to create a bucket moving one side to the other of the stage. This class has two constructor: one which
  * creates a bucket with the given positions of the vertices, while the other create a bucket with default vertices.
  */
 
 public class BucketImpl implements Bucket {
 
-    private double linearVelocity = WorldSettings.WORLD_HEIGHT * 0.005;
+    private static final double DEFAULT_VELOCITY = 0.005;
     private static final double RECT_HEIGHT = WorldSettings.WORLD_HEIGHT * 0.0001;
     private static final double RECT_WIDTH = WorldSettings.WORLD_HEIGHT * 0.1;
     private static final double BUCKET_WIDTH = WorldSettings.WORLD_HEIGHT * 0.3;
     private static final double BUCKET_HEIGHT = WorldSettings.WORLD_HEIGHT * 0.05;
+    private double linearVelocity = DEFAULT_VELOCITY * WorldSettings.WORLD_WIDTH;
+    private static final int RIGHT_SIDE_UPPER = 0;
+    private static final int RIGHT_SIDE_LOWER_LEFT = 1;
+    private static final int RIGHT_SIDE_LOWER_RIGHT = 2;
+    private static final int LEFT_SIDE_LOWER_LEFT = 3;
+    private static final int LEFT_SIDE_LOWER_RIGHT = 4;
+    private static final int LEFT_SIDE_UPPER = 5;
     private Body triangle;
     private Body rectangle;
     private List<Pair<Double, Double>> position;
 
+    /**
+     * Constructor of BucketImpl.
+     * @param bucketWidth the width of the bucket to set.
+     */
     public BucketImpl(final double bucketWidth) {
         this.position = new ArrayList<>();
         this.triangle = new Body();
@@ -46,12 +56,12 @@ public class BucketImpl implements Bucket {
     }
 
     private void createPhysicalBody() {
-        BodyFixture fix = new BodyFixture(new Triangle(new Vector2(this.position.get(0).getLeft(), this.position.get(0).getRight()),
-                new Vector2(this.position.get(1).getLeft(), this.position.get(1).getRight()), 
-                new Vector2(this.position.get(2).getLeft(), this.position.get(2).getRight())));
-        BodyFixture fix1 = new BodyFixture(new Triangle(new Vector2(this.position.get(3).getLeft(), this.position.get(3).getRight()),
-                new Vector2(this.position.get(4).getLeft(), this.position.get(4).getRight()),
-                new Vector2(this.position.get(5).getLeft(), this.position.get(5).getRight())));
+        BodyFixture fix = new BodyFixture(new Triangle(new Vector2(this.position.get(RIGHT_SIDE_UPPER).getLeft(), this.position.get(RIGHT_SIDE_UPPER).getRight()),
+                new Vector2(this.position.get(RIGHT_SIDE_LOWER_LEFT).getLeft(), this.position.get(RIGHT_SIDE_LOWER_LEFT).getRight()), 
+                new Vector2(this.position.get(RIGHT_SIDE_LOWER_RIGHT).getLeft(), this.position.get(RIGHT_SIDE_LOWER_RIGHT).getRight())));
+        BodyFixture fix1 = new BodyFixture(new Triangle(new Vector2(this.position.get(LEFT_SIDE_LOWER_LEFT).getLeft(), this.position.get(LEFT_SIDE_LOWER_LEFT).getRight()),
+                new Vector2(this.position.get(LEFT_SIDE_LOWER_RIGHT).getLeft(), this.position.get(LEFT_SIDE_LOWER_RIGHT).getRight()),
+                new Vector2(this.position.get(LEFT_SIDE_UPPER).getLeft(), this.position.get(LEFT_SIDE_UPPER).getRight())));
         BodyFixture fix2 = new BodyFixture(new Rectangle(RECT_WIDTH, RECT_HEIGHT));
         this.triangle.addFixture(fix);
         this.triangle.addFixture(fix1);
