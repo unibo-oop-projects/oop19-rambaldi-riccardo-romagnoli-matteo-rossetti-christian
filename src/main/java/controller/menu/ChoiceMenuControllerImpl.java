@@ -1,4 +1,4 @@
-package controller;
+package controller.menu;
 
 import java.io.IOException;
 
@@ -12,6 +12,8 @@ import model.character.TheMoon;
 
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+
+import controller.base.BaseController;
 
 /**
  * This is the implementation of {@link ChoiceMenuController} interface.

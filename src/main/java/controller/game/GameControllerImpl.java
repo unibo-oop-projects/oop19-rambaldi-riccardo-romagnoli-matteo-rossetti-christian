@@ -1,4 +1,4 @@
-package controller;
+package controller.game;
 
 import java.util.List;
 
@@ -20,6 +20,7 @@ import model.world.MapLoaderImpl;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import controller.base.BaseController;
 import view.BallLauncherRenderer;
 import view.BallRenderer;
 import view.BucketRenderer;

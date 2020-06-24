@@ -6,6 +6,8 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
+import controller.base.BaseController;
+
 /**
  * This is the implementation of {@link LeaderboardController} interface.
  *

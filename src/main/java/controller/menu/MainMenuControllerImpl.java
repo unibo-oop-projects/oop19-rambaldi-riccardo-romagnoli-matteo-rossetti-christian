@@ -1,4 +1,6 @@
-package controller;
+package controller.menu;
+
+import controller.base.BaseController;
 
 /**
  * This is the implementation of {@link MainMenuController} interface.

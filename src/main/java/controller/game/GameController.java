@@ -1,4 +1,4 @@
-package controller;
+package controller.game;
 
 import javafx.scene.Group;
 

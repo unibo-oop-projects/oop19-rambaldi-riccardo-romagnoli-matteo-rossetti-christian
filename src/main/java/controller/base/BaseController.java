@@ -1,4 +1,4 @@
-package controller;
+package controller.base;
 
 /**
  * BaseController is the controller associated to BaseView. It allows the communication between the base view
