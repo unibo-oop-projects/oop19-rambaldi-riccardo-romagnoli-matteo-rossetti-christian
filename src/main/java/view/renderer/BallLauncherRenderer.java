@@ -24,7 +24,7 @@ public class BallLauncherRenderer {
         tube.setTranslateY(-Math.sin(-angle) * tubeHeigth / 2);
         //create base
         final double baseRadius = tubeHeigth / 2;
-        Circle base = new Circle(0, WorldSettings.WORLD_HEIGHT * ViewSettings.SCALE, baseRadius);
+        final Circle base = new Circle(0, WorldSettings.WORLD_HEIGHT * ViewSettings.SCALE, baseRadius);
         return List.of(tube, base);
     }
 
