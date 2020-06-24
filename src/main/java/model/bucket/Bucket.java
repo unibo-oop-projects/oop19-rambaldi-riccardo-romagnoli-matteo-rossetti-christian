@@ -3,6 +3,7 @@ package model.bucket;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.dyn4j.dynamics.Body;
 import org.dyn4j.dynamics.joint.PrismaticJoint;
 
 public interface Bucket {
@@ -15,9 +16,9 @@ public interface Bucket {
     List<Pair<Double, Double>> getPositions();
 
     /**
-     * @return a {@link PrismaticJoint} of the {@link Body}s of the bucket. 
+     * @return a {@link List} of the {@link Body}s of the bucket. 
      */
-    PrismaticJoint getPhysicalBody();
+    List<Body> getPhysicalBody();
 
     /**
      * Check if the ball has fallen in the bucket.

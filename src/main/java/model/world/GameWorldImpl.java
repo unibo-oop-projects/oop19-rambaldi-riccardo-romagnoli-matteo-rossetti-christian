@@ -25,6 +25,7 @@ import model.obstacle.Obstacle;
 public class GameWorldImpl implements GameWorld {
 
     private static final double BORDER_WIDTH = 5; 
+    private static final double DEFAULT_RESITUTION = 0.6;
 
     private World physicalWorld;
     private Ball ball;
@@ -52,7 +53,7 @@ public class GameWorldImpl implements GameWorld {
         this.physicalWorld.setSettings(settings);
         // create world borders
         BodyFixture borderFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_HEIGHT));
-        borderFixture.setRestitution(0.6);
+        borderFixture.setRestitution(DEFAULT_RESITUTION);
         Body leftBorder = new Body();
         leftBorder.addFixture(borderFixture);
         leftBorder.translate(-(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2), WorldSettings.WORLD_HEIGHT / 2);
@@ -61,6 +62,13 @@ public class GameWorldImpl implements GameWorld {
         rightBorder.addFixture(borderFixture);
         rightBorder.translate(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2, WorldSettings.WORLD_HEIGHT / 2);
         this.physicalWorld.addBody(rightBorder);
+        //create world seiling
+        BodyFixture seilingFixture = new BodyFixture(new Rectangle(WorldSettings.WORLD_WIDTH, BORDER_WIDTH));
+        seilingFixture.setRestitution(DEFAULT_RESITUTION);
+        Body seiling = new Body();
+        seiling.addFixture(seilingFixture);
+        seiling.translate(0, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH / 2);
+        this.physicalWorld.addBody(seiling);
     }
 
     @Override

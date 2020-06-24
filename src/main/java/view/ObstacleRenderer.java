@@ -1,5 +1,7 @@
 package view;
 
+import com.sun.prism.paint.Paint;
+
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -35,11 +37,13 @@ public class ObstacleRenderer {
         Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ScaleSettings.SCALE, obstacle.getMeasures().get(1) * ScaleSettings.SCALE, this.getColor(obstacle));
         rectangle.setX((obstacle.getPosition().getLeft() - obstacle.getMeasures().get(0) / 2) * ScaleSettings.SCALE);
         rectangle.setY((obstacle.getPosition().getRight() - obstacle.getMeasures().get(1) / 2) * ScaleSettings.SCALE);
+        rectangle.setStroke(this.getColor(obstacle).darker());
         return rectangle;
     }
 
     private Circle CircleRenderer(final Obstacle obstacle) {
         Circle circle = new Circle(obstacle.getPosition().getLeft() * ScaleSettings.SCALE, obstacle.getPosition().getRight() * ScaleSettings.SCALE, obstacle.getMeasures().get(0) * ScaleSettings.SCALE, this.getColor(obstacle));
+        circle.setStroke(this.getColor(obstacle).darker());
         return circle;
     }
 
@@ -47,31 +51,31 @@ public class ObstacleRenderer {
         Color color = null;
         switch (obstacle.getBehaviour()) {
             case BLU: 
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.BLUE;
                 } else { 
-                    color = Color.LIGHTBLUE;
+                    color = Color.DODGERBLUE;
                 }
             break;
             case GREEN:
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.GREEN;
                 } else { 
-                    color = Color.LIGHTGREEN;
+                    color = Color.LIMEGREEN;
                 }
             break;
             case PURPLE: 
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.PURPLE;
                 } else { 
-                    color = Color.PINK;
+                    color = Color.MEDIUMPURPLE;
                 }
             break;
             case RED: 
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.RED;
                 } else { 
-                    color = Color.ORANGE;
+                    color = Color.DARKORANGE;
                 }
             break;
             default:

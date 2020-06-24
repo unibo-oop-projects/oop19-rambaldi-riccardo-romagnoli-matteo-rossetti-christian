@@ -16,19 +16,18 @@ import model.world.WorldSettings;
 
 /**
  * The BucketImpl class implements the Bucket interface to create a bucket moving one side to the other of the stage. This class has two constructor: one which
- * creates a bucket with the given posisions of the vertices, while the other create a bucket with default vertices.
+ * creates a bucket with the given positions of the vertices, while the other create a bucket with default vertices.
  */
 
 public class BucketImpl implements Bucket {
 
-    private double linearVelocity = 0.1;
+    private double linearVelocity = 0.3;
     private static final double RECT_HEIGHT = 0.1;
     private static final double RECT_WIDTH = 2;
     private static final double BUCKET_WIDTH = 20;
     private static final double BUCKET_HEIGHT = 3;
     private Body triangle;
     private Body rectangle;
-    private PrismaticJoint joint;
     private List<Pair<Double, Double>> position;
 
     public BucketImpl(final double bucketWidth) {
@@ -62,7 +61,6 @@ public class BucketImpl implements Bucket {
         this.rectangle.translate(0, this.position.get(1).getRight());
         this.triangle.setMass(MassType.INFINITE);
         this.rectangle.setMass(MassType.INFINITE);
-        this.joint = new PrismaticJoint(rectangle, triangle, new Vector2(0, this.position.get(1).getRight()), new Vector2(0, this.position.get(1).getRight()));
     }
 
     @Override
@@ -71,14 +69,14 @@ public class BucketImpl implements Bucket {
     }
 
     @Override
-    public final PrismaticJoint getPhysicalBody() {
-        return this.joint;
+    public final List<Body> getPhysicalBody() {
+        return List.of(rectangle, triangle);
     }
 
     @Override
     public final boolean slamDunk() {
-        boolean isHit = !this.joint.getBody1().getContacts(false).isEmpty();
-        this.joint.getBody1().getContacts(false).clear();
+        boolean isHit = !this.rectangle.getContacts(false).isEmpty();
+        this.rectangle.getContacts(false).clear();
         return isHit;
     }
 
