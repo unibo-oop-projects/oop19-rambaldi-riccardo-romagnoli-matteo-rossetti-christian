@@ -20,13 +20,12 @@ public class MapLoaderImpl implements MapLoader {
 
     private static final int NUM_GREEN_OBSTACLES = 1;
     private static final int NUM_PURPLE_OBSTACLES = 1;
-    private static final String SEP = File.separator;
 
     @Override
     public final List<Obstacle> loadMap(final String mapChosen) {
         final List<Obstacle> obstaclesList = new LinkedList<>();
         final List<Obstacle> readyObstaclesList = new LinkedList<>();
-        final InputStream in = ClassLoader.getSystemResourceAsStream("maps" + SEP + mapChosen);
+        final InputStream in = getClass().getResourceAsStream("/maps/" + mapChosen);
 
         try (BufferedReader r = new BufferedReader(new InputStreamReader(in))) {
             String line = null;
