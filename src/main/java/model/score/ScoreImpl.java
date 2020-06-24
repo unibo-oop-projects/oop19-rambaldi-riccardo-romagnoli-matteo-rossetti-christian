@@ -33,6 +33,7 @@ public class ScoreImpl implements Score {
             System.getProperty("user.home") + SEP + "tegole" + SEP + "leaderboard" + SEP + "leaderboard.txt");
     private final List<Pair<String, Integer>> scorelist;
     private int score;
+    private int tempScore;
     private int obstaclesHit;
     private int redObstaclesHit;
     private int multiplier;
@@ -40,6 +41,7 @@ public class ScoreImpl implements Score {
     public ScoreImpl() {
         this.scorelist = new ArrayList<>();
         this.score = 0;
+        this.tempScore = 0;
         this.obstaclesHit = 0;
         this.redObstaclesHit = 0;
         this.multiplier = 1;
@@ -55,13 +57,16 @@ public class ScoreImpl implements Score {
                 this.redObstaclesHit++;
                 this.setMuliplier();
             }
-            this.score += o.getBehaviour().getScore() * this.multiplier;
+            this.tempScore += o.getBehaviour().getScore() * this.multiplier;
 
         });
 
         if (this.obstaclesHit > 0) {
-            this.score *= this.obstaclesHit;
+            this.tempScore *= this.obstaclesHit;
         }
+        this.score += this.tempScore;
+
+        this.tempScore = 0;
 
         this.obstaclesHit = 0;
     }
