@@ -21,10 +21,10 @@ import model.world.MapLoaderImpl;
 import org.apache.commons.lang3.tuple.Pair;
 
 import controller.base.BaseController;
-import view.BallLauncherRenderer;
-import view.BallRenderer;
-import view.BucketRenderer;
-import view.ObstacleRenderer;
+import view.renderer.BallLauncherRenderer;
+import view.renderer.BallRenderer;
+import view.renderer.BucketRenderer;
+import view.renderer.ObstacleRenderer;
 /**
  * The implementation of {@link GameController} interface.
  */
