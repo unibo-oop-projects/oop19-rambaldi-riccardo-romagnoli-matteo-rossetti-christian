@@ -79,8 +79,10 @@ public class GameControllerImpl implements GameController {
             return new BigBall();
         } else if ("Abra".equals(characterChosen)) {
             return new Abra();
-        } else {
+        } else if ("The Moon".equals(characterChosen)) {
             return new TheMoon();
+        } else {
+            return new NoPower();
         }
     }
 

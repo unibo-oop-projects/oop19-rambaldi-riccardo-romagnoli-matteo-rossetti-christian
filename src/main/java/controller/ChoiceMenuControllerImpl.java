@@ -7,7 +7,6 @@ import javafx.scene.control.ComboBox;
 import model.character.Abra;
 import model.character.BigBall;
 import model.character.BigBucket;
-import model.character.Character;
 import model.character.TheMoon;
 
 /**
@@ -47,14 +46,11 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
 
     @Override
     public final void setCharacterBox(final ComboBox<String> characterBox) {
-        final Character bigBucket = new BigBucket();
-        final Character bigBall = new BigBall();
-        final Character theMoon = new TheMoon();
-        final Character abra = new Abra();
-        characterBox.getItems().add(bigBucket.getName());
-        characterBox.getItems().add(bigBall.getName());
-        characterBox.getItems().add(theMoon.getName());
-        characterBox.getItems().add(abra.getName());
+        characterBox.getItems().add(new BigBucket().getName());
+        characterBox.getItems().add(new BigBall().getName());
+        characterBox.getItems().add(new TheMoon().getName());
+        characterBox.getItems().add(new Abra().getName());
+        characterBox.getItems().add(new NoPower().getName());
     }
 
 }
