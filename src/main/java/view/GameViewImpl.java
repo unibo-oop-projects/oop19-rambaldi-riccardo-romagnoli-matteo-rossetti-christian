@@ -26,6 +26,7 @@ public class GameViewImpl implements GameView {
     private static final Dimension SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double GAMECONTAINER_SIZE = SIZE.getHeight();
     private static final double INFOCONTAINER_WIDTH = SIZE.getHeight() * RATIO;
+    private static final double SEPARATOR_STROKE_RATIO = 0.01;
 
     private final String playerName;
     private final GameController gameController;
@@ -82,7 +83,7 @@ public class GameViewImpl implements GameView {
         this.multiplierLabel = new Label();
         this.ballsRemainingLabel = new Label();
         Line separator = new Line(0, 0, 0, GAMECONTAINER_SIZE);
-        separator.setStrokeWidth(GAMECONTAINER_SIZE * 0.01);
+        separator.setStrokeWidth(GAMECONTAINER_SIZE * SEPARATOR_STROKE_RATIO);
         separator.setTranslateX(separator.getStrokeWidth());
         this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel, this.ballsRemainingLabel, separator);
     }
