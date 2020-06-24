@@ -58,7 +58,11 @@ public class ScoreImpl implements Score {
             this.score += o.getBehaviour().getScore() * this.multiplier;
 
         });
-        this.score *= this.obstaclesHit;
+
+        if (this.obstaclesHit > 0) {
+            this.score *= this.obstaclesHit;
+        }
+
         this.obstaclesHit = 0;
     }
 

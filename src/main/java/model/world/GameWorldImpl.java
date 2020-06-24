@@ -69,9 +69,9 @@ public class GameWorldImpl implements GameWorld {
         this.obstacles.forEach(o -> {
             if (this.obstacles.contains(o) && o.hit()) {
                 this.hitObstacles.add(o);
-                this.obstacles.remove(o);
             }
         });
+        this.obstacles.removeAll(this.hitObstacles);
         this.ball.update();
         this.ballLauncher.update(mousePosition);
         this.bucket.update();

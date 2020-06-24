@@ -23,6 +23,7 @@ public class BigBall implements Character {
         final Ball newball = new BallImpl(oldball.getRadius() * 2);
         newball.getPhysicalBody().setLinearVelocity(oldball.getPhysicalBody().getLinearVelocity());
         newball.move(oldball.getPosition());
+        world.setBall(newball);
 
     }
 
