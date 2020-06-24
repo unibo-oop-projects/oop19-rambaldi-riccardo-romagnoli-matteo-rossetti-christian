@@ -23,7 +23,7 @@ public class Abra implements Character {
     public final void usePower(final GameWorld world) {
         final Ball originalBall = world.getBall();
         final Ball abraBall = new BallImpl();
-        abraBall.move(Pair.of(originalBall.getPosition().getLeft(), (WorldSettings.WORLD_HEIGHT * TP_RATIO)));
+        abraBall.move(Pair.of(originalBall.getPosition().getLeft(), WorldSettings.WORLD_HEIGHT * TP_RATIO));
         world.setBall(abraBall);
     }
 
