@@ -61,7 +61,6 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
                 if (result.isPresent() && result.get() == ButtonType.OK) {
                     alert.close();
                 }
-                throw new IllegalArgumentException();
             } else if (Objects.isNull(this.mapBox.getValue())) {
                 final Alert alert = new Alert(AlertType.ERROR, "Warning: you must choose a map");
                 final Optional<ButtonType> result = alert.showAndWait();
@@ -75,11 +74,7 @@ public class ChoiceMenuViewImpl implements ChoiceMenuView {
                     alert.close();
                 }
             } else {
-                try {
-                    this.menuController.startHit(this.mapBox.getValue(), this.nameField.getText(), this.characterBox.getValue());
-                } catch (NullPointerException exc) {
-                    exc.printStackTrace();
-                }
+                this.menuController.startHit(this.mapBox.getValue(), this.nameField.getText(), this.characterBox.getValue());
             }
         });
         this.goBackButton.setOnMouseClicked(e -> this.menuController.goBackHit());
