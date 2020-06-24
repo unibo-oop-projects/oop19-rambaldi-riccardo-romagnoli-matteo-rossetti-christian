@@ -8,7 +8,10 @@ import java.awt.Dimension;
 import java.awt.Toolkit;
 
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.scene.Group;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Line;
@@ -109,6 +112,13 @@ public class GameViewImpl implements GameView {
 
     @Override
     public final void terminateGame() {
+        if (this.gameController.isGameWon()) {
+            Alert winAlert = new Alert(AlertType.INFORMATION, "Winner winner chicken dinner!");
+            Platform.runLater(winAlert::showAndWait);
+        } else {
+            Alert loseAlert = new Alert(AlertType.INFORMATION, "Mission failed! You'll get 'em next time");
+            Platform.runLater(loseAlert::showAndWait);
+        }
         this.gameController.endGame(this.playerName);
     }
     // This is the game loop of the game: it updates and renders all the objects.
