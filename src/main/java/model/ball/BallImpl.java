@@ -10,7 +10,6 @@ import org.dyn4j.geometry.Vector2;
 public class BallImpl implements Ball {
 
     private static final double BALL_RADIUS = 0.5;
-    private static final double BALL_RESTITUTION = 0.8;
 
     private static final double MIN_MOVMENT = 1;
 
@@ -38,12 +37,8 @@ public class BallImpl implements Ball {
     }
 
     private void setPhysicalBody(final double radius) {
-        //set the shape
         final Circle shape = new Circle(radius);
-        //set the fixture
         final BodyFixture fixture = new BodyFixture(shape);
-        fixture.setRestitution(BALL_RESTITUTION);
-        //set the body
         this.physicalBody = new Body();
         this.physicalBody.addFixture(fixture);
         this.physicalBody.setMass(MassType.NORMAL);
