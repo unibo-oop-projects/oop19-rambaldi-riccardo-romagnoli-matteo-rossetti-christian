@@ -25,10 +25,8 @@ import javafx.stage.Stage;
 public class GameViewImpl implements GameView {
 
     private static final double NANO_TO_BASE = 1.0e9;
-    private static final double RATIO = 0.5;
-    private static final Dimension SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double GAMECONTAINER_SIZE = SIZE.getHeight();
-    private static final double INFOCONTAINER_WIDTH = SIZE.getHeight() * RATIO;
+    private static final double GAMECONTAINER_SIZE = ViewSettings.BOARD_SIZE;
+    private static final double INFOCONTAINER_WIDTH = ViewSettings.BOARD_SIZE * 0.5;
     private static final double SEPARATOR_STROKE_RATIO = 0.01;
 
     private final String playerName;
@@ -63,10 +61,10 @@ public class GameViewImpl implements GameView {
         this.root = new Pane();
         this.gameContainer = new Group();
         final Scale s = new Scale(1, -1);
-        final Translate t = new Translate(this.stage.getHeight() / 2, this.stage.getHeight());
+        final Translate t = new Translate(GAMECONTAINER_SIZE / 2, GAMECONTAINER_SIZE);
         this.gameContainer.getTransforms().addAll(t, s);
         this.infoContainer = new Group();
-        final Translate t2 = new Translate(this.stage.getHeight(), 0);
+        final Translate t2 = new Translate(GAMECONTAINER_SIZE, 0);
         this.infoContainer.getTransforms().add(t2);
         this.setupInfo();
         this.root.getChildren().addAll(this.gameContainer, this.infoContainer);
@@ -139,8 +137,8 @@ public class GameViewImpl implements GameView {
                 ballsRemainingLabel.setText("Balls remaining: " + gameController.getBallsRemaining());
                 this.last = now;
                 if (gameController.isGameOver()) {
-                    terminateGame();
                     this.stop();
+                    terminateGame();
                 }
             }
         };

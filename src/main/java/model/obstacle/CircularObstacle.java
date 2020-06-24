@@ -5,13 +5,15 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.geometry.Circle;
 
+import model.world.WorldSettings;
+
 /*
  * The CircularObstacle class creates a circular obstacle from the physical point of view extending the {@link AbstractObstacle} class.
  */
 
 public class CircularObstacle extends AbstractObstacle {
 
-    private Double radius = 0.5;
+    private Double radius = WorldSettings.WORLD_HEIGHT * 0.01;
 
     /**
      * @param position of the {@link Obstacle}'s center. 

@@ -16,7 +16,7 @@ public class BallRenderer {
 
     public final List<Node> render(final Ball b) {
         double radius = b.getRadius();
-        Circle ball = new Circle(b.getPosition().getLeft() * ScaleSettings.SCALE, b.getPosition().getRight() * ScaleSettings.SCALE, radius * ScaleSettings.SCALE, BALL_COLOUR);
+        Circle ball = new Circle(b.getPosition().getLeft() * ViewSettings.SCALE, b.getPosition().getRight() * ViewSettings.SCALE, radius * ViewSettings.SCALE, BALL_COLOUR);
         return List.of(ball);
     }
 

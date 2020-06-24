@@ -7,11 +7,13 @@ import org.dyn4j.geometry.Circle;
 import org.dyn4j.geometry.MassType;
 import org.dyn4j.geometry.Vector2;
 
+import model.world.WorldSettings;
+
 public class BallImpl implements Ball {
 
-    private static final double BALL_RADIUS = 0.5;
+    private static final double BALL_RADIUS = WorldSettings.WORLD_HEIGHT * 0.01;
 
-    private static final double MIN_MOVMENT = 0.0001;
+    private static final double MIN_MOVMENT = WorldSettings.WORLD_HEIGHT * 0.000001;
 
     private Body physicalBody;
     private boolean out;
@@ -100,7 +102,7 @@ public class BallImpl implements Ball {
     }
 
     private boolean checkIfOut() {
-        return this.getPosition().getRight() < 0;
+        return this.getPosition().getRight() <= 0;
     }
 
     @Override
