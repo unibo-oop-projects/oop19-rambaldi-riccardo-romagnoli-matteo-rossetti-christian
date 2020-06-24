@@ -25,10 +25,8 @@ import javafx.stage.Stage;
 public class GameViewImpl implements GameView {
 
     private static final double NANO_TO_BASE = 1.0e9;
-    private static final double RATIO = 0.5;
-    private static final Dimension SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double GAMECONTAINER_SIZE = SIZE.getHeight();
-    private static final double INFOCONTAINER_WIDTH = SIZE.getHeight() * RATIO;
+    private static final double GAMECONTAINER_SIZE = ViewSettings.BOARD_SIZE;
+    private static final double INFOCONTAINER_WIDTH = ViewSettings.BOARD_SIZE * 0.5;
     private static final double SEPARATOR_STROKE_RATIO = 0.01;
 
     private final String playerName;
