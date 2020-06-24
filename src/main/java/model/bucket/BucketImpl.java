@@ -21,11 +21,11 @@ import model.world.WorldSettings;
 
 public class BucketImpl implements Bucket {
 
-    private double linearVelocity = 0.3;
-    private static final double RECT_HEIGHT = 0.1;
-    private static final double RECT_WIDTH = 2;
-    private static final double BUCKET_WIDTH = 20;
-    private static final double BUCKET_HEIGHT = 3;
+    private double linearVelocity = WorldSettings.WORLD_HEIGHT * 0.005;
+    private static final double RECT_HEIGHT = WorldSettings.WORLD_HEIGHT * 0.0001;
+    private static final double RECT_WIDTH = WorldSettings.WORLD_HEIGHT * 0.1;
+    private static final double BUCKET_WIDTH = WorldSettings.WORLD_HEIGHT * 0.3;
+    private static final double BUCKET_HEIGHT = WorldSettings.WORLD_HEIGHT * 0.05;
     private Body triangle;
     private Body rectangle;
     private List<Pair<Double, Double>> position;

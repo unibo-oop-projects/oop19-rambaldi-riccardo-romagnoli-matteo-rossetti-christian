@@ -61,10 +61,10 @@ public class GameViewImpl implements GameView {
         this.root = new Pane();
         this.gameContainer = new Group();
         final Scale s = new Scale(1, -1);
-        final Translate t = new Translate(this.stage.getHeight() / 2, this.stage.getHeight());
+        final Translate t = new Translate(GAMECONTAINER_SIZE / 2, GAMECONTAINER_SIZE);
         this.gameContainer.getTransforms().addAll(t, s);
         this.infoContainer = new Group();
-        final Translate t2 = new Translate(this.stage.getHeight(), 0);
+        final Translate t2 = new Translate(GAMECONTAINER_SIZE, 0);
         this.infoContainer.getTransforms().add(t2);
         this.setupInfo();
         this.root.getChildren().addAll(this.gameContainer, this.infoContainer);
