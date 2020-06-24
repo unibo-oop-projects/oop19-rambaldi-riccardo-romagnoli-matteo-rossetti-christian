@@ -1,5 +1,4 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
@@ -25,11 +24,11 @@ public class MapLoaderTest {
 
     @Test
     void testMapLoader() {
-        MapLoader mapLoader = new MapLoaderImpl();
-        List<Obstacle> zeroObstacles = mapLoader.loadMap("testMap0Obstacles");
+        final MapLoader mapLoader = new MapLoaderImpl();
+        final List<Obstacle> zeroObstacles = mapLoader.loadMap("testMap0Obstacles");
         assertEquals(0, zeroObstacles.size());
 
-        List<Obstacle> twentyObstacles = mapLoader.loadMap("testMap20Obstacles");
+        final List<Obstacle> twentyObstacles = mapLoader.loadMap("testMap20Obstacles");
         this.numRedObstacles = 0;
         this.numBlueObstacles = 0;
         this.numGreenObstacles = 0;
@@ -46,9 +45,9 @@ public class MapLoaderTest {
             }
         });
         assertEquals(TWENTY_OBSTACLES, twentyObstacles.size());
-        assertTrue(this.numBlueObstacles == NUM_BLUE_IN_TWENTY_OBSTACLES);
-        assertTrue(this.numGreenObstacles == NUM_GREEN_IN_TWENTY_OBSTACLES);
-        assertTrue(this.numRedObstacles == NUM_RED_IN_TWENTY_OBSTACLES);
-        assertTrue(this.numPurpleObstacles == NUM_PURPLE_IN_TWENTY_OBSTACLES);
+        assertEquals(NUM_BLUE_IN_TWENTY_OBSTACLES, this.numBlueObstacles);
+        assertEquals(NUM_GREEN_IN_TWENTY_OBSTACLES, this.numGreenObstacles);
+        assertEquals(NUM_RED_IN_TWENTY_OBSTACLES, this.numRedObstacles);
+        assertEquals(NUM_PURPLE_IN_TWENTY_OBSTACLES, this.numPurpleObstacles);
     }
 }

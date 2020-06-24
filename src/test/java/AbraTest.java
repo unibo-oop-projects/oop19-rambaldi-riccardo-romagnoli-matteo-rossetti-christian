@@ -1,5 +1,5 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -18,14 +18,14 @@ public class AbraTest {
 
     @Test
     void testPower() {
-        GameWorld world = new GameWorldImpl();
-        Ball ball = new BallImpl();
-        Pair<Double, Double> pos = Pair.of(POSX, POSY);
+        final GameWorld world = new GameWorldImpl();
+        final Ball ball = new BallImpl();
+        final Pair<Double, Double> pos = Pair.of(POSX, POSY);
         ball.move(pos);
         world.setBall(ball);
-        Abra abra = new Abra();
+        final Abra abra = new Abra();
         abra.usePower(world);
         assertEquals(world.getBall().getPosition().getLeft(), ball.getPosition().getLeft());
-        assertFalse(world.getBall().getPosition().getRight() == POSY, "Ball's position after Abra's power");
+        assertNotSame(world.getBall().getPosition().getRight() == POSY, "Ball's position after Abra's power");
     }
 }

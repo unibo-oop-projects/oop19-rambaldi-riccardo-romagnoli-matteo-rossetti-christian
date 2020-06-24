@@ -34,7 +34,6 @@ public class ScoreImpl implements Score {
     private final List<Pair<String, Integer>> scorelist;
     private int score;
     private int tempScore;
-    private int obstaclesHit;
     private int redObstaclesHit;
     private int multiplier;
 
@@ -42,7 +41,6 @@ public class ScoreImpl implements Score {
         this.scorelist = new ArrayList<>();
         this.score = 0;
         this.tempScore = 0;
-        this.obstaclesHit = 0;
         this.redObstaclesHit = 0;
         this.multiplier = 1;
     }
@@ -51,7 +49,6 @@ public class ScoreImpl implements Score {
     public final void updateScore(final List<Obstacle> obstacles) {
 
         obstacles.forEach(o -> {
-            this.obstaclesHit++;
 
             if (o.getBehaviour() == ObstacleBehaviour.RED) {
                 this.redObstaclesHit++;
@@ -61,14 +58,13 @@ public class ScoreImpl implements Score {
 
         });
 
-        if (this.obstaclesHit > 0) {
-            this.tempScore *= this.obstaclesHit;
+        if (!obstacles.isEmpty()) {
+            this.tempScore *= obstacles.size();
         }
         this.score += this.tempScore;
 
         this.tempScore = 0;
 
-        this.obstaclesHit = 0;
     }
 
     /**
