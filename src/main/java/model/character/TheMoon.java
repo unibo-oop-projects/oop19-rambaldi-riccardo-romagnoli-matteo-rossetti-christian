@@ -1,5 +1,7 @@
 package model.character;
 
+import org.dyn4j.dynamics.World;
+
 import model.world.GameWorld;
 
 /**
@@ -14,11 +16,18 @@ public class TheMoon implements Character {
         this.name = "The Moon";
     }
 
+    @Override
     public final void usePower(final GameWorld world) {
         world.setGravity(MOON_GRAVITY);
     }
 
+    @Override
     public final String getName() {
         return this.name;
+    }
+
+    @Override
+    public final void deletePower(final GameWorld gameWorld) {
+        gameWorld.setGravity(World.EARTH_GRAVITY.getMagnitude());
     }
 }

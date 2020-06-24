@@ -16,13 +16,14 @@ public class NoPower implements Character {
     }
 
     @Override
-    public void usePower(final GameWorld world) {
-
-    }
+    public void usePower(final GameWorld world) { }
 
     @Override
     public final String getName() {
         return this.name;
     }
+
+    @Override
+    public void deletePower(final GameWorld gameWorld) { }
 
 }
