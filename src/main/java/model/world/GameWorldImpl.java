@@ -96,11 +96,9 @@ public class GameWorldImpl implements GameWorld {
 
     @Override
     public void setBucket(final Bucket bucket) {
-        this.physicalWorld.removeBody(this.bucket.getPhysicalBody().get(0));
-        this.physicalWorld.removeBody(this.bucket.getPhysicalBody().get(1));
+        this.bucket.getPhysicalBody().forEach(b -> this.physicalWorld.removeBody(b));
         this.bucket = bucket;
-        this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(0));
-        this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(1));
+        this.bucket.getPhysicalBody().forEach(b -> this.physicalWorld.addBody(b));
     }
 
     @Override
@@ -143,8 +141,8 @@ public class GameWorldImpl implements GameWorld {
 
     @Override
     public void resetWorld() {
-        this.ball = new BallImpl();
-        this.bucket = new BucketImpl();
+        this.setBall(new BallImpl());
+        this.setBucket(new BucketImpl());
         this.physicalWorld.setGravity(World.EARTH_GRAVITY);
     }
 
