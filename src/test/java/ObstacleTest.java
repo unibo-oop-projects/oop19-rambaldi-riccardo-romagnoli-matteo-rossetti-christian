@@ -8,6 +8,8 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Test;
 
+import model.ball.Ball;
+import model.ball.BallImpl;
 import model.obstacle.CircularObstacle;
 import model.obstacle.ObstacleBehaviour;
 import model.obstacle.RectangularObstacle;
@@ -17,22 +19,19 @@ import model.world.GameWorldImpl;
 public class ObstacleTest {
 
     private final double X = 0;
-    private final double Y = 2;
+    private final double Y = 4;
     private final Double angle = 0.7853981633974;
-    private RectangularObstacle rectangle;
-    private CircularObstacle circle;
-    private GameWorld world;
 
     //Base test of RectangularObstacle
     @Test
     void testRectangularObstacleCreation() {
 
         //Create a rectangular obstacle
-        rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
+        RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
 
         //Test default parameter
         assertEquals(rectangle.getBehaviour(), ObstacleBehaviour.BLU);
-        assertEquals(rectangle.getMeasures(), List.of(2., 1.));
+        assertEquals(rectangle.getMeasures(), List.of(1., 0.5, angle));
         assertEquals(rectangle.getPosition(), Pair.of(X, Y));
         assertTrue(rectangle.getAngle().equals(this.angle));
         assertFalse(rectangle.hit());
@@ -51,11 +50,11 @@ public class ObstacleTest {
     void testCircularObstacleCreation() {
 
         //Create a circular obstacle
-        circle = new CircularObstacle(Pair.of(X, Y));
+        CircularObstacle circle = new CircularObstacle(Pair.of(X, Y));
 
         //Test default parameter
         assertEquals(circle.getBehaviour(), ObstacleBehaviour.BLU);
-        assertEquals(circle.getMeasures(), List.of(2.));
+        assertEquals(circle.getMeasures(), List.of(0.5));
         assertEquals(circle.getPosition(), Pair.of(X, Y));
         assertFalse(circle.hit());
 
@@ -69,19 +68,40 @@ public class ObstacleTest {
     }
 
     @Test
-    void testCollisionDetection() {
+    void testCircularObstacleCollisionDetection() {
 
-        //Create a rectangular obstacle and add to the world
-        world = new GameWorldImpl();
-        rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
-        world.addObstacles(List.of(rectangle));
+        //Create a circular obstacle and the world
+        GameWorld world = new GameWorldImpl();
+        Ball ball = new BallImpl();
+        CircularObstacle circle = new CircularObstacle(Pair.of(X, Y));
+        Pair<Double, Double> pos = Pair.of(0., 5.);
 
-        //Initialize the world 
-        world.setNewTurn();
-        world.getBallLauncher().launch();
-        world.update(10, Pair.of(0.,1.));
+        //Initialize the world and add the ball
+        world.addObstacles(List.of(circle));
+        ball.move(pos);
+        world.setBall(ball);
 
         //Check if the ball hit the obstacle
+        world.update(2, Pair.of(0., 1.));
+        assertTrue(circle.hit());
+    }
+
+    @Test
+    void testRectangularObstacleCollisionDetection() {
+
+        //Create a circular obstacle and the world
+        GameWorld world = new GameWorldImpl();
+        Ball ball = new BallImpl();
+        RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
+        Pair<Double, Double> pos = Pair.of(0., 5.);
+
+        //Initialize the world and add the ball
+        world.addObstacles(List.of(rectangle));
+        ball.move(pos);
+        world.setBall(ball);
+
+        //Check if the ball hit the obstacle
+        world.update(2, Pair.of(0., 1.));
         assertTrue(rectangle.hit());
     }
 
