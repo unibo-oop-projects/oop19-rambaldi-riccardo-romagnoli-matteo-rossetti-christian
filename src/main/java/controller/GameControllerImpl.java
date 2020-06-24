@@ -115,7 +115,7 @@ public class GameControllerImpl implements GameController {
             }
             if (this.powerActive) {
                 this.powerActive = false;
-                this.gameWorld.resetWorld();
+                this.characterChosen.deletePower(this.gameWorld);
             }
             if (!this.gameWorld.getBucket().slamDunk()) {
                 this.ballsRemaining -= 1;

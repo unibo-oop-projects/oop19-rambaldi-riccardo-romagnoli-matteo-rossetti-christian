@@ -32,4 +32,7 @@ public class Abra implements Character {
         return this.name;
     }
 
+    @Override
+    public final void deletePower(final GameWorld gameWorld) { }
+
 }

@@ -21,4 +21,12 @@ public interface Character {
      * @return the character's name.
      */
     String getName();
+
+    /**
+     * Deactivates the character's power and resets the changes it causes in the world.
+     * @param gameWorld
+     *                  the gameworld needed for applying modifications to game
+     *                  elements.
+     */
+    void deletePower(GameWorld gameWorld);
 }
