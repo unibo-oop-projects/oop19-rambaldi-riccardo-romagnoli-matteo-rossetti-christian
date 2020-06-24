@@ -39,6 +39,7 @@ public class MainMenuViewImpl implements MainMenuView {
 
     @Override
     public final void showMenu() {
+        this.stage.centerOnScreen();
         this.setButtonsPosition();
         this.play.setOnMouseClicked(e -> this.menuController.playHit());
         this.leaderboard.setOnMouseClicked(e -> this.menuController.leaderboardHit());
