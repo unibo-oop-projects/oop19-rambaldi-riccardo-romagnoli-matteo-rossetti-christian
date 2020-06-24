@@ -29,10 +29,8 @@ public class ObstacleTest {
         //Create a rectangular obstacle
         RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
 
-        //Test default parameter
+        //Check default parameter
         assertEquals(rectangle.getBehaviour(), ObstacleBehaviour.BLU);
-        assertEquals(rectangle.getMeasures(), List.of(1., 0.5, angle));
-        assertEquals(rectangle.getPosition(), Pair.of(X, Y));
         assertTrue(rectangle.getAngle().equals(this.angle));
         assertFalse(rectangle.hit());
 
@@ -54,8 +52,6 @@ public class ObstacleTest {
 
         //Test default parameter
         assertEquals(circle.getBehaviour(), ObstacleBehaviour.BLU);
-        assertEquals(circle.getMeasures(), List.of(0.5));
-        assertEquals(circle.getPosition(), Pair.of(X, Y));
         assertFalse(circle.hit());
 
         //Set new behaviour
@@ -72,17 +68,17 @@ public class ObstacleTest {
 
         //Create a circular obstacle and the world
         GameWorld world = new GameWorldImpl();
-        Ball ball = new BallImpl();
         CircularObstacle circle = new CircularObstacle(Pair.of(X, Y));
-        Pair<Double, Double> pos = Pair.of(0., 5.);
 
         //Initialize the world and add the ball
         world.addObstacles(List.of(circle));
-        ball.move(pos);
-        world.setBall(ball);
+        world.setNewTurn();
+        world.getBallLauncher().launch();
 
         //Check if the ball hit the obstacle
-        world.update(2, Pair.of(0., 1.));
+        while (!circle.hit()) {
+            world.update(1, Pair.of(0., 1.));
+        }
         assertTrue(circle.hit());
     }
 
@@ -91,17 +87,17 @@ public class ObstacleTest {
 
         //Create a circular obstacle and the world
         GameWorld world = new GameWorldImpl();
-        Ball ball = new BallImpl();
         RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
-        Pair<Double, Double> pos = Pair.of(0., 5.);
 
         //Initialize the world and add the ball
         world.addObstacles(List.of(rectangle));
-        ball.move(pos);
-        world.setBall(ball);
+        world.setNewTurn();
+        world.getBallLauncher().launch();
 
         //Check if the ball hit the obstacle
-        world.update(2, Pair.of(0., 1.));
+        while (!rectangle.hit()) {
+            world.update(1, Pair.of(0., 1.));
+        }
         assertTrue(rectangle.hit());
     }
 
