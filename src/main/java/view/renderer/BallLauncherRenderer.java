@@ -1,4 +1,4 @@
-package view;
+package view.renderer;
 
 import java.util.List;
 
@@ -7,6 +7,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.balllaucher.BallLauncher;
 import model.world.WorldSettings;
+import view.ViewSettings;
 
 public class BallLauncherRenderer {
 

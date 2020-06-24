@@ -1,4 +1,4 @@
-package view;
+package view.renderer;
 
 import java.util.List;
 
@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 import model.bucket.Bucket;
+import view.ViewSettings;
 
 /**
  * The BucketRenderer class render a bucket in the world.

@@ -1,4 +1,4 @@
-package view;
+package view.renderer;
 
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
@@ -6,6 +6,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleType;
+import view.ViewSettings;
 
 /**
  * The Obstacle Renderer class renders the obstacles.
