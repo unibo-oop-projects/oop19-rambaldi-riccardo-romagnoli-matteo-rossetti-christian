@@ -52,6 +52,7 @@ public class GameWorldImpl implements GameWorld {
         this.physicalWorld.setSettings(settings);
         // create world borders
         BodyFixture borderFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_HEIGHT));
+        borderFixture.setRestitution(0.6);
         Body leftBorder = new Body();
         leftBorder.addFixture(borderFixture);
         leftBorder.translate(-(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2), WorldSettings.WORLD_HEIGHT / 2);
@@ -66,7 +67,6 @@ public class GameWorldImpl implements GameWorld {
     public void update(final double elapsedTime, final Pair<Double, Double> mousePosition) {
         this.physicalWorld.update(elapsedTime);
         this.obstacles.forEach(o -> {
-            o.update();
             if (this.obstacles.contains(o) && o.hit()) {
                 this.hitObstacles.add(o);
                 this.obstacles.remove(o);

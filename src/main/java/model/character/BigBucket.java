@@ -29,7 +29,7 @@ public class BigBucket implements Character {
                 .collect(Collectors.toList());
         list.set(3, new Vector2(list.get(3).x * 2, list.get(3).y));
         list.set(4, new Vector2(list.get(4).x * 2, list.get(4).y));
-        final Bucket bucket = new BucketImpl(list);
+        final Bucket bucket = new BucketImpl(50);
 
         world.setBucket(bucket);
     }
