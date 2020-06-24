@@ -73,11 +73,6 @@ public interface GameWorld {
     void setNewTurn();
 
     /**
-     * Reset the {@link GameWorld} to his initial state.
-     */
-    void resetWorld();
-
-    /**
      * Method to remove from the {@link GameWolrd} all the {@link Obstacle} that have been hit.
      */
     void removeHitObstacles();
