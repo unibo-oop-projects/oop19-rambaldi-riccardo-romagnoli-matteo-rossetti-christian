@@ -3,7 +3,6 @@ package model.world;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
-import org.dyn4j.dynamics.World;
 
 import model.ball.Ball;
 import model.balllaucher.BallLauncher;
@@ -72,11 +71,6 @@ public interface GameWorld {
      * Method to set a new turn of the game.
      */
     void setNewTurn();
-
-    /**
-     * Reset the {@link GameWorld} to his initial state.
-     */
-    void resetWorld();
 
     /**
      * Method to remove from the {@link GameWolrd} all the {@link Obstacle} that have been hit.

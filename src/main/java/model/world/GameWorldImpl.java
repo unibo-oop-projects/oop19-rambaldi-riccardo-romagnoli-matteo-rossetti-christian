@@ -4,8 +4,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
-import org.dyn4j.collision.AxisAlignedBounds;
-import org.dyn4j.collision.Bounds;
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.dynamics.ContinuousDetectionMode;
@@ -29,10 +27,10 @@ public class GameWorldImpl implements GameWorld {
 
     private World physicalWorld;
     private Ball ball;
-    private BallLauncher ballLauncher;
+    private final BallLauncher ballLauncher;
     private Bucket bucket;
-    private List<Obstacle> obstacles;
-    private List<Obstacle> hitObstacles;
+    private final List<Obstacle> obstacles;
+    private final List<Obstacle> hitObstacles;
 
     public GameWorldImpl() {
         this.setPhysicalWorld();
@@ -42,38 +40,38 @@ public class GameWorldImpl implements GameWorld {
         this.bucket = new BucketImpl();
         this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(0));
         this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(1));
-        this.obstacles = new LinkedList<Obstacle>();
-        this.hitObstacles = new LinkedList<Obstacle>();
+        this.obstacles = new LinkedList<>();
+        this.hitObstacles = new LinkedList<>();
     }
 
     private void setPhysicalWorld() {
         this.physicalWorld = new World();
         // create world setting
-        Settings settings = new Settings();
+        final Settings settings = new Settings();
         settings.setContinuousDetectionMode(ContinuousDetectionMode.BULLETS_ONLY);
         this.physicalWorld.setSettings(settings);
         // create world borders
-        BodyFixture borderFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_HEIGHT));
+        final BodyFixture borderFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_HEIGHT));
         borderFixture.setRestitution(DEFAULT_RESITUTION);
-        Body leftBorder = new Body();
+        final Body leftBorder = new Body();
         leftBorder.addFixture(borderFixture);
         leftBorder.translate(-(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2), WorldSettings.WORLD_HEIGHT / 2);
         this.physicalWorld.addBody(leftBorder);
-        Body rightBorder = new Body();
+        final Body rightBorder = new Body();
         rightBorder.addFixture(borderFixture);
         rightBorder.translate(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2, WorldSettings.WORLD_HEIGHT / 2);
         this.physicalWorld.addBody(rightBorder);
-        //create world seiling
-        BodyFixture seilingFixture = new BodyFixture(new Rectangle(WorldSettings.WORLD_WIDTH, BORDER_WIDTH));
-        seilingFixture.setRestitution(DEFAULT_RESITUTION);
-        Body seiling = new Body();
-        seiling.addFixture(seilingFixture);
-        seiling.translate(0, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH / 2);
-        this.physicalWorld.addBody(seiling);
+        //create world ceiling
+        final BodyFixture ceilingFixture = new BodyFixture(new Rectangle(WorldSettings.WORLD_WIDTH, BORDER_WIDTH));
+        ceilingFixture.setRestitution(DEFAULT_RESITUTION);
+        final Body ceiling = new Body();
+        ceiling.addFixture(ceilingFixture);
+        ceiling.translate(0, WorldSettings.WORLD_HEIGHT + BORDER_WIDTH / 2);
+        this.physicalWorld.addBody(ceiling);
     }
 
     @Override
-    public void update(final double elapsedTime, final Pair<Double, Double> mousePosition) {
+    public final void update(final double elapsedTime, final Pair<Double, Double> mousePosition) {
         this.physicalWorld.update(elapsedTime);
         this.obstacles.forEach(o -> {
             if (this.obstacles.contains(o) && o.hit()) {
@@ -88,72 +86,65 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
-    public void setBall(final Ball ball) {
+    public final void setBall(final Ball ball) {
         this.physicalWorld.removeBody(this.ball.getPhysicalBody());
         this.ball = ball;
         this.physicalWorld.addBody(this.ball.getPhysicalBody());
     }
 
     @Override
-    public void setBucket(final Bucket bucket) {
+    public final void setBucket(final Bucket bucket) {
         this.bucket.getPhysicalBody().forEach(b -> this.physicalWorld.removeBody(b));
         this.bucket = bucket;
         this.bucket.getPhysicalBody().forEach(b -> this.physicalWorld.addBody(b));
     }
 
     @Override
-    public void addObstacles(final List<Obstacle> obstacles) {
+    public final void addObstacles(final List<Obstacle> obstacles) {
         obstacles.forEach(o -> this.physicalWorld.addBody(o.getPhysicalBody()));
         this.obstacles.addAll(obstacles);
     }
 
     @Override
-    public Ball getBall() {
+    public final Ball getBall() {
         return this.ball;
     }
 
     @Override
-    public BallLauncher getBallLauncher() {
+    public final BallLauncher getBallLauncher() {
         return this.ballLauncher;
     }
 
     @Override
-    public Bucket getBucket() {
+    public final Bucket getBucket() {
         return this.bucket;
     }
 
     @Override
-    public List<Obstacle> getHitObstacles() {
+    public final List<Obstacle> getHitObstacles() {
         return this.hitObstacles;
     }
 
     @Override
-    public List<Obstacle> getNotHitObstacles() {
+    public final List<Obstacle> getNotHitObstacles() {
         return this.obstacles;
     }
 
     @Override
-    public void setNewTurn() {
+    public final void setNewTurn() {
         this.setBall(new BallImpl());
         this.ballLauncher.load(this.ball);
         this.removeHitObstacles();
     }
 
     @Override
-    public void resetWorld() {
-        this.setBall(new BallImpl());
-        this.setBucket(new BucketImpl());
-        this.physicalWorld.setGravity(World.EARTH_GRAVITY);
-    }
-
-    @Override
-    public void removeHitObstacles() {
+    public final void removeHitObstacles() {
         this.hitObstacles.forEach(o -> this.physicalWorld.removeBody(o.getPhysicalBody()));
         this.hitObstacles.clear();
     }
 
     @Override
-    public void setGravity(final double gravity) {
+    public final void setGravity(final double gravity) {
         this.physicalWorld.setGravity(new Vector2(0., -gravity));
     }
 

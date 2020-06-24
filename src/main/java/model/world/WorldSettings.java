@@ -2,9 +2,6 @@ package model.world;
 
 public final class WorldSettings {
 
-    private WorldSettings() {
-    }
-
     /**
      * Height of the {@link GameWorld}.
      */
@@ -15,6 +12,7 @@ public final class WorldSettings {
      */
     public static final double WORLD_WIDTH = 30;
 
-
+    private WorldSettings() {
+    }
 
 }

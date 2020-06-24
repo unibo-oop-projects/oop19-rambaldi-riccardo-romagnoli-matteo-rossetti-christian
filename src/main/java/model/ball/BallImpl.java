@@ -13,7 +13,7 @@ public class BallImpl implements Ball {
 
     private static final double BALL_RADIUS = WorldSettings.WORLD_HEIGHT * 0.01;
 
-    private static final double MIN_MOVMENT = WorldSettings.WORLD_HEIGHT * 0.000001;
+    private static final double MIN_MOVMENT = WorldSettings.WORLD_HEIGHT * 0.000_001;
 
     private Body physicalBody;
     private boolean out;
@@ -49,13 +49,13 @@ public class BallImpl implements Ball {
     }
 
     @Override
-    public void update() {
+    public final void update() {
         this.out = this.checkIfOut();
         this.stuck = this.checkIfStuck();
     }
 
     @Override
-    public void move(final Pair<Double, Double> position) {
+    public final void move(final Pair<Double, Double> position) {
         final Pair<Double, Double> currentPosition = this.getPosition();
         this.physicalBody.translate(new Vector2(
                                                     position.getLeft()  - currentPosition.getLeft(),
@@ -65,39 +65,39 @@ public class BallImpl implements Ball {
     }
 
     @Override
-    public Pair<Double, Double> getPosition() {
+    public final Pair<Double, Double> getPosition() {
         final Vector2 ballCentre = this.physicalBody.getWorldCenter();
         return Pair.of(ballCentre.x, ballCentre.y);
     }
 
     @Override
-    public Double getRadius() {
+    public final Double getRadius() {
         return this.physicalBody.getFixture(0).getShape().getRadius();
     }
 
     @Override
-    public Body getPhysicalBody() {
+    public final Body getPhysicalBody() {
         return this.physicalBody;
     }
 
     @Override
-    public void setReadyToLaunch(final boolean r) {
+    public final void setReadyToLaunch(final boolean r) {
         this.ready = r;
         this.physicalBody.setActive(!r);
     }
 
     @Override
-    public boolean isReadyToLaunch() {
+    public final boolean isReadyToLaunch() {
         return this.ready;
     }
 
     @Override
-    public void launch(final Vector2 impulse) {
+    public final void launch(final Vector2 impulse) {
         this.physicalBody.applyImpulse(impulse);
     }
 
     @Override
-    public boolean isOut() {
+    public final boolean isOut() {
         return this.out;
     }
 
@@ -106,7 +106,7 @@ public class BallImpl implements Ball {
     }
 
     @Override
-    public boolean isStuck() {
+    public final boolean isStuck() {
         return this.stuck;
     }
 

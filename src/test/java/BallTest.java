@@ -19,34 +19,34 @@ class BallTest {
 
     @Test
     void moveBall() {
-        Ball ball = new BallImpl();
-        Pair<Double, Double> newPosition =  Pair.of(10., 10.);
+        final Ball ball = new BallImpl();
+        final Pair<Double, Double> newPosition =  Pair.of(10., 10.);
         ball.move(newPosition);
         assertEquals(newPosition, ball.getPosition());
     }
 
     @Test
     void createCustomBall() {
-        Ball b = new BallImpl(100);
+        final Ball b = new BallImpl(100);
         assertEquals(100, b.getRadius());
     }
 
     @Test
     void ballStuck() {
-        GameWorld world = new GameWorldImpl();
-        Obstacle obstacle = new RectangularObstacle(Pair.of(0., 10.), 0);
+        final GameWorld world = new GameWorldImpl();
+        final Obstacle obstacle = new RectangularObstacle(Pair.of(0., 10.), 0);
         world.addObstacles(List.of(obstacle));
         world.setNewTurn();
         world.getBallLauncher().launch();
         while (!world.getBall().isStuck()) {
             world.update(1, Pair.of(0., 10.));
         }
-        assertTrue(world.getBall().isStuck());
+        assertTrue(world.getBall().isStuck() && world.getBall().getPosition().getRight() > 0);
     }
 
     @Test
     void ballOut() {
-        GameWorld world = new GameWorldImpl();
+        final GameWorld world = new GameWorldImpl();
         world.setNewTurn();
         world.getBallLauncher().launch();
         while (!world.getBall().isOut()) {

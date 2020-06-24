@@ -21,15 +21,15 @@ public class BallLauncherImpl implements BallLauncher {
     }
 
     @Override
-    public void update(final Pair<Double, Double> mousePosition) {
+    public final void update(final Pair<Double, Double> mousePosition) {
         if (mousePosition.getLeft().compareTo(0.) != 0) {
-            double angle = Math.abs(Math.atan(mousePosition.getRight() / mousePosition.getLeft()));
-            double newPositionY = WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT * Math.sin(angle);
+            final double angle = Math.abs(Math.atan(mousePosition.getRight() / mousePosition.getLeft()));
+            final double newPositionY = WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT * Math.sin(angle);
             double newPositionX = LAUNCHER_HEIGHT * Math.cos(angle);
             if (mousePosition.getLeft() < 0) {
                 newPositionX = -newPositionX;
             }
-            Pair<Double, Double> newPosition = Pair.of(newPositionX, newPositionY);
+            final Pair<Double, Double> newPosition = Pair.of(newPositionX, newPositionY);
             this.position = newPosition;
         } else {
             this.position = Pair.of(0., WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT);
@@ -40,34 +40,34 @@ public class BallLauncherImpl implements BallLauncher {
     }
 
     @Override
-    public void load(final Ball b) {
+    public final void load(final Ball b) {
         this.ball = b;
         this.ball.move(this.position);
         this.ball.setReadyToLaunch(true);
     }
 
     @Override
-    public void launch() {
+    public final void launch() {
         if (this.ball != null && this.ball.isReadyToLaunch()) {
             this.ball.setReadyToLaunch(false);
-            Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight() - WorldSettings.WORLD_HEIGHT);
+            final Vector2 impulse = new Vector2(this.position.getLeft(), this.position.getRight() - WorldSettings.WORLD_HEIGHT);
             impulse.setMagnitude(LAUNCH_IMPULSE);
             this.ball.launch(impulse);
         }
     }
 
     @Override
-    public Pair<Double, Double> getPosition() {
+    public final Pair<Double, Double> getPosition() {
         return this.position;
     }
 
     @Override
-    public double getWidth() {
+    public final double getWidth() {
         return LAUNCHER_WIDTH;
     }
 
     @Override
-    public double getHeight() {
+    public final double getHeight() {
         return LAUNCHER_HEIGHT;
     }
 

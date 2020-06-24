@@ -11,13 +11,8 @@ public class BallRenderer {
 
     private static final Color BALL_COLOUR = Color.BLACK;
 
-    public BallRenderer() {
-    }
-
     public final List<Node> render(final Ball b) {
-        double radius = b.getRadius();
-        Circle ball = new Circle(b.getPosition().getLeft() * ViewSettings.SCALE, b.getPosition().getRight() * ViewSettings.SCALE, radius * ViewSettings.SCALE, BALL_COLOUR);
-        return List.of(ball);
+        return List.of(new Circle(b.getPosition().getLeft() * ViewSettings.SCALE, b.getPosition().getRight() * ViewSettings.SCALE, b.getRadius() * ViewSettings.SCALE, BALL_COLOUR));
     }
 
 }

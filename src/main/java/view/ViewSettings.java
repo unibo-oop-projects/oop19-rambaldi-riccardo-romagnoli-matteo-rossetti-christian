@@ -6,9 +6,6 @@ import model.world.WorldSettings;
 
 public final class ViewSettings {
 
-    private ViewSettings() {
-    }
-
     /**
      * Represents the size of the game interface.
      */
@@ -18,5 +15,8 @@ public final class ViewSettings {
      * Represents the measure to scale the model objects to be represented in the view.
      */
     public static final double SCALE = BOARD_SIZE / WorldSettings.WORLD_HEIGHT; 
+
+    private ViewSettings() {
+    }
 
 }
