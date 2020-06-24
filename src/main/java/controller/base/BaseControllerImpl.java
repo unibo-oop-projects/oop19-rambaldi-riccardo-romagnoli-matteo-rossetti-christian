@@ -1,6 +1,6 @@
 package controller.base;
 
-import view.BaseView;
+import view.base.BaseView;
 
 /**
  * This is the implementation of {@link BaseController} interface.
