@@ -7,6 +7,7 @@ import javafx.scene.control.ComboBox;
 import model.character.Abra;
 import model.character.BigBall;
 import model.character.BigBucket;
+import model.character.NoPower;
 import model.character.TheMoon;
 
 /**

@@ -7,6 +7,7 @@ import model.character.Abra;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.Character;
+import model.character.NoPower;
 import model.character.TheMoon;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
