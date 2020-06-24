@@ -1,4 +1,4 @@
-package view;
+package view.base;
 
 /**
  * BaseView setup the stage on which everything is drawn. This interface allows to show the main menu,

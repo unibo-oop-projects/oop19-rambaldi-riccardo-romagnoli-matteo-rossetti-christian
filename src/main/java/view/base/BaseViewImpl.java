@@ -1,14 +1,21 @@
-package view;
-
-import controller.BaseController;
-import controller.BaseControllerImpl;
+package view.base;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
+import controller.base.BaseController;
+import controller.base.BaseControllerImpl;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.LeaderboardView;
+import view.LeaderboardViewImpl;
+import view.game.GameView;
+import view.game.GameViewImpl;
+import view.menu.ChoiceMenuView;
+import view.menu.ChoiceMenuViewImpl;
+import view.menu.MainMenuView;
+import view.menu.MainMenuViewImpl;
 
 /**
  * This is the implementation of {@link BaseView} interface.

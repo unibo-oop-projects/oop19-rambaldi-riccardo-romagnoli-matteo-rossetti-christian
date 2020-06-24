@@ -1,8 +1,8 @@
 package view;
 
-import controller.BaseController;
 import controller.LeaderboardController;
 import controller.LeaderboardControllerImpl;
+import controller.base.BaseController;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.Pane;

@@ -1,9 +1,8 @@
-package view;
+package view.menu;
 
-import controller.BaseController;
-import controller.MainMenuController;
-import controller.MainMenuControllerImpl;
-
+import controller.base.BaseController;
+import controller.menu.MainMenuController;
+import controller.menu.MainMenuControllerImpl;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;

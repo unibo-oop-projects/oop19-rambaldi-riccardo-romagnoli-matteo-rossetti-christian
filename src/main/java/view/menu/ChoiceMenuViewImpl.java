@@ -1,8 +1,8 @@
-package view;
+package view.menu;
 
-import controller.BaseController;
-import controller.ChoiceMenuController;
-import controller.ChoiceMenuControllerImpl;
+import controller.base.BaseController;
+import controller.menu.ChoiceMenuController;
+import controller.menu.ChoiceMenuControllerImpl;
 
 import java.util.Objects;
 import java.util.Optional;
