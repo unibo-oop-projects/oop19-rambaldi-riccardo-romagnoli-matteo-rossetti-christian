@@ -16,11 +16,10 @@ import org.dyn4j.geometry.Vector2;
 public abstract class AbstractObstacle implements Obstacle {
 
     protected Body physicalBody;
-    protected boolean hit;
+    protected boolean hit = false;
     protected  Pair<Double, Double> position;
     protected ObstacleBehaviour color;
     protected List<Double> measures;
-    protected boolean isHit = false;
 
     public final ObstacleBehaviour getBehaviour() {
         return this.color;
@@ -35,11 +34,10 @@ public abstract class AbstractObstacle implements Obstacle {
     }
 
     public final boolean hit() {
-        this.hit = !this.physicalBody.getContacts(false).isEmpty();
-        if (this.hit) {
-            this.isHit = true;
+        if (!this.physicalBody.getContacts(false).isEmpty()) {
+            this.hit = true;
         }
-        return this.isHit;
+        return this.hit;
     }
 
     public final List<Double> getMeasures() {

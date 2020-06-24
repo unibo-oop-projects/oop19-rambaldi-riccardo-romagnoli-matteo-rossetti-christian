@@ -1,13 +1,10 @@
 package view;
 
-import com.sun.prism.paint.Paint;
-
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
 import model.obstacle.ObstacleType;
 
 /**
@@ -37,6 +34,7 @@ public class ObstacleRenderer {
         Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ViewSettings.SCALE, obstacle.getMeasures().get(1) * ViewSettings.SCALE, this.getColor(obstacle));
         rectangle.setX((obstacle.getPosition().getLeft() - obstacle.getMeasures().get(0) / 2) * ViewSettings.SCALE);
         rectangle.setY((obstacle.getPosition().getRight() - obstacle.getMeasures().get(1) / 2) * ViewSettings.SCALE);
+        rectangle.setRotate(obstacle.getMeasures().get(2));
         rectangle.setStroke(this.getColor(obstacle).darker());
         return rectangle;
     }
