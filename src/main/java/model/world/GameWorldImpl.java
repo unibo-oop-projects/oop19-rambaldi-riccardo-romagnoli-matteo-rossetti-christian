@@ -66,12 +66,15 @@ public class GameWorldImpl implements GameWorld {
     @Override
     public void update(final double elapsedTime, final Pair<Double, Double> mousePosition) {
         this.physicalWorld.update(elapsedTime);
+        List<Obstacle> obstaclesToRemove = new LinkedList<>();
         this.obstacles.forEach(o -> {
             if (this.obstacles.contains(o) && o.hit()) {
                 this.hitObstacles.add(o);
-                this.obstacles.remove(o);
+                obstaclesToRemove.add(o);
             }
         });
+        this.obstacles.removeAll(this.hitObstacles);
+//        this.obstacles.removeAll(obstaclesToRemove);
         this.ball.update();
         this.ballLauncher.update(mousePosition);
         this.bucket.update();
