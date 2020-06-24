@@ -32,9 +32,9 @@ public class BigBucket implements Character {
     }
 
     @Override
-    public void deletePower(GameWorld gameWorld) {
-        // TODO Auto-generated method stub
-        
+    public final void deletePower(final GameWorld gameWorld) {
+        gameWorld.setBucket(new BucketImpl());
+
     }
 
 }

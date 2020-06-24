@@ -16,8 +16,9 @@ import model.world.GameWorld;
 public class BigBall implements Character {
 
     private final String name;
-    private double newPosX;
-    private double newPosY;
+    private Ball oldball;
+    private Ball newball;
+    private Obstacle greenObstacle;
 
     public BigBall() {
         this.name = "Big Ball";
@@ -26,26 +27,41 @@ public class BigBall implements Character {
     @Override
     public final void usePower(final GameWorld world) {
 
-        Obstacle greenObstacle = world.getHitObstacles().stream().filter(o -> o.getBehaviour() == ObstacleBehaviour.GREEN)
-                .findFirst().get();
-        final Ball oldball = world.getBall();
-        final Ball newball = new BallImpl(oldball.getRadius() * 2);
-        newball.getPhysicalBody().setLinearVelocity(oldball.getPhysicalBody().getLinearVelocity());
-        newball.move(oldball.getPosition());
+        this.greenObstacle = world.getHitObstacles().stream().filter(o -> o.getBehaviour() == ObstacleBehaviour.GREEN).findFirst()
+                .get();
+        this.oldball = world.getBall();
+        this.newball = new BallImpl(oldball.getRadius() * 2);
+        this.newball.getPhysicalBody().setLinearVelocity(oldball.getPhysicalBody().getLinearVelocity().getNegative().divide(2));
 
-        if (greenObstacle.getType() == ObstacleType.RECTANGLE) {
-            newPosX = oldball.getPosition().getLeft()
-                    + oldball.getRadius() * Math.sin(Math.PI - greenObstacle.getMeasures().get(2));
-            newPosY = oldball.getPosition().getRight()
-                    + oldball.getRadius() * Math.sin(Math.PI - greenObstacle.getMeasures().get(2));
+        if (this.greenObstacle.getType() == ObstacleType.RECTANGLE) {
+            this.newball.move(getBallPosRect(this.greenObstacle, this.oldball));
+        } else if (this.greenObstacle.getType() == ObstacleType.CIRCLE) {
+            this.newball.move(getBallPosCirc(this.greenObstacle, this.oldball));
         }
-        
-        
-        
 
-        newball.move(Pair.of(newPosX, newPosY));
-        world.setBall(newball);
+        world.setBall(this.newball);
 
+    }
+
+    private Pair<Double, Double> getBallPosRect(final Obstacle greenObstacle, final Ball oldball) {
+        final double newPosX = oldball.getPosition().getLeft()
+                + oldball.getRadius() * Math.sin(Math.PI - greenObstacle.getMeasures().get(2));
+        final double newPosY = oldball.getPosition().getRight()
+                + oldball.getRadius() * Math.sin(Math.PI - greenObstacle.getMeasures().get(2));
+
+        return Pair.of(newPosX, newPosY);
+
+    }
+
+    private Pair<Double, Double> getBallPosCirc(final Obstacle greenObstacle, final Ball oldball) {
+        final double newPosX = oldball.getPosition().getLeft() + oldball.getRadius()
+                * Math.sin(Math.atan2(oldball.getPosition().getRight() - greenObstacle.getPosition().getRight(),
+                        oldball.getPosition().getLeft() - greenObstacle.getPosition().getLeft()));
+        final double newPosY = oldball.getPosition().getRight() + oldball.getRadius()
+                * Math.sin(Math.atan2(oldball.getPosition().getRight() - greenObstacle.getPosition().getRight(),
+                        oldball.getPosition().getLeft() - greenObstacle.getPosition().getLeft()));
+
+        return Pair.of(newPosX, newPosY);
     }
 
     @Override
@@ -54,9 +70,14 @@ public class BigBall implements Character {
     }
 
     @Override
-    public void deletePower(GameWorld gameWorld) {
-        // TODO Auto-generated method stub
-        
+    public final void deletePower(final GameWorld gameWorld) {
+
+        this.oldball = gameWorld.getBall();
+        this.newball = new BallImpl();
+        newball.getPhysicalBody().setLinearVelocity(oldball.getPhysicalBody().getLinearVelocity());
+        newball.move(oldball.getPosition());
+        gameWorld.setBall(newball);
+
     }
 
 }

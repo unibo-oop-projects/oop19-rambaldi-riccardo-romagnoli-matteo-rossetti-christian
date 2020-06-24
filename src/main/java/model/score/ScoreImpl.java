@@ -62,7 +62,6 @@ public class ScoreImpl implements Score {
             this.tempScore *= obstacles.size();
         }
         this.score += this.tempScore;
-
         this.tempScore = 0;
 
     }
