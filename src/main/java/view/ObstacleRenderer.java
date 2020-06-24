@@ -37,6 +37,7 @@ public class ObstacleRenderer {
         Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ScaleSettings.SCALE, obstacle.getMeasures().get(1) * ScaleSettings.SCALE, this.getColor(obstacle));
         rectangle.setX((obstacle.getPosition().getLeft() - obstacle.getMeasures().get(0) / 2) * ScaleSettings.SCALE);
         rectangle.setY((obstacle.getPosition().getRight() - obstacle.getMeasures().get(1) / 2) * ScaleSettings.SCALE);
+        rectangle.setRotate(obstacle.getMeasures().get(2));
         rectangle.setStroke(this.getColor(obstacle).darker());
         return rectangle;
     }
