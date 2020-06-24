@@ -24,7 +24,6 @@ public class Abra implements Character {
         final Ball originalBall = world.getBall();
         final Ball abraBall = new BallImpl();
         abraBall.move(Pair.of(originalBall.getPosition().getLeft(), (WorldSettings.WORLD_HEIGHT * TP_RATIO)));
-        abraBall.getPhysicalBody().setLinearVelocity(originalBall.getPhysicalBody().getLinearVelocity());
         world.setBall(abraBall);
     }
 
