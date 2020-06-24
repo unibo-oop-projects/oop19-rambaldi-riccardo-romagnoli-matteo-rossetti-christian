@@ -29,17 +29,17 @@ class ScoreTest {
         Score score = new ScoreImpl();
         score.updateScore(bluelist);
         assertEquals(score.getMultiplier(), 1);
-        assertEquals(score.getCurrentScore(),
-                (ObstacleBehaviour.BLU.getScore() + ObstacleBehaviour.BLU.getScore() * score.getMultiplier()) * bluelist.size());
+        assertEquals((ObstacleBehaviour.BLU.getScore() + ObstacleBehaviour.BLU.getScore()) * score.getMultiplier() * bluelist.size(), score.getCurrentScore());
 
         // Create a list of red obstacles
-        List<Obstacle> redlist = IntStream.range(0, 23).mapToObj(i -> new CircularObstacle(Pair.of(i, i)))
+        List<Obstacle> redlist = Stream.iterate(0, i -> i + 1).limit(22)
+                .map(i -> new CircularObstacle(Pair.of((double) i, (double) i)))
                 .peek(o -> o.setObstacleBehaviour(ObstacleBehaviour.RED)).collect(Collectors.toList());
         Score score2 = new ScoreImpl();
 
         score2.updateScore(redlist);
 
-        assertEquals(score2.getMultiplier(), 10);
+        assertEquals(10, score2.getMultiplier());
 
     }
 
