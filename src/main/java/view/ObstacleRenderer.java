@@ -31,10 +31,13 @@ public class ObstacleRenderer {
     }
  
     private Rectangle RectangleRenderer(final Obstacle obstacle) {
-        Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ViewSettings.SCALE, obstacle.getMeasures().get(1) * ViewSettings.SCALE, this.getColor(obstacle));
-        rectangle.setX((obstacle.getPosition().getLeft() - obstacle.getMeasures().get(0) / 2) * ViewSettings.SCALE);
-        rectangle.setY((obstacle.getPosition().getRight() - obstacle.getMeasures().get(1) / 2) * ViewSettings.SCALE);
-        rectangle.setRotate(obstacle.getMeasures().get(2));
+        double width = obstacle.getMeasures().get(0) * ViewSettings.SCALE;
+        double height = obstacle.getMeasures().get(1) * ViewSettings.SCALE;
+        double angle = obstacle.getMeasures().get(2);
+        Rectangle rectangle = new Rectangle(width, height, this.getColor(obstacle));
+        rectangle.setX((obstacle.getPosition().getLeft() * ViewSettings.SCALE) - width / 2);
+        rectangle.setY((obstacle.getPosition().getRight() * ViewSettings.SCALE) - height / 2);
+        rectangle.setRotate(angle);
         rectangle.setStroke(this.getColor(obstacle).darker());
         return rectangle;
     }

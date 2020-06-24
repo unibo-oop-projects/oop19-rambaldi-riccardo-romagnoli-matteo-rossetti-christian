@@ -14,8 +14,8 @@ import model.world.WorldSettings;
 
 public class RectangularObstacle extends AbstractObstacle {
 
-    private double height = WorldSettings.WORLD_HEIGHT * 0.1;
-    private double width = WorldSettings.WORLD_HEIGHT * 0.03;
+    private double height = WorldSettings.WORLD_HEIGHT * 0.02;
+    private double width = WorldSettings.WORLD_HEIGHT * 0.06;
     private Double angle;
 
     /**
@@ -25,9 +25,9 @@ public class RectangularObstacle extends AbstractObstacle {
     public RectangularObstacle(final Pair<Double, Double> position, final double angle) {
         BodyFixture fix = new BodyFixture(new Rectangle(this.width, this.height));
         this.angle = angle;
+        fix.getShape().rotate(Math.toRadians(this.angle));
         super.setBody(fix, position);
         super.measures.addAll(List.of(this.width, this.height, this.angle));
-        super.physicalBody.rotate(Math.toRadians(this.angle));
     }
 
     @Override
