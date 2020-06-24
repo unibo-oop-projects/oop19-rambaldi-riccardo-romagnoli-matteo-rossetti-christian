@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
-import org.dyn4j.dynamics.BodyFixture;
 
 /**
  * 
@@ -27,11 +26,6 @@ public interface Obstacle {
      * @return a {@link Pair} of the position's {@link Obstacle}.
      */
     Pair<Double, Double> getPosition();
-
-    /**
-     * Check if the {@link Obstacle} was hit.
-     */
-    void update();
 
     /**
      * Set the field hit to true if the {@link Obstacle} was hit. This field is set false by default.

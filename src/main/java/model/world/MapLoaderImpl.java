@@ -51,7 +51,7 @@ public class MapLoaderImpl implements MapLoader {
     }
 
     private void setObstaclesBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList) {
-        final int numRedObstacles = ((obstaclesList.size() / 2) + 1);
+        final int numRedObstacles = obstaclesList.size() % 2 == 0 ? (obstaclesList.size() / 2) : ((obstaclesList.size() / 2) + 1);
         assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, numRedObstacles);
         assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, NUM_GREEN_OBSTACLES);
         assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, NUM_PURPLE_OBSTACLES);

@@ -22,10 +22,10 @@ public class RectangularObstacle extends AbstractObstacle {
      */
     public RectangularObstacle(final Pair<Double, Double> position, final double angle) {
         BodyFixture fix = new BodyFixture(new Rectangle(this.width, this.height));
-        super.setBody(fix, position);
         this.angle = angle;
+        super.setBody(fix, position);
         super.measures.addAll(List.of(this.width, this.height));
-        super.physicalBody.rotate(this.angle);
+        super.physicalBody.rotate(Math.toRadians(this.angle));
     }
 
     @Override
