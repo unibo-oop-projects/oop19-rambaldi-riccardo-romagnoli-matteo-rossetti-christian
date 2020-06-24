@@ -40,7 +40,8 @@ public class GameWorldImpl implements GameWorld {
         this.physicalWorld.addBody(this.ball.getPhysicalBody());
         this.ballLauncher = new BallLauncherImpl();
         this.bucket = new BucketImpl();
-        this.physicalWorld.addJoint(this.bucket.getPhysicalBody());
+        this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(0));
+        this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(1));
         this.obstacles = new LinkedList<Obstacle>();
         this.hitObstacles = new LinkedList<Obstacle>();
     }
@@ -95,9 +96,11 @@ public class GameWorldImpl implements GameWorld {
 
     @Override
     public void setBucket(final Bucket bucket) {
-        this.physicalWorld.removeJoint(this.bucket.getPhysicalBody());
+        this.physicalWorld.removeBody(this.bucket.getPhysicalBody().get(0));
+        this.physicalWorld.removeBody(this.bucket.getPhysicalBody().get(1));
         this.bucket = bucket;
-        this.physicalWorld.addJoint(this.bucket.getPhysicalBody());
+        this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(0));
+        this.physicalWorld.addBody(this.bucket.getPhysicalBody().get(1));
     }
 
     @Override
