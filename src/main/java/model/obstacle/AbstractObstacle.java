@@ -20,6 +20,7 @@ public abstract class AbstractObstacle implements Obstacle {
     protected  Pair<Double, Double> position;
     protected ObstacleBehaviour color;
     protected List<Double> measures;
+    protected boolean isHit = false;
 
     public final ObstacleBehaviour getBehaviour() {
         return this.color;
@@ -35,7 +36,10 @@ public abstract class AbstractObstacle implements Obstacle {
 
     public final boolean hit() {
         this.hit = !this.physicalBody.getContacts(false).isEmpty();
-        return this.hit;
+        if (this.hit) {
+            this.isHit = true;
+        }
+        return this.isHit;
     }
 
     public final List<Double> getMeasures() {
