@@ -1,14 +1,17 @@
 package controller;
 
-import java.io.File;
-import java.net.URISyntaxException;
+import java.io.IOException;
 
 import javafx.scene.control.ComboBox;
+
 import model.character.Abra;
 import model.character.BigBall;
 import model.character.BigBucket;
 import model.character.NoPower;
 import model.character.TheMoon;
+
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 /**
  * This is the implementation of {@link ChoiceMenuController} interface.
@@ -38,10 +41,16 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
 
     @Override
     public final void setMapBox(final ComboBox<String> mapBox) {
+        final PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        Resource[] resources;
+
         try {
-            mapBox.getItems().addAll(new File(ClassLoader.getSystemResource("maps").toURI()).list());
-        } catch (URISyntaxException syntExcept) {
-            syntExcept.printStackTrace();
+            resources = resolver.getResources("/maps/*");
+            for (final Resource resource : resources) {
+                mapBox.getItems().addAll(resource.getFilename());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
