@@ -73,11 +73,11 @@ public class GameControllerImpl implements GameController {
     }
 
     private Character initializeCharacter(final String characterChosen) {
-        if (characterChosen.equals("Big Bucket")) {
+        if ("Big Bucket".equals(characterChosen)) {
             return new BigBucket();
-        } else if (characterChosen.equals("Big Ball")) {
+        } else if ("Big Ball".equals(characterChosen)) {
             return new BigBall();
-        } else if (characterChosen.equals("Abra")) {
+        } else if ("Abra".equals(characterChosen)) {
             return new Abra();
         } else {
             return new TheMoon();

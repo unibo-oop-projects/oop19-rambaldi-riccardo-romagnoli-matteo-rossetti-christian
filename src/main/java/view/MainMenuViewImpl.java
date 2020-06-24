@@ -13,7 +13,6 @@ import javafx.stage.Stage;
  */
 public class MainMenuViewImpl implements MainMenuView {
 
-    private final BaseController baseController;
     private final MainMenuController menuController;
     private final Stage stage;
     private final Pane pane;
@@ -28,8 +27,7 @@ public class MainMenuViewImpl implements MainMenuView {
      *      The main stage.
      */
     public MainMenuViewImpl(final BaseController baseController, final Stage stage) {
-        this.baseController = baseController;
-        this.menuController = new MainMenuControllerImpl(this.baseController);
+        this.menuController = new MainMenuControllerImpl(baseController);
         this.stage = stage;
         this.pane = new Pane();
         this.stage.getScene().setRoot(this.pane);

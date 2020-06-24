@@ -27,8 +27,8 @@ public class BaseViewImpl implements BaseView {
         this.stage = stage;
         this.stage.setTitle("Peggle");
         this.stage.setResizable(false);
-        Group root = new Group();
-        Scene scene = new Scene(root);
+        final Group root = new Group();
+        final Scene scene = new Scene(root);
         this.stage.setScene(scene);
         this.controller = new BaseControllerImpl(this);
         this.controller.startProgram();
