@@ -157,6 +157,7 @@ public class GameControllerImpl implements GameController {
         gameContainer.getChildren().addAll(this.ballRenderer.render(this.gameWorld.getBall()));
         gameContainer.getChildren().addAll(this.bucketRenderer.render(this.gameWorld.getBucket()));
         this.gameWorld.getNotHitObstacles().forEach(o -> gameContainer.getChildren().addAll(this.obstacleRenderer.render(o)));
+        this.gameWorld.getHitObstacles().forEach(o -> gameContainer.getChildren().addAll(this.obstacleRenderer.render(o)));
     }
 
     @Override
