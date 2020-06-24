@@ -47,28 +47,28 @@ public class ObstacleRenderer {
         Color color = null;
         switch (obstacle.getBehaviour()) {
             case BLU: 
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.BLUE;
                 } else { 
                     color = Color.LIGHTBLUE;
                 }
             break;
             case GREEN:
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.GREEN;
                 } else { 
                     color = Color.LIGHTGREEN;
                 }
             break;
             case PURPLE: 
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.PURPLE;
                 } else { 
                     color = Color.PINK;
                 }
             break;
             case RED: 
-                if (obstacle.hit()) {
+                if (!obstacle.hit()) {
                     color = Color.RED;
                 } else { 
                     color = Color.ORANGE;
