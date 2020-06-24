@@ -11,7 +11,7 @@ public class BallImpl implements Ball {
 
     private static final double BALL_RADIUS = 0.5;
 
-    private static final double MIN_MOVMENT = 0.01;
+    private static final double MIN_MOVMENT = 0.0001;
 
     private Body physicalBody;
     private boolean out;
