@@ -47,9 +47,13 @@ public class ObstacleRenderer {
         Color color = null;
         switch (behaviour) {
             case BLU: color = Color.BLUE;
+            break;
             case GREEN: color = Color.GREEN;
+            break;
             case PURPLE: color = Color.PURPLE;
+            break;
             case RED: color = Color.RED;
+            break;
             default:
                 break;
         }
