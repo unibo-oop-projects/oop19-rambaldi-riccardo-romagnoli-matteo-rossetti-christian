@@ -12,6 +12,7 @@ import org.apache.commons.lang3.tuple.Pair;
  */
 public class Abra implements Character {
 
+    private static final double TP_RATIO = 0.8;
     private final String name;
 
     public Abra() {
@@ -22,7 +23,7 @@ public class Abra implements Character {
     public final void usePower(final GameWorld world) {
         final Ball originalBall = world.getBall();
         final Ball abraBall = new BallImpl();
-        abraBall.move(Pair.of(originalBall.getPosition().getLeft(), WorldSettings.WORLD_HEIGHT));
+        abraBall.move(Pair.of(originalBall.getPosition().getLeft(), (WorldSettings.WORLD_HEIGHT * TP_RATIO)));
         abraBall.getPhysicalBody().setLinearVelocity(originalBall.getPhysicalBody().getLinearVelocity());
         world.setBall(abraBall);
     }
