@@ -18,7 +18,6 @@ import org.apache.commons.lang3.tuple.Pair;
 
 public class MapLoaderImpl implements MapLoader {
 
-    private static final int NUM_RED_OBSTACLES = 25;
     private static final int NUM_GREEN_OBSTACLES = 1;
     private static final int NUM_PURPLE_OBSTACLES = 1;
     private static final String SEP = File.separator;
@@ -52,7 +51,8 @@ public class MapLoaderImpl implements MapLoader {
     }
 
     private void setObstaclesBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList) {
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, NUM_RED_OBSTACLES);
+        final int numRedObstacles = ((obstaclesList.size() / 2) + 1);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, numRedObstacles);
         assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, NUM_GREEN_OBSTACLES);
         assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, NUM_PURPLE_OBSTACLES);
         readyObstaclesList.addAll(obstaclesList);
@@ -63,12 +63,14 @@ public class MapLoaderImpl implements MapLoader {
      */
     private void assignBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList,
                                  final ObstacleBehaviour behaviour, final int numObstacles) {
-        for (int i = numObstacles; i > 0; i--) {
-            final int n = new Random().nextInt(obstaclesList.size());
-            final Obstacle o = obstaclesList.get(n);
-            o.setObstacleBehaviour(behaviour);
-            readyObstaclesList.add(o);
-            obstaclesList.remove(o);
+        if (obstaclesList.size() >= numObstacles) {
+            for (int i = numObstacles; i > 0; i--) {
+                final int n = new Random().nextInt(obstaclesList.size());
+                final Obstacle o = obstaclesList.get(n);
+                o.setObstacleBehaviour(behaviour);
+                readyObstaclesList.add(o);
+                obstaclesList.remove(o);
+            }
         }
     }
 
