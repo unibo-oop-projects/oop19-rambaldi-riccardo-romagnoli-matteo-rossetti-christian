@@ -138,13 +138,6 @@ public class GameWorldImpl implements GameWorld {
     }
 
     @Override
-    public final void resetWorld() {
-        this.setBall(new BallImpl());
-        this.setBucket(new BucketImpl());
-        this.physicalWorld.setGravity(World.EARTH_GRAVITY);
-    }
-
-    @Override
     public final void removeHitObstacles() {
         this.hitObstacles.forEach(o -> this.physicalWorld.removeBody(o.getPhysicalBody()));
         this.hitObstacles.clear();
