@@ -63,7 +63,7 @@ public class GameWorldImpl implements GameWorld {
         rightBorder.translate(WorldSettings.WORLD_WIDTH / 2 + BORDER_WIDTH / 2, WorldSettings.WORLD_HEIGHT / 2);
         this.physicalWorld.addBody(rightBorder);
         //create world seiling
-        BodyFixture seilingFixture = new BodyFixture(new Rectangle(BORDER_WIDTH, WorldSettings.WORLD_WIDTH));
+        BodyFixture seilingFixture = new BodyFixture(new Rectangle(WorldSettings.WORLD_WIDTH, BORDER_WIDTH));
         seilingFixture.setRestitution(DEFAULT_RESITUTION);
         Body seiling = new Body();
         seiling.addFixture(seilingFixture);
