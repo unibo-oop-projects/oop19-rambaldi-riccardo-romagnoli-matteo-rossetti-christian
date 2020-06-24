@@ -75,4 +75,11 @@ public interface GameController {
      * Launches the ball.
      */
     void launchBall();
+
+    /**
+     * Checks whether the game is won or not.
+     * @return
+     *      True if the game is won, false otherwise.
+     */
+    boolean isGameWon();
 }

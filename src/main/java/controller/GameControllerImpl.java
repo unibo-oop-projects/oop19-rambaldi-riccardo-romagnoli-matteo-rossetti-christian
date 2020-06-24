@@ -28,7 +28,7 @@ import view.ObstacleRenderer;
  */
 public class GameControllerImpl implements GameController {
 
-    private static final int NUMBER_OF_BALLS = 9;
+    private static final int NUMBER_OF_BALLS = 12;
 
     private final BaseController baseController;
     private final String mapChosen;
@@ -188,5 +188,10 @@ public class GameControllerImpl implements GameController {
     @Override
     public final void launchBall() {
         this.gameWorld.getBallLauncher().launch();
+    }
+
+    @Override
+    public final boolean isGameWon() {
+        return this.allRedsAreGone();
     }
 }
