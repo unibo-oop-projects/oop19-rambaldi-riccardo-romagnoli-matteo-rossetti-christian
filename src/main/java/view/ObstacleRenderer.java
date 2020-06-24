@@ -32,31 +32,51 @@ public class ObstacleRenderer {
     }
  
     private Rectangle RectangleRenderer(final Obstacle obstacle) {
-        Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ScaleSettings.SCALE, obstacle.getMeasures().get(1) * ScaleSettings.SCALE, this.getColor(obstacle.getBehaviour()));
+        Rectangle rectangle = new Rectangle(obstacle.getMeasures().get(0) * ScaleSettings.SCALE, obstacle.getMeasures().get(1) * ScaleSettings.SCALE, this.getColor(obstacle));
         rectangle.setX((obstacle.getPosition().getLeft() - obstacle.getMeasures().get(0) / 2) * ScaleSettings.SCALE);
         rectangle.setY((obstacle.getPosition().getRight() - obstacle.getMeasures().get(1) / 2) * ScaleSettings.SCALE);
         return rectangle;
     }
 
     private Circle CircleRenderer(final Obstacle obstacle) {
-        Circle circle = new Circle(obstacle.getPosition().getLeft() * ScaleSettings.SCALE, obstacle.getPosition().getRight() * ScaleSettings.SCALE, obstacle.getMeasures().get(0) * ScaleSettings.SCALE, this.getColor(obstacle.getBehaviour()));
+        Circle circle = new Circle(obstacle.getPosition().getLeft() * ScaleSettings.SCALE, obstacle.getPosition().getRight() * ScaleSettings.SCALE, obstacle.getMeasures().get(0) * ScaleSettings.SCALE, this.getColor(obstacle));
         return circle;
     }
 
-    private Color getColor(final ObstacleBehaviour behaviour) {
+    private Color getColor(final Obstacle obstacle) {
         Color color = null;
-        switch (behaviour) {
-            case BLU: color = Color.BLUE;
+        switch (obstacle.getBehaviour()) {
+            case BLU: 
+                if (obstacle.hit()) {
+                    color = Color.BLUE;
+                } else { 
+                    color = Color.LIGHTBLUE;
+                }
             break;
-            case GREEN: color = Color.GREEN;
+            case GREEN:
+                if (obstacle.hit()) {
+                    color = Color.GREEN;
+                } else { 
+                    color = Color.LIGHTGREEN;
+                }
             break;
-            case PURPLE: color = Color.PURPLE;
+            case PURPLE: 
+                if (obstacle.hit()) {
+                    color = Color.PURPLE;
+                } else { 
+                    color = Color.PINK;
+                }
             break;
-            case RED: color = Color.RED;
+            case RED: 
+                if (obstacle.hit()) {
+                    color = Color.RED;
+                } else { 
+                    color = Color.ORANGE;
+                }
             break;
             default:
                 break;
-        }
-        return color;
+      }
+      return color;
     }
 }
