@@ -4,9 +4,6 @@ import controller.BaseController;
 import controller.GameController;
 import controller.GameControllerImpl;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -73,7 +70,7 @@ public class GameViewImpl implements GameView {
     }
 
     private void setDimension() {
-        this.stage.setHeight(GAMECONTAINER_SIZE);
+        this.stage.setHeight(GAMECONTAINER_SIZE + (this.stage.getScene().getWindow().getHeight() - this.stage.getScene().getHeight()));
         this.stage.setWidth(INFOCONTAINER_WIDTH + GAMECONTAINER_SIZE);
         this.stage.centerOnScreen();
     }
@@ -83,7 +80,7 @@ public class GameViewImpl implements GameView {
         this.scoreLabel = new Label();
         this.multiplierLabel = new Label();
         this.ballsRemainingLabel = new Label();
-        Line separator = new Line(0, 0, 0, GAMECONTAINER_SIZE);
+        final Line separator = new Line(0, 0, 0, GAMECONTAINER_SIZE);
         separator.setStrokeWidth(GAMECONTAINER_SIZE * SEPARATOR_STROKE_RATIO);
         separator.setTranslateX(separator.getStrokeWidth());
         this.infoContainer.getChildren().addAll(this.playerLabel, this.scoreLabel, this.multiplierLabel, this.ballsRemainingLabel, separator);
@@ -111,10 +108,10 @@ public class GameViewImpl implements GameView {
     @Override
     public final void terminateGame() {
         if (this.gameController.isGameWon()) {
-            Alert winAlert = new Alert(AlertType.INFORMATION, "Winner winner chicken dinner!");
+            final Alert winAlert = new Alert(AlertType.INFORMATION, "Winner winner chicken dinner!");
             Platform.runLater(winAlert::showAndWait);
         } else {
-            Alert loseAlert = new Alert(AlertType.INFORMATION, "Mission failed! You'll get 'em next time");
+            final Alert loseAlert = new Alert(AlertType.INFORMATION, "Mission failed! You'll get 'em next time");
             Platform.runLater(loseAlert::showAndWait);
         }
         this.gameController.endGame(this.playerName);
@@ -128,7 +125,7 @@ public class GameViewImpl implements GameView {
             @Override
             public void handle(final long now) {
                 final double delta = (now - this.last) / NANO_TO_BASE;
-                root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() - stage.getHeight() / 2, e.getSceneY()));
+                root.setOnMouseMoved(e -> gameController.setMousePosition(e.getSceneX() - GAMECONTAINER_SIZE / 2, e.getSceneY()));
                 root.setOnMouseClicked(e -> gameController.launchBall());
                 gameController.update(delta);
                 gameController.render(gameContainer);
