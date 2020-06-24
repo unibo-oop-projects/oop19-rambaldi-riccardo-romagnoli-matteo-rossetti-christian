@@ -22,6 +22,7 @@ public class MapLoaderTest {
     private int numBlueObstacles;
     private int numGreenObstacles;
     private int numPurpleObstacles;
+
     @Test
     void testMapLoader() {
         MapLoader mapLoader = new MapLoaderImpl();

@@ -137,8 +137,8 @@ public class GameViewImpl implements GameView {
                 ballsRemainingLabel.setText("Balls remaining: " + gameController.getBallsRemaining());
                 this.last = now;
                 if (gameController.isGameOver()) {
-                    terminateGame();
                     this.stop();
+                    terminateGame();
                 }
             }
         };
