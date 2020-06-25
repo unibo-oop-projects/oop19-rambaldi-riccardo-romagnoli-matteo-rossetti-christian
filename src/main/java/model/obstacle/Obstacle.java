@@ -5,17 +5,12 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 import org.dyn4j.dynamics.Body;
 
-/**
- * 
- *
- */
-
 public interface Obstacle {
 
     /**
-     * @return the {@link ObstacleBehaviour} of this {@link Obstacle} based on its color. The {@link ObstacleBehaviour} is an enumeration.
+     * @return the {@link ObstacleBehavior} of this {@link Obstacle} based on its color. The {@link ObstacleBehavior} is an enumeration.
      */
-    ObstacleBehaviour getBehaviour();
+    ObstacleBehavior getBehavior();
 
     /**
      * @return the shape of the {@link Obstacle}
@@ -44,8 +39,8 @@ public interface Obstacle {
     Body getPhysicalBody();
 
     /**
-     * Set the behaviour of the {@link Obstacle}.
+     * Set the behavior of the {@link Obstacle}.
      * @param color of the {@link Obstacle}.
      */
-    void setObstacleBehaviour(ObstacleBehaviour color);
+    void setObstacleBehavior(ObstacleBehavior color);
 }

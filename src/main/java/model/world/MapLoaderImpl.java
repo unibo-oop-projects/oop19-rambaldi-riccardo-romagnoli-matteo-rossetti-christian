@@ -11,7 +11,7 @@ import java.util.Random;
 
 import model.obstacle.CircularObstacle;
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.obstacle.RectangularObstacle;
 
 import org.apache.commons.lang3.tuple.Pair;
@@ -52,22 +52,22 @@ public class MapLoaderImpl implements MapLoader {
 
     private void setObstaclesBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList) {
         final int numRedObstacles = obstaclesList.size() % 2 == 0 ? obstaclesList.size() / 2 : (obstaclesList.size() / 2) + 1;
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.RED, numRedObstacles);
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.GREEN, NUM_GREEN_OBSTACLES);
-        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehaviour.PURPLE, NUM_PURPLE_OBSTACLES);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehavior.RED, numRedObstacles);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehavior.GREEN, NUM_GREEN_OBSTACLES);
+        assignBehaviour(obstaclesList, readyObstaclesList, ObstacleBehavior.PURPLE, NUM_PURPLE_OBSTACLES);
         readyObstaclesList.addAll(obstaclesList);
     }
     /*
-     * Assigns the behaviour to a specified obstacle selected randomly from the original list
+     * Assigns the behavior to a specified obstacle selected randomly from the original list
      * and moves it to a list which contains all obstacles with the correct behaviour.
      */
     private void assignBehaviour(final List<Obstacle> obstaclesList, final List<Obstacle> readyObstaclesList,
-                                 final ObstacleBehaviour behaviour, final int numObstacles) {
+                                 final ObstacleBehavior behaviour, final int numObstacles) {
         if (obstaclesList.size() >= numObstacles) {
             for (int i = numObstacles; i > 0; i--) {
                 final int n = new Random().nextInt(obstaclesList.size());
                 final Obstacle o = obstaclesList.get(n);
-                o.setObstacleBehaviour(behaviour);
+                o.setObstacleBehavior(behaviour);
                 readyObstaclesList.add(o);
                 obstaclesList.remove(o);
             }

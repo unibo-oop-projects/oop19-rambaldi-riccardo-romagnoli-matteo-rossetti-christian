@@ -8,18 +8,16 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Test;
 
-import model.ball.Ball;
-import model.ball.BallImpl;
 import model.obstacle.CircularObstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.obstacle.RectangularObstacle;
 import model.world.GameWorld;
 import model.world.GameWorldImpl;
 
 public class ObstacleTest {
 
-    private final double X = 0;
-    private final double Y = 4;
+    private static final double X = 0;
+    private static final double Y = 4;
     private final Double angle = 0.7853981633974;
 
     //Base test of RectangularObstacle
@@ -30,17 +28,17 @@ public class ObstacleTest {
         RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
 
         //Check default parameter
-        assertEquals(rectangle.getBehaviour(), ObstacleBehaviour.BLU);
+        assertEquals(rectangle.getBehavior(), ObstacleBehavior.BLU);
         assertTrue(rectangle.getAngle().equals(this.angle));
         assertFalse(rectangle.hit());
 
         //Set new behaviour
-        rectangle.setObstacleBehaviour(ObstacleBehaviour.PURPLE);
-        assertNotNull(rectangle.getBehaviour());
-        assertEquals(rectangle.getBehaviour(), ObstacleBehaviour.PURPLE);
-        rectangle.setObstacleBehaviour(ObstacleBehaviour.GREEN);
-        assertNotNull(rectangle.getBehaviour());
-        assertEquals(rectangle.getBehaviour(), ObstacleBehaviour.GREEN);
+        rectangle.setObstacleBehavior(ObstacleBehavior.PURPLE);
+        assertNotNull(rectangle.getBehavior());
+        assertEquals(rectangle.getBehavior(), ObstacleBehavior.PURPLE);
+        rectangle.setObstacleBehavior(ObstacleBehavior.GREEN);
+        assertNotNull(rectangle.getBehavior());
+        assertEquals(rectangle.getBehavior(), ObstacleBehavior.GREEN);
     }
 
     //Base test of CircularObstacle
@@ -51,16 +49,16 @@ public class ObstacleTest {
         CircularObstacle circle = new CircularObstacle(Pair.of(X, Y));
 
         //Test default parameter
-        assertEquals(circle.getBehaviour(), ObstacleBehaviour.BLU);
+        assertEquals(circle.getBehavior(), ObstacleBehavior.BLU);
         assertFalse(circle.hit());
 
         //Set new behaviour
-        circle.setObstacleBehaviour(ObstacleBehaviour.PURPLE);
-        assertNotNull(circle.getBehaviour());
-        assertEquals(circle.getBehaviour(), ObstacleBehaviour.PURPLE);
-        circle.setObstacleBehaviour(ObstacleBehaviour.GREEN);
-        assertNotNull(circle.getBehaviour());
-        assertEquals(circle.getBehaviour(), ObstacleBehaviour.GREEN);
+        circle.setObstacleBehavior(ObstacleBehavior.PURPLE);
+        assertNotNull(circle.getBehavior());
+        assertEquals(circle.getBehavior(), ObstacleBehavior.PURPLE);
+        circle.setObstacleBehavior(ObstacleBehavior.GREEN);
+        assertNotNull(circle.getBehavior());
+        assertEquals(circle.getBehavior(), ObstacleBehavior.GREEN);
     }
 
     @Test
