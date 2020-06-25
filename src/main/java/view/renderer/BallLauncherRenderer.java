@@ -9,8 +9,15 @@ import model.balllaucher.BallLauncher;
 import model.world.WorldSettings;
 import view.ViewSettings;
 
+/**
+ * Class used to render the BallLauncher.
+ */
 public class BallLauncherRenderer {
 
+    /**
+     * @param launcher the {@link BallLauncher} to be rendered
+     * @return the {@link Node}s that represents the BallLauncher in JavaFX
+     */
     public final List<Node> render(final BallLauncher launcher) {
         //create tube
         final double tubeWidth = launcher.getWidth() * ViewSettings.SCALE;
