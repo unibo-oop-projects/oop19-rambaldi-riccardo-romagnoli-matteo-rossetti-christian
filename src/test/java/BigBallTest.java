@@ -12,7 +12,7 @@ import model.ball.Ball;
 import model.character.BigBall;
 import model.obstacle.CircularObstacle;
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.world.GameWorld;
 import model.world.GameWorldImpl;
 
@@ -25,7 +25,7 @@ class BigBallTest {
         // Create a world, a green obstacle and adds this to the world
         final GameWorld world = new GameWorldImpl();
         final Obstacle greenObstacle = new CircularObstacle(Pair.of(POSX, POSY));
-        greenObstacle.setObstacleBehaviour(ObstacleBehaviour.GREEN);
+        greenObstacle.setObstacleBehavior(ObstacleBehavior.GREEN);
         world.addObstacles(List.of(greenObstacle));
 
         // Starts a new turn, launches the ball and saves
