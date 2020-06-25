@@ -19,7 +19,7 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
     /**
      * ChoiceMenuController's constructor.
      * @param baseController
-     *      The instance of BaseController.
+     *      The instance of {@link BaseController}.
      */
     public ChoiceMenuControllerImpl(final BaseController baseController) {
         this.baseController = baseController;

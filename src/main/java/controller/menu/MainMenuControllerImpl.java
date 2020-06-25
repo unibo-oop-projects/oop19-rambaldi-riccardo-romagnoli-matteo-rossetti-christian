@@ -12,7 +12,7 @@ public class MainMenuControllerImpl implements MainMenuController {
     /**
      * MainMenuController's constructor.
      * @param baseController
-     *      The instance of BaseController.
+     *      The instance of {@link BaseController}.
      */
     public MainMenuControllerImpl(final BaseController baseController) {
         this.baseController = baseController;

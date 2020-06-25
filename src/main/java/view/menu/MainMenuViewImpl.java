@@ -21,7 +21,7 @@ public class MainMenuViewImpl implements MainMenuView {
     /**
      * MainMenuView's constructor.
      * @param baseController
-     *      The instance of BaseController.
+     *      The instance of {@link BaseController}.
      * @param stage
      *      The main stage.
      */

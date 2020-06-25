@@ -11,7 +11,7 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Pair;
 
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 
 /**
  * This is the implementation of {@link Score} interface.
@@ -50,11 +50,11 @@ public class ScoreImpl implements Score {
 
         obstacles.forEach(o -> {
 
-            if (o.getBehaviour() == ObstacleBehaviour.RED) {
+            if (o.getBehavior() == ObstacleBehavior.RED) {
                 this.redObstaclesHit++;
                 this.setMuliplier();
             }
-            this.tempScore += o.getBehaviour().getScore() * this.multiplier;
+            this.tempScore += o.getBehavior().getScore() * this.multiplier;
 
         });
 

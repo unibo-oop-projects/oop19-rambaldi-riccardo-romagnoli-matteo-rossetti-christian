@@ -5,7 +5,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import model.ball.Ball;
 import model.ball.BallImpl;
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.obstacle.ObstacleType;
 import model.world.GameWorld;
 
@@ -27,7 +27,7 @@ public class BigBall implements Character {
     @Override
     public final void usePower(final GameWorld world) {
 
-        this.greenObstacle = world.getHitObstacles().stream().filter(o -> o.getBehaviour() == ObstacleBehaviour.GREEN).findFirst()
+        this.greenObstacle = world.getHitObstacles().stream().filter(o -> o.getBehavior() == ObstacleBehavior.GREEN).findFirst()
                 .get();
         this.oldball = world.getBall();
         this.newball = new BallImpl(oldball.getRadius() * 2);

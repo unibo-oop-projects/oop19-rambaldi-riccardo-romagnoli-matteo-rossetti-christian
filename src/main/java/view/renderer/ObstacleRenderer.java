@@ -62,7 +62,7 @@ public class ObstacleRenderer {
 
     private Color getColor(final Obstacle obstacle) {
         Color color = null;
-        switch (obstacle.getBehaviour()) {
+        switch (obstacle.getBehavior()) {
             case BLU: 
                 if (!obstacle.hit()) {
                     color = Color.BLUE;

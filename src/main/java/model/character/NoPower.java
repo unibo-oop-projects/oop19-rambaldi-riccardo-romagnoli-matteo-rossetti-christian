@@ -4,7 +4,6 @@ import model.world.GameWorld;
 
 /**
  * This is the implementation of {@link Character} interface.
- *
  */
 
 public class NoPower implements Character {

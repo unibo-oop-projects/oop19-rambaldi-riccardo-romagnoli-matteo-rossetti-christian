@@ -8,7 +8,7 @@ import javafx.scene.Group;
 import model.character.Character;
 import model.character.NoPower;
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.score.Score;
 import model.score.ScoreImpl;
 import model.world.GameWorld;
@@ -49,7 +49,7 @@ public class GameControllerImpl implements GameController {
     /**
      * GameController's constructor.
      * @param baseController
-     *      The instance of BaseController.
+     *      The instance of {@link BaseController}.
      * @param mapChosen
      *      The map chosen by the player.
      * @param characterChosen
@@ -71,7 +71,7 @@ public class GameControllerImpl implements GameController {
         this.redsRemaining = 0;
         this.mapLoader = new MapLoaderImpl();
     }
-
+    // Loads a specific character by searching it into the character folder
     private Character initializeCharacter(final String characterChosen) {
         Character character = null;
         try {
@@ -114,7 +114,7 @@ public class GameControllerImpl implements GameController {
         this.gameWorld.update(delta, this.mousePosition);
         if (!this.powerActive) {
             this.gameWorld.getHitObstacles().forEach(o -> {
-                if (o.getBehaviour() == ObstacleBehaviour.GREEN) {
+                if (o.getBehavior() == ObstacleBehavior.GREEN) {
                     this.powerActive = true;
                     this.characterChosen.usePower(this.gameWorld);
                 }
@@ -154,7 +154,7 @@ public class GameControllerImpl implements GameController {
     private boolean allRedsAreGone() {
         this.redsRemaining = 0;
         this.gameWorld.getNotHitObstacles().forEach(o -> {
-            if (o.getBehaviour() == ObstacleBehaviour.RED) {
+            if (o.getBehavior() == ObstacleBehavior.RED) {
                 this.redsRemaining += 1;
             }
         });
