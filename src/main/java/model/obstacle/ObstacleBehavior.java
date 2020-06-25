@@ -5,7 +5,7 @@ package model.obstacle;
  * activates the superpower.
  */
 
-public enum ObstacleBehaviour {
+public enum ObstacleBehavior {
 
     /**
      * Red obstacle' score.
@@ -32,7 +32,7 @@ public enum ObstacleBehaviour {
     /**
      * @param score the score of the obstacle.
      */
-    ObstacleBehaviour(final int score) {
+    ObstacleBehavior(final int score) {
         this.score = score;
     }
 

@@ -18,10 +18,12 @@ public abstract class AbstractObstacle implements Obstacle {
     protected Body physicalBody;
     protected boolean hit = false;
     protected  Pair<Double, Double> position;
-    protected ObstacleBehaviour color;
+    protected ObstacleBehavior color;
     protected List<Double> measures;
+    
+    private static final double RESTITUTION = 0.6;
 
-    public final ObstacleBehaviour getBehaviour() {
+    public final ObstacleBehavior getBehavior() {
         return this.color;
     }
 
@@ -44,7 +46,7 @@ public abstract class AbstractObstacle implements Obstacle {
         return this.measures;
     }
 
-    public final void setObstacleBehaviour(final ObstacleBehaviour color) {
+    public final void setObstacleBehavior(final ObstacleBehavior color) {
         this.color = color;
     }
 
@@ -56,7 +58,7 @@ public abstract class AbstractObstacle implements Obstacle {
     protected final void setBody(final BodyFixture fix, final Pair<Double, Double> position) {
         this.physicalBody = new Body();
         this.measures = new LinkedList<>();
-        this.color = ObstacleBehaviour.BLU;
+        this.color = ObstacleBehavior.BLU;
         this.physicalBody.addFixture(fix);
         this.position = Pair.of(position.getLeft(), position.getRight());
         this.physicalBody.translate(new Vector2(this.position.getLeft(), this.position.getRight()));
