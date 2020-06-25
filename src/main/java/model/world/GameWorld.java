@@ -9,71 +9,74 @@ import model.balllaucher.BallLauncher;
 import model.bucket.Bucket;
 import model.obstacle.Obstacle;
 
+/**
+ * Interface to model the world that contains all the physical elements of the game.
+ */
 public interface GameWorld {
 
     /**
-     * Method to update all the components of the {@link GameWorld}.
+     * Update all the components of the {@link GameWorld}.
      * @param elapsedTime time passed from the last update in seconds
      * @param mousePosition current position of the mouse; needed to update the position of the {@link BallLauncher}
      */
     void update(double elapsedTime, Pair<Double, Double> mousePosition);
 
     /**
-     * Method to set the {@link Ball} of the {@link GameWorld}.
+     * Set the {@link Ball}.
      * @param ball
      */
     void setBall(Ball ball);
 
     /**
-     * Method to set the {@link Bucket} of the {@link GameWorld}.
+     * Set the {@link Bucket}.
      * @param bucket
      */
     void setBucket(Bucket bucket);
 
     /**
-     * Method to set the gravity of the {@link GameWorld}'s physicalWorld.
+     * Set the gravity of the physicalWorld.
      * @param gravity
      */
     void setGravity(double gravity);
 
     /**
-     * Method to add many {@link Obstacles} to the {@link GameWorld}.
+     * Method to add a many {@link Obstacles}s.
      * @param obstacles
      */
     void addObstacles(List<Obstacle> obstacles);
 
     /**
-     * @return the {@link Ball} of the {@link GameWorld}
+     * @return the {@link Ball}
      */
     Ball getBall();
 
     /**
-     * @return the {@link BallLauncher} of the {@link GameWorld}
+     * @return the {@link BallLauncher}
      */
     BallLauncher getBallLauncher();
 
     /**
-     * @return the {@link Bucket} of the {@link GameWorld}
+     * @return the {@link Bucket}
      */
     Bucket getBucket();
 
     /**
-     * @return a list of {@link Obstacle} that have been hit in the current turn 
+     * @return a list of {@link Obstacle}s that have been hit in the current turn 
      */
     List<Obstacle> getHitObstacles();
 
     /**
-     * @return a list of {@link Obstacle} that have not been hit yet
+     * @return a list of {@link Obstacle}s that have not been hit yet
      */
     List<Obstacle> getNotHitObstacles();
 
     /**
-     * Method to set a new turn of the game.
+     * Set a new turn of the game.
      */
     void setNewTurn();
 
     /**
-     * Method to remove from the {@link GameWolrd} all the {@link Obstacle} that have been hit.
+     * Remove from all the {@link Obstacle} that have been hit.
      */
     void removeHitObstacles();
 

@@ -18,7 +18,7 @@ public class RectangularObstacle extends AbstractObstacle {
     private static final double WIDTH = 0.06;
     private final double height = HEIGHT * WorldSettings.WORLD_WIDTH;
     private final double width = WIDTH * WorldSettings.WORLD_WIDTH;
-    private Double angle;
+    private final Double angle;
 
     /**
      * The constructor of {@link RectangularObstacle} class.
@@ -26,7 +26,7 @@ public class RectangularObstacle extends AbstractObstacle {
      * @param angle (in radians).
      */
     public RectangularObstacle(final Pair<Double, Double> position, final double angle) {
-        BodyFixture fix = new BodyFixture(new Rectangle(this.width, this.height));
+        final BodyFixture fix = new BodyFixture(new Rectangle(this.width, this.height));
         this.angle = angle;
         fix.getShape().rotate(Math.toRadians(this.angle));
         super.setBody(fix, position);
