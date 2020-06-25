@@ -4,12 +4,6 @@ import java.io.IOException;
 
 import javafx.scene.control.ComboBox;
 
-import model.character.Abra;
-import model.character.BigBall;
-import model.character.BigBucket;
-import model.character.NoPower;
-import model.character.TheMoon;
-
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
@@ -58,11 +52,27 @@ public class ChoiceMenuControllerImpl implements ChoiceMenuController {
 
     @Override
     public final void setCharacterBox(final ComboBox<String> characterBox) {
-        characterBox.getItems().add(new BigBucket().getName());
-        characterBox.getItems().add(new BigBall().getName());
-        characterBox.getItems().add(new TheMoon().getName());
-        characterBox.getItems().add(new Abra().getName());
-        characterBox.getItems().add(new NoPower().getName());
+        final PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        Resource[] resources;
+
+        try {
+            resources = resolver.getResources("/model/character/*");
+            for (final Resource resource : resources) {
+                final String characterFileName = resource.getFilename();
+                if (characterFileName != null) {
+                    final String characterName = characterFileName.substring(0, characterFileName.length() - ".class".length());
+                    try {
+                        if (!Class.forName("model.character." + characterName).isInterface()) {
+                            characterBox.getItems().add(characterName);
+                        }
+                    } catch (ClassNotFoundException cnfe) {
+                        cnfe.printStackTrace();
+                    }
+                }
+            }
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
+        }
     }
 
 }

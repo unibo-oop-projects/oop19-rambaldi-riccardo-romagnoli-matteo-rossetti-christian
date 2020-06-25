@@ -1,14 +1,12 @@
 package controller.game;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
 import javafx.scene.Group;
-import model.character.Abra;
-import model.character.BigBall;
-import model.character.BigBucket;
 import model.character.Character;
 import model.character.NoPower;
-import model.character.TheMoon;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBehaviour;
 import model.score.Score;
@@ -75,17 +73,32 @@ public class GameControllerImpl implements GameController {
     }
 
     private Character initializeCharacter(final String characterChosen) {
-        if ("Big Bucket".equals(characterChosen)) {
-            return new BigBucket();
-        } else if ("Big Ball".equals(characterChosen)) {
-            return new BigBall();
-        } else if ("Abra".equals(characterChosen)) {
-            return new Abra();
-        } else if ("The Moon".equals(characterChosen)) {
-            return new TheMoon();
-        } else {
-            return new NoPower();
+        Character character = null;
+        try {
+            final Class<?> c = Class.forName("model.character." + characterChosen);
+            final Constructor<?> cons = c.getConstructor();
+            character = (Character) cons.newInstance();
+        } catch (ClassNotFoundException cnfe) {
+            cnfe.printStackTrace();
+        } catch (NoSuchMethodException nsme) {
+            nsme.printStackTrace();
+        } catch (SecurityException se) {
+            se.printStackTrace();
+        } catch (InstantiationException ie) {
+            ie.printStackTrace();
+        } catch (IllegalArgumentException iarge) {
+            iarge.printStackTrace();
+        } catch (IllegalAccessException iacce) {
+            iacce.printStackTrace();
+        } catch (InvocationTargetException ite) {
+            ite.printStackTrace();
         }
+
+        if (character == null) {
+            character = new NoPower();
+        }
+
+        return character;
     }
 
     @Override
