@@ -27,9 +27,9 @@ public class BucketRenderer {
      * @return a {@link List} containing the two rendered triangle of the {@link Bucket}
      */
     public final List<Node> render(final Bucket bucket) {
-        Polygon triangle = new Polygon(bucket.getPositions().get(RIGHT_SIDE_UPPER).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_UPPER).getRight() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_LOWER_LEFT).getLeft() * ViewSettings.SCALE,
+        final Polygon triangle = new Polygon(bucket.getPositions().get(RIGHT_SIDE_UPPER).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_UPPER).getRight() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_LOWER_LEFT).getLeft() * ViewSettings.SCALE,
                 bucket.getPositions().get(RIGHT_SIDE_LOWER_LEFT).getRight() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_LOWER_RIGHT).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_LOWER_RIGHT).getRight() * ViewSettings.SCALE);
-        Polygon triangle1 = new Polygon(bucket.getPositions().get(LEFT_SIDE_LOWER_LEFT).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(LEFT_SIDE_LOWER_LEFT).getRight() * ViewSettings.SCALE, bucket.getPositions().get(LEFT_SIDE_LOWER_RIGHT).getLeft() * ViewSettings.SCALE,
+        final Polygon triangle1 = new Polygon(bucket.getPositions().get(LEFT_SIDE_LOWER_LEFT).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(LEFT_SIDE_LOWER_LEFT).getRight() * ViewSettings.SCALE, bucket.getPositions().get(LEFT_SIDE_LOWER_RIGHT).getLeft() * ViewSettings.SCALE,
                 bucket.getPositions().get(LEFT_SIDE_LOWER_RIGHT).getRight() * ViewSettings.SCALE, bucket.getPositions().get(LEFT_SIDE_UPPER).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(LEFT_SIDE_UPPER).getRight() * ViewSettings.SCALE);
         triangle.setFill(Color.ROYALBLUE);
         triangle1.setFill(Color.ROYALBLUE);

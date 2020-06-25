@@ -17,11 +17,11 @@ public abstract class AbstractObstacle implements Obstacle {
 
     protected Body physicalBody;
     protected boolean hit = false;
-    protected  Pair<Double, Double> position;
+    protected Pair<Double, Double> position;
     protected ObstacleBehavior color;
     protected List<Double> measures;
-    
-    private static final double RESTITUTION = 0.6;
+
+    private static final double RESTITUTION = 0.7;
 
     public final ObstacleBehavior getBehavior() {
         return this.color;
@@ -63,6 +63,6 @@ public abstract class AbstractObstacle implements Obstacle {
         this.position = Pair.of(position.getLeft(), position.getRight());
         this.physicalBody.translate(new Vector2(this.position.getLeft(), this.position.getRight()));
         this.physicalBody.setMass(MassType.INFINITE);
-        this.physicalBody.getFixture(0).setRestitution(0.5);
+        this.physicalBody.getFixture(0).setRestitution(RESTITUTION);
     }
 }

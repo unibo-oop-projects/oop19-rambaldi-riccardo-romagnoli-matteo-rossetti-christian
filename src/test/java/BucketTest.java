@@ -16,11 +16,11 @@ class BucketTest {
 
     @Test
     void testMoveBucket() {
-        Bucket bucket = new BucketImpl();
+        final Bucket bucket = new BucketImpl();
 
         //save the default position on the bucket and calculate the linear velocity
-        double linearVelocity = WorldSettings.WORLD_HEIGHT * 0.005;
-        double defaultPositionX = bucket.getPositions().get(2).getLeft();
+        final double linearVelocity = WorldSettings.WORLD_HEIGHT * 0.005;
+        final double defaultPositionX = bucket.getPositions().get(2).getLeft();
 
         //Update the bucket to move along the axis
         bucket.update();
@@ -30,7 +30,7 @@ class BucketTest {
         while (bucket.getPositions().get(2).getLeft().compareTo(WorldSettings.WORLD_WIDTH / 2) <= 0) {
             bucket.update();
         }
-        double maxPositionX = bucket.getPositions().get(2).getLeft();
+        final double maxPositionX = bucket.getPositions().get(2).getLeft();
         bucket.update();
         assertEquals(bucket.getPositions().get(2).getLeft(), maxPositionX - linearVelocity);
     }
@@ -38,8 +38,8 @@ class BucketTest {
     @Test
     void testSlamDunk() {
         //Create the world and the ball
-        GameWorld world = new GameWorldImpl();
-        Ball ball = new BallImpl();
+        final GameWorld world = new GameWorldImpl();
+        final Ball ball = new BallImpl();
 
         //Initialize the world and add the ball
         ball.move(Pair.of(0., 1.));

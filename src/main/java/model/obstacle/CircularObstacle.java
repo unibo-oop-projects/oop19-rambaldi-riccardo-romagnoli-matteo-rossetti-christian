@@ -14,14 +14,14 @@ import model.world.WorldSettings;
 public class CircularObstacle extends AbstractObstacle {
 
     private static final double DEFAULT_RADIUS = 0.01;
-    private Double radius = WorldSettings.WORLD_HEIGHT * DEFAULT_RADIUS;
+    private final Double radius = WorldSettings.WORLD_HEIGHT * DEFAULT_RADIUS;
 
     /**
      * The constructor of {@link CircularObstacle} class.
      * @param position of the {@link Obstacle}'s center. 
      */
     public CircularObstacle(final Pair<Double, Double> position) {
-        BodyFixture fix = new BodyFixture(new Circle(this.radius));
+        final BodyFixture fix = new BodyFixture(new Circle(this.radius));
         super.setBody(fix, position);
         super.measures.add(radius);
     }
