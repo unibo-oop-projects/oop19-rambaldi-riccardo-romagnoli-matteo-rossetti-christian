@@ -21,7 +21,7 @@ public abstract class AbstractObstacle implements Obstacle {
     protected ObstacleBehavior color;
     protected List<Double> measures;
 
-    private static final double RESTITUTION = 0.7;
+    private static final double RESTITUTION = 0.6;
 
     public final ObstacleBehavior getBehavior() {
         return this.color;
