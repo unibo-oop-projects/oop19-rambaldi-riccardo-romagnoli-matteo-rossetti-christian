@@ -24,7 +24,7 @@ val javaFXModules = listOf(
 val supportedPlatforms = listOf("linux", "mac", "win")
 
 dependencies {
-    // Example library: Guava. Add what you need (and remove Guava if you don't use it)
+    implementation("org.springframework:spring-core:5.2.7.RELEASE")
     implementation("org.apache.commons:commons-lang3:3.10")
     implementation("org.dyn4j:dyn4j:3.4.0")
     // JavaFX: comment out if you do not need them
