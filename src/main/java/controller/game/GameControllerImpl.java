@@ -1,16 +1,14 @@
-package controller;
+package controller.game;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
 import javafx.scene.Group;
-import model.character.Abra;
-import model.character.BigBall;
-import model.character.BigBucket;
 import model.character.Character;
 import model.character.NoPower;
-import model.character.TheMoon;
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.score.Score;
 import model.score.ScoreImpl;
 import model.world.GameWorld;
@@ -20,10 +18,11 @@ import model.world.MapLoaderImpl;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import view.BallLauncherRenderer;
-import view.BallRenderer;
-import view.BucketRenderer;
-import view.ObstacleRenderer;
+import controller.base.BaseController;
+import view.renderer.BallLauncherRenderer;
+import view.renderer.BallRenderer;
+import view.renderer.BucketRenderer;
+import view.renderer.ObstacleRenderer;
 /**
  * The implementation of {@link GameController} interface.
  */
@@ -50,7 +49,7 @@ public class GameControllerImpl implements GameController {
     /**
      * GameController's constructor.
      * @param baseController
-     *      The instance of BaseController.
+     *      The instance of {@link BaseController}.
      * @param mapChosen
      *      The map chosen by the player.
      * @param characterChosen
@@ -72,19 +71,34 @@ public class GameControllerImpl implements GameController {
         this.redsRemaining = 0;
         this.mapLoader = new MapLoaderImpl();
     }
-
+    // Loads a specific character by searching it into the character folder
     private Character initializeCharacter(final String characterChosen) {
-        if ("Big Bucket".equals(characterChosen)) {
-            return new BigBucket();
-        } else if ("Big Ball".equals(characterChosen)) {
-            return new BigBall();
-        } else if ("Abra".equals(characterChosen)) {
-            return new Abra();
-        } else if ("The Moon".equals(characterChosen)) {
-            return new TheMoon();
-        } else {
-            return new NoPower();
+        Character character = null;
+        try {
+            final Class<?> c = Class.forName("model.character." + characterChosen);
+            final Constructor<?> cons = c.getConstructor();
+            character = (Character) cons.newInstance();
+        } catch (ClassNotFoundException cnfe) {
+            cnfe.printStackTrace();
+        } catch (NoSuchMethodException nsme) {
+            nsme.printStackTrace();
+        } catch (SecurityException se) {
+            se.printStackTrace();
+        } catch (InstantiationException ie) {
+            ie.printStackTrace();
+        } catch (IllegalArgumentException iarge) {
+            iarge.printStackTrace();
+        } catch (IllegalAccessException iacce) {
+            iacce.printStackTrace();
+        } catch (InvocationTargetException ite) {
+            ite.printStackTrace();
         }
+
+        if (character == null) {
+            character = new NoPower();
+        }
+
+        return character;
     }
 
     @Override
@@ -100,7 +114,7 @@ public class GameControllerImpl implements GameController {
         this.gameWorld.update(delta, this.mousePosition);
         if (!this.powerActive) {
             this.gameWorld.getHitObstacles().forEach(o -> {
-                if (o.getBehaviour() == ObstacleBehaviour.GREEN) {
+                if (o.getBehavior() == ObstacleBehavior.GREEN) {
                     this.powerActive = true;
                     this.characterChosen.usePower(this.gameWorld);
                 }
@@ -140,7 +154,7 @@ public class GameControllerImpl implements GameController {
     private boolean allRedsAreGone() {
         this.redsRemaining = 0;
         this.gameWorld.getNotHitObstacles().forEach(o -> {
-            if (o.getBehaviour() == ObstacleBehaviour.RED) {
+            if (o.getBehavior() == ObstacleBehavior.RED) {
                 this.redsRemaining += 1;
             }
         });

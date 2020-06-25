@@ -1,23 +1,23 @@
-package controller;
+package controller.base;
 
 /**
- * BaseController is the controller associated to BaseView. It allows the communication between the base view
+ * BaseController is the controller associated to {@link BaseView}. It allows the communication between the base view
  * and all the menus in order to change them as needed. It also has to start and close the program.
  */
 public interface BaseController {
 
     /**
-     * Starts the program.
+     * Starts the {@link MainMenuView}.
      */
     void startProgram();
 
     /**
-     * Starts the choice menu.
+     * Starts the {@link ChoiceMenuView}.
      */
     void startChoiceMenu();
 
     /**
-     * Starts the game.
+     * Starts the {@link GameView}.
      * @param mapChosen
      *      The map chosen by the player.
      * @param name
@@ -28,7 +28,7 @@ public interface BaseController {
     void startGame(String mapChosen, String name, String characterChosen);
 
     /**
-     * Starts the leaderboard.
+     * Starts the {@link LeaderboardView}.
      */
     void startLeaderboard();
 

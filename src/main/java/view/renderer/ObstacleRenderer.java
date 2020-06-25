@@ -1,4 +1,4 @@
-package view;
+package view.renderer;
 
 import javafx.scene.Node;
 import javafx.scene.paint.Color;
@@ -6,6 +6,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleType;
+import view.ViewSettings;
 
 /**
  * The Obstacle Renderer class renders the obstacles.
@@ -61,7 +62,7 @@ public class ObstacleRenderer {
 
     private Color getColor(final Obstacle obstacle) {
         Color color = null;
-        switch (obstacle.getBehaviour()) {
+        switch (obstacle.getBehavior()) {
             case BLU: 
                 if (!obstacle.hit()) {
                     color = Color.BLUE;

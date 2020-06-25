@@ -1,4 +1,4 @@
-package controller;
+package controller.menu;
 
 /**
  * MainMenuController manages the behavior of main menu buttons when clicked.

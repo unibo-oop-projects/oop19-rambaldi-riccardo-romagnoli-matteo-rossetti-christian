@@ -6,6 +6,9 @@ import org.dyn4j.geometry.Vector2;
 import model.ball.Ball;
 import model.world.WorldSettings;
 
+/**
+ * Implementation of {@link BallLauncher}.
+ */
 public class BallLauncherImpl implements BallLauncher {
 
     private static final double LAUNCHER_WIDTH  = WorldSettings.WORLD_HEIGHT * 0.03;
@@ -16,6 +19,10 @@ public class BallLauncherImpl implements BallLauncher {
     private Ball ball;
     private Pair<Double, Double> position;
 
+    /**
+     * Default constructor.
+     * Create a launcher with default width and height that points directly down.
+     */
     public BallLauncherImpl() {
         this.position = Pair.of(0., WorldSettings.WORLD_HEIGHT - LAUNCHER_HEIGHT);
     }

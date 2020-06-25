@@ -1,4 +1,4 @@
-package view;
+package view.game;
 
 /**
  * GameView allows to show the game interface and to update it with an infinite loop.

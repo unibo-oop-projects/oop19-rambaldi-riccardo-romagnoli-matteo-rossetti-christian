@@ -19,7 +19,7 @@ class BucketTest {
         Bucket bucket = new BucketImpl();
 
         //save the default position on the bucket and calculate the linear velocity
-        double linearVelocity = WorldSettings.WORLD_HEIGHT * 0.005; 
+        double linearVelocity = WorldSettings.WORLD_HEIGHT * 0.005;
         double defaultPositionX = bucket.getPositions().get(2).getLeft();
 
         //Update the bucket to move along the axis

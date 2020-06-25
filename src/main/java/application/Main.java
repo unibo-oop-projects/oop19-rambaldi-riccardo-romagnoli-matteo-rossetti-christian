@@ -2,7 +2,7 @@ package application;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.BaseViewImpl;
+import view.base.BaseViewImpl;
 
 /**
  * This class represent the Main class of the JavaFX-based application.

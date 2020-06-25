@@ -1,6 +1,6 @@
-package controller;
+package controller.base;
 
-import view.BaseView;
+import view.base.BaseView;
 
 /**
  * This is the implementation of {@link BaseController} interface.
@@ -12,7 +12,7 @@ public class BaseControllerImpl implements BaseController {
     /**
      * BaseController's constructor.
      * @param baseView
-     *          The instance of BaseView.
+     *          The instance of {@link BaseView}.
      */
     public BaseControllerImpl(final BaseView baseView) {
         this.baseView = baseView;

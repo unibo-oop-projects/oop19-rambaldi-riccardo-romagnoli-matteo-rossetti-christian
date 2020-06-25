@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 /**
  * This interface allows to setup and show the main menu.

@@ -1,4 +1,4 @@
-package view;
+package view.menu;
 
 /**
  * ChoiceMenuView allows to show the choice menu.

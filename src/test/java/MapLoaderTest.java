@@ -5,7 +5,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import model.obstacle.Obstacle;
-import model.obstacle.ObstacleBehaviour;
+import model.obstacle.ObstacleBehavior;
 import model.world.MapLoader;
 import model.world.MapLoaderImpl;
 
@@ -34,11 +34,11 @@ public class MapLoaderTest {
         this.numGreenObstacles = 0;
         this.numPurpleObstacles = 0;
         twentyObstacles.forEach(o -> {
-            if (o.getBehaviour() == ObstacleBehaviour.RED) {
+            if (o.getBehavior() == ObstacleBehavior.RED) {
                 this.numRedObstacles += 1;
-            } else if (o.getBehaviour() == ObstacleBehaviour.PURPLE) {
+            } else if (o.getBehavior() == ObstacleBehavior.PURPLE) {
                 this.numPurpleObstacles += 1;
-            } else if (o.getBehaviour() == ObstacleBehaviour.GREEN) {
+            } else if (o.getBehavior() == ObstacleBehavior.GREEN) {
                 this.numGreenObstacles += 1;
             } else {
                 this.numBlueObstacles += 1;

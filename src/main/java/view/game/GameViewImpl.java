@@ -1,9 +1,8 @@
-package view;
+package view.game;
 
-import controller.BaseController;
-import controller.GameController;
-import controller.GameControllerImpl;
-
+import controller.base.BaseController;
+import controller.game.GameController;
+import controller.game.GameControllerImpl;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -15,6 +14,7 @@ import javafx.scene.shape.Line;
 import javafx.scene.transform.Scale;
 import javafx.scene.transform.Translate;
 import javafx.stage.Stage;
+import view.ViewSettings;
 
 /**
  * This is the implementation of {@link GameView} interface.
@@ -40,7 +40,7 @@ public class GameViewImpl implements GameView {
     /**
      * The constructor of GameViewImpl.
      * @param baseController
-     *      The instance of base controller.
+     *      The instance of {@link BaseController}.
      * @param stage
      *      The main stage.
      * @param playerName
