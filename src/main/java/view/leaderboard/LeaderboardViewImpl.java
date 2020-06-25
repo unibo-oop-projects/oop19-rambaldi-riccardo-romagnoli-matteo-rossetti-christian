@@ -1,4 +1,4 @@
-package view;
+package view.leaderboard;
 
 import controller.base.BaseController;
 import controller.leaderboard.LeaderboardController;

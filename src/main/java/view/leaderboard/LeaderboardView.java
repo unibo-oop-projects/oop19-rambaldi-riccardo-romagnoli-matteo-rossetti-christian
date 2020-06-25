@@ -1,4 +1,4 @@
-package view;
+package view.leaderboard;
 
 /**
  * LeaderboardView allows to show the leaderboard menu.
