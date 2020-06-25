@@ -24,6 +24,7 @@ public class GameViewImpl implements GameView {
     private static final double NANO_TO_BASE = 1.0e9;
     private static final double GAMECONTAINER_SIZE = ViewSettings.BOARD_SIZE;
     private static final double INFOCONTAINER_WIDTH = ViewSettings.BOARD_SIZE * 0.5;
+    private static final double TRANSLATE_RATIO = 1.0 / 6.0;
     private static final double SEPARATOR_STROKE_RATIO = 0.01;
 
     private final String playerName;
@@ -96,13 +97,14 @@ public class GameViewImpl implements GameView {
     private void prepareStage() {
         this.scoreLabel.setText("Score: " + this.gameController.getScore());
         this.multiplierLabel.setText("Multiplier: " + this.gameController.getMultiplier());
-        this.playerLabel.setTranslateX(INFOCONTAINER_WIDTH / 2); 
+        this.playerLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
+        this.playerLabel.setTranslateY(GAMECONTAINER_SIZE * TRANSLATE_RATIO);
         this.scoreLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
-        this.scoreLabel.setTranslateY(GAMECONTAINER_SIZE / 4);
+        this.scoreLabel.setTranslateY(GAMECONTAINER_SIZE * 2 * TRANSLATE_RATIO);
         this.multiplierLabel.setTranslateX(INFOCONTAINER_WIDTH / 2);
-        this.multiplierLabel.setTranslateY(GAMECONTAINER_SIZE * 2 / 4);
+        this.multiplierLabel.setTranslateY(GAMECONTAINER_SIZE * 3 * TRANSLATE_RATIO);
         this.ballsRemainingLabel.setTranslateX(INFOCONTAINER_WIDTH / 2); 
-        this.ballsRemainingLabel.setTranslateY(GAMECONTAINER_SIZE * 3 / 4); 
+        this.ballsRemainingLabel.setTranslateY(GAMECONTAINER_SIZE * 4 * TRANSLATE_RATIO); 
     }
 
     @Override
