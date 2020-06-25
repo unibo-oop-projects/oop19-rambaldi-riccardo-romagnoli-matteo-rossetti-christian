@@ -9,26 +9,26 @@ import javafx.scene.Group;
 public interface GameController {
 
     /**
-     * Initializes the world with its components.
+     * Initializes the {@link GameWorld} with its components.
      */
     void initialize();
 
     /**
-     * Updates the world and its components.
+     * Updates the {@link GameWorld} and its components.
      * @param delta
      *      The time passed after the previous update.
      */
     void update(double delta);
 
     /**
-     * Returns to the main menu after the player wins or loses the game.
+     * Returns to the {@link MainMenuView} after the player wins or loses the game.
      * @param playerName 
      *      The name of the player.
      */
     void endGame(String playerName);
 
     /**
-     * Renders all the objects in the game world.
+     * Renders all the objects in the {@link GameWorld}.
      * @param gameContainer
      *      The group where all the objects are rendered.
      */
@@ -37,7 +37,7 @@ public interface GameController {
     /**
      * Checks if the game is over or not.
      * @return
-     *      True if the game is over, False otherwise.
+     *      True if the game is over, false otherwise.
      */
     boolean isGameOver();
 
@@ -58,7 +58,7 @@ public interface GameController {
     /**
      * Gets the player's current multiplier.
      * @return
-     *      The player's multiplier
+     *      The player's multiplier.
      */
     int getMultiplier();
 

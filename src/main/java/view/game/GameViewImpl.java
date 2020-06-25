@@ -40,7 +40,7 @@ public class GameViewImpl implements GameView {
     /**
      * The constructor of GameViewImpl.
      * @param baseController
-     *      The instance of base controller.
+     *      The instance of {@link BaseController}.
      * @param stage
      *      The main stage.
      * @param playerName

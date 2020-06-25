@@ -28,7 +28,7 @@ public class BaseViewImpl implements BaseView {
     /**
      * BaseView's constructor.
      * @param stage
-     *      The main stage.
+     *      The main {@link Stage}.
      */
     public BaseViewImpl(final Stage stage) {
         this.stage = stage;

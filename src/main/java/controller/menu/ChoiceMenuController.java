@@ -3,7 +3,7 @@ package controller.menu;
 import javafx.scene.control.ComboBox;
 
 /**
- * This is the Controller associated to the ChoiceMenu. It sets all the buttons' functions and populates
+ * This is the Controller associated to the {@link ChoiceMenuView}. It sets all the buttons' functions and populates
  * the boxes.
  */
 public interface ChoiceMenuController {

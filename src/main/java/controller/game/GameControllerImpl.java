@@ -49,7 +49,7 @@ public class GameControllerImpl implements GameController {
     /**
      * GameController's constructor.
      * @param baseController
-     *      The instance of BaseController.
+     *      The instance of {@link BaseController}.
      * @param mapChosen
      *      The map chosen by the player.
      * @param characterChosen
@@ -71,7 +71,7 @@ public class GameControllerImpl implements GameController {
         this.redsRemaining = 0;
         this.mapLoader = new MapLoaderImpl();
     }
-
+    // Loads a specific character by searching it into the character folder
     private Character initializeCharacter(final String characterChosen) {
         Character character = null;
         try {

@@ -34,5 +34,4 @@ public class Abra implements Character {
 
     @Override
     public final void deletePower(final GameWorld gameWorld) { }
-
 }
