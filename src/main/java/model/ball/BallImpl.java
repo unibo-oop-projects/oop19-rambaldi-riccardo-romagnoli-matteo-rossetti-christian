@@ -9,6 +9,9 @@ import org.dyn4j.geometry.Vector2;
 
 import model.world.WorldSettings;
 
+/**
+ * Implementation of {@link Balls}.
+ */
 public class BallImpl implements Ball {
 
     private static final double BALL_RADIUS = WorldSettings.WORLD_HEIGHT * 0.01;
@@ -22,7 +25,7 @@ public class BallImpl implements Ball {
 
     /**
      * Constructor with custom dimension.
-     * @param radius of the Ball
+     * @param radius of the ball
      */
     public BallImpl(final double radius) {
         this.setPhysicalBody(radius);

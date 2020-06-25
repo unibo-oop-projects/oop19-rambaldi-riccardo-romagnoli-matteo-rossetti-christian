@@ -5,66 +5,62 @@ import org.dyn4j.dynamics.Body;
 import org.dyn4j.geometry.Vector2;
 
 /**
- * Interface to model the ball.
+ * Interface to model a ball.
  */
 public interface Ball {
 
     /**
-     * Method to update the status of the {@link Ball}.
+     * Update the status of the {@link Ball}.
      */
     void update();
 
     /**
-     * Method to move the {@link Ball} in a specific position of the game field.
-     * @param position of the Ball
+     * Move the ball to a specific position.
+     * @param position new position of the ball
      */
     void move(Pair<Double, Double> position);
 
     /**
      * 
-     * @return the position of the {@link Ball}
+     * @return the position of the ball
      */
     Pair<Double, Double> getPosition();
 
     /**
      * 
-     * @return the radius of the {@link Ball}
+     * @return the radius of the ball
      */
     Double getRadius();
 
     /**
-     * 
-     * @return the {@link Body} of the {@link Ball}
+     * @return the {@link Body} of the ball
      */
     Body getPhysicalBody();
 
     /**
-     * Method to set if the {@link Ball} is loaded in the {@link BallLauncher}.
+     * Set if the ball is loaded in the {@link BallLauncher}.
      * @param r
      */
     void setReadyToLaunch(boolean r);
 
     /**
-     * 
-     * @return true if the {@link Ball} is ready to be launched by the {@link BallLauncher}, false otherwise
+     * @return true if the ball is ready to be launched by the {@link BallLauncher}, false otherwise
      */
     boolean isReadyToLaunch();
 
     /**
-     * Method to launch the {@link Ball}.
+     * Launch the ball.
      * @param impulse the force to apply to the Ball 
      */
     void launch(Vector2 impulse);
 
     /**
-     * 
-     * @return true is the {@link Ball} is outside the game field, false otherwise
+     * @return true is the ball is outside the game field, false otherwise
      */
     boolean isOut();
 
     /**
-     * 
-     * @return true if the {@link Ball} is stuck and the game cannot continue
+     * @return true if the ball is stuck and the game cannot continue, false otherwise
      */
     boolean isStuck();
 }

@@ -4,21 +4,24 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import model.ball.Ball;
 
+/**
+ * Interface that model the launcher of a {@link Ball}.
+ */
 public interface BallLauncher {
 
     /**
-     * Method to update the status of the BallLauncher.
-     * @param mousePosition
+     * Update the position and status of the launcher.
+     * @param mousePosition the direction the launcher has to points towards
      */
     void update(Pair<Double, Double> mousePosition);
 
     /**
-     * @param b the ball that has to be launched
+     * @param b the {@link Ball} that has to be launched
      */
     void load(Ball b);
 
     /**
-     * Method to launch the ball.
+     * Launch the {@link Ball}.
      */
     void launch();
 

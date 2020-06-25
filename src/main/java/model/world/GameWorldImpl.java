@@ -20,6 +20,9 @@ import model.bucket.Bucket;
 import model.bucket.BucketImpl;
 import model.obstacle.Obstacle;
 
+/**
+ * Implementation of {@link GameWorld}.
+ */
 public class GameWorldImpl implements GameWorld {
 
     private static final double BORDER_WIDTH = 5; 
@@ -32,6 +35,10 @@ public class GameWorldImpl implements GameWorld {
     private final List<Obstacle> obstacles;
     private final List<Obstacle> hitObstacles;
 
+    /**
+     * Default constructor.
+     * Create a world with a default {@link Ball}, a default {@link BallLauncher} and a default {@link Bucket}
+     */
     public GameWorldImpl() {
         this.setPhysicalWorld();
         this.ball = new BallImpl();
