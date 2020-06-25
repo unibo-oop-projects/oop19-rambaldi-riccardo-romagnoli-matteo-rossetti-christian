@@ -18,21 +18,21 @@ public class ObstacleTest {
 
     private static final double X = 0;
     private static final double Y = 4;
-    private final Double angle = 0.;
+    private static final Double ANGLE = 0.;
 
     //Base test of RectangularObstacle
     @Test
     void testRectangularObstacleCreation() {
 
         //Create a rectangular obstacle
-        final RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
+        final RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), ANGLE);
 
         //Check default parameter
         assertEquals(rectangle.getBehavior(), ObstacleBehavior.BLU);
-        assertTrue(rectangle.getAngle().equals(this.angle));
+        assertTrue(rectangle.getAngle().equals(ANGLE));
         assertFalse(rectangle.hit());
 
-        //Set new behaviour
+        //Set new behavior
         rectangle.setObstacleBehavior(ObstacleBehavior.PURPLE);
         assertNotNull(rectangle.getBehavior());
         assertEquals(rectangle.getBehavior(), ObstacleBehavior.PURPLE);
@@ -52,7 +52,7 @@ public class ObstacleTest {
         assertEquals(circle.getBehavior(), ObstacleBehavior.BLU);
         assertFalse(circle.hit());
 
-        //Set new behaviour
+        //Set new behavior
         circle.setObstacleBehavior(ObstacleBehavior.PURPLE);
         assertNotNull(circle.getBehavior());
         assertEquals(circle.getBehavior(), ObstacleBehavior.PURPLE);
@@ -85,7 +85,7 @@ public class ObstacleTest {
 
         //Create a circular obstacle and the world
         final GameWorld world = new GameWorldImpl();
-        final RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), angle);
+        final RectangularObstacle rectangle = new RectangularObstacle(Pair.of(X, Y), ANGLE);
 
         //Initialize the world and add the ball
         world.addObstacles(List.of(rectangle));
