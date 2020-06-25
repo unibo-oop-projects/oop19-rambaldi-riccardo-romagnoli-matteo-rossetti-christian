@@ -23,8 +23,8 @@ public class BucketRenderer {
 
     /**
      * Method to render the bucket.
-     * @param bucket
-     * @return a {@link List} containing the two rendered triangle of the {@link Bucket}
+     * @param bucket.
+     * @return a {@link List} containing the two rendered triangle of the {@link Bucket}.
      */
     public final List<Node> render(final Bucket bucket) {
         final Polygon triangle = new Polygon(bucket.getPositions().get(RIGHT_SIDE_UPPER).getLeft() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_UPPER).getRight() * ViewSettings.SCALE, bucket.getPositions().get(RIGHT_SIDE_LOWER_LEFT).getLeft() * ViewSettings.SCALE,

@@ -13,7 +13,7 @@ public interface Obstacle {
     ObstacleBehavior getBehavior();
 
     /**
-     * @return the shape of the {@link Obstacle}
+     * @return the shape of the {@link Obstacle}.
      */
     ObstacleType getType();
 

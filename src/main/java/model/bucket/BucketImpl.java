@@ -85,7 +85,7 @@ public class BucketImpl implements Bucket {
 
     @Override
     public final boolean slamDunk() {
-        boolean isHit = !this.rectangle.getContacts(false).isEmpty();
+        final boolean isHit = !this.rectangle.getContacts(false).isEmpty();
         this.rectangle.getContacts(false).clear();
         return isHit;
     }
