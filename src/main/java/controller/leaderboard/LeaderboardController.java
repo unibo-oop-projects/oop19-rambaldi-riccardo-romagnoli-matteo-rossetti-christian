@@ -1,4 +1,4 @@
-package controller;
+package controller.leaderboard;
 
 import java.util.List;
 

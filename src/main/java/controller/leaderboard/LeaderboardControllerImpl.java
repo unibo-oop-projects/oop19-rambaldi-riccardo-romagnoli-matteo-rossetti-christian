@@ -1,4 +1,4 @@
-package controller;
+package controller.leaderboard;
 
 import java.io.File;
 import java.io.IOException;
