@@ -37,11 +37,4 @@ public class RectangularObstacle extends AbstractObstacle {
     public final ObstacleType getType() {
         return ObstacleType.RECTANGLE;
     }
-
-    /**
-     * @return the {@link Obstacle}'s angle (in degrees).
-     */
-    public final Double getAngle() {
-        return this.angle;
-    }
 }

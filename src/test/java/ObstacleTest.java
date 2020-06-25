@@ -29,7 +29,7 @@ public class ObstacleTest {
 
         //Check default parameter
         assertEquals(rectangle.getBehavior(), ObstacleBehavior.BLU);
-        assertTrue(rectangle.getAngle().equals(ANGLE));
+        assertTrue(rectangle.getMeasures().get(2).equals(ANGLE));
         assertFalse(rectangle.hit());
 
         //Set new behavior
